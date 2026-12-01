@@ -9,11 +9,14 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter',sans-serif;background:#F2F2F0;color:#1A1A1A;font-size:14px}
+body.vend .adm{display:none!important}
 .nav{background:#F0F0EE;padding:0 24px;height:52px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #E5E5E0;position:sticky;top:0;z-index:50}
 .nav-logo{width:32px;height:32px;background:#000;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff}
 .nav-title{font-size:15px;font-weight:600}
 .nav-tab{padding:0 16px;height:52px;display:flex;align-items:center;font-size:13px;font-weight:500;color:#666;border-bottom:2px solid transparent;margin-left:16px}
 .nav-tab.active{color:#1B2D5B;border-bottom-color:#1B2D5B}
+.nav-user{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:#666}
+.nav-user b{color:#1A1A1A}
 .page{max-width:1400px;margin:0 auto;padding:20px 16px}
 .card{background:#fff;border:1px solid #E5E5E0;border-radius:12px;padding:16px 20px;margin-bottom:14px}
 .annual-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -38,7 +41,6 @@ body{font-family:'Inter',sans-serif;background:#F2F2F0;color:#1A1A1A;font-size:1
 .sbar p{font-size:10px;color:#999;margin-top:1px}
 .sbtn{border:none;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
 .sbtn.save{background:#1A1A1A;color:#fff}
-.sbtn.reset{background:#FDECEA;color:#C0392B}
 .obj{display:grid;grid-template-columns:1fr 1.15fr 175px;gap:0;align-items:start}
 .oblk{padding:0 26px;min-width:0}.oblk:first-child{padding-left:0}.oblk:last-child{padding-right:0}
 .oblk+.oblk{border-left:1px solid #EEEEEA}
@@ -59,7 +61,6 @@ body{font-family:'Inter',sans-serif;background:#F2F2F0;color:#1A1A1A;font-size:1
 .pfill{height:100%;border-radius:99px;background:#C0392B;transition:width .5s}
 .pfill.ok{background:#2D7A4F}
 .osub{display:flex;gap:16px;font-size:10px;color:#999}
-.dlbl{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#999;margin-bottom:8px;text-align:center}
 .dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .ditem{text-align:center}
 .dval{font-size:18px;font-weight:700;color:#1B2D5B}
@@ -70,8 +71,7 @@ body{font-family:'Inter',sans-serif;background:#F2F2F0;color:#1A1A1A;font-size:1
 .vc{background:#fff;border:1px solid #E5E5E0;border-radius:12px;overflow:hidden}
 .vch{display:flex;align-items:center;gap:9px;padding:12px 14px;border-bottom:1px solid #E5E5E0}
 .av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
-.vname{font-size:13px;font-weight:600;cursor:pointer}
-.vname:hover{color:#1B2D5B;text-decoration:underline}
+.vname{font-size:13px;font-weight:600}
 .vmarge{font-size:10px;color:#999;margin-top:1px}
 .vsg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#E5E5E0}
 .vs{background:#fff;padding:9px 5px;text-align:center}
@@ -94,16 +94,28 @@ body{font-family:'Inter',sans-serif;background:#F2F2F0;color:#1A1A1A;font-size:1
 .vtbl tr.rann td{background:#F6F6F3;color:#AAA}
 .vtbl tr.rann td:not(:nth-child(7)):not(:nth-child(9)){text-decoration:line-through;opacity:.65}
 .vtbl tr.rann:hover td{background:#F1F1ED}
+.vtbl tr.rpend td{background:#FFF8EB}
+.vtbl tr.rref td{background:#FDF3F3}
+.vtbl tr.mot td{background:#FDF3F3;color:#B91C1C;font-size:11px;padding:2px 14px 8px 30px;white-space:normal}
+.vtbl tr.grp td{background:#F3F3EF;font-size:9px;font-weight:700;color:#8A8A80;text-transform:uppercase;letter-spacing:.06em;padding:6px 14px}
+.vtbl tr.grp:hover td{background:#F3F3EF}
 .badd{background:#1B2D5B;color:#fff;border:none;padding:5px 11px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
-.vtbl{width:100%;min-width:780px;border-collapse:collapse;table-layout:fixed}
-.vtbl th:nth-child(1){width:10%}.vtbl th:nth-child(2){width:14%}.vtbl th:nth-child(3){width:12%}
-.vtbl th:nth-child(4){width:18%}.vtbl th:nth-child(5){width:10%}.vtbl th:nth-child(6){width:11%}
-.vtbl th:nth-child(7){width:11%}.vtbl th:nth-child(8){width:8%}.vtbl th:nth-child(9){width:90px}
+.vtbl{width:100%;min-width:820px;border-collapse:collapse;table-layout:fixed}
+.vtbl th:nth-child(1){width:10%}.vtbl th:nth-child(2){width:13%}.vtbl th:nth-child(3){width:11%}
+.vtbl th:nth-child(4){width:17%}.vtbl th:nth-child(5){width:9%}.vtbl th:nth-child(6){width:10%}
+.vtbl th:nth-child(7){width:10%}.vtbl th:nth-child(8){width:9%}.vtbl th:nth-child(9){width:150px}
 .vtbl td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vtbl th{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#999;padding:8px 14px;text-align:left;background:#F8F8F6;border-bottom:1px solid #E5E5E0}
-.vtbl td{padding:9px 14px;border-bottom:1px solid #E5E5E0;font-size:12px;vertical-align:middle}
-.vtbl tr:last-child td{border-bottom:none}
+.vtbl th,.ptbl th{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#999;padding:8px 14px;text-align:left;background:#F8F8F6;border-bottom:1px solid #E5E5E0}
+.vtbl td,.ptbl td{padding:9px 14px;border-bottom:1px solid #E5E5E0;font-size:12px;vertical-align:middle}
+.vtbl tr:last-child td,.ptbl tr:last-child td{border-bottom:none}
 .vtbl tr:hover td{background:#FAFAF8}
+.ptbl{width:100%;border-collapse:collapse}
+.ptbl td{white-space:nowrap}
+.ptbl tr:hover td{background:#FFFBF2}
+.pwrap{overflow-x:auto}
+.pend{border-color:#F5D9A8;background:#FFFDF8;padding:0;overflow:hidden}
+.phd{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #F5E6C8;font-size:13px}
+.pcount{background:#D97706;color:#fff;font-size:11px;font-weight:700;padding:1px 8px;border-radius:20px}
 .dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:5px;background:#059669}
 .dot.p{background:#D97706}
 .mb{display:inline-block;padding:2px 6px;border-radius:5px;font-size:11px;font-weight:600}
@@ -111,8 +123,14 @@ body{font-family:'Inter',sans-serif;background:#F2F2F0;color:#1A1A1A;font-size:1
 .sv{background:#E8F5EE;color:#2D7A4F;padding:2px 6px;border-radius:5px;font-size:10px}
 .sa{background:#FEF3C7;color:#D97706;padding:2px 6px;border-radius:5px;font-size:10px}
 .sn{color:#999}
+.st-p{background:#FEF3C7;color:#B45309;padding:2px 6px;border-radius:5px;font-size:10px;font-weight:600}
+.st-r{background:#FEE2E2;color:#B91C1C;padding:2px 6px;border-radius:5px;font-size:10px;font-weight:600}
+.lock{font-size:10px;color:#999}
 .bmod{background:#F8F8F6;border:1px solid #E5E5E0;padding:3px 9px;border-radius:6px;font-size:11px;cursor:pointer;font-family:'Inter',sans-serif}
 .bmod:hover{background:#1B2D5B;color:#fff;border-color:#1B2D5B}
+.bok,.bko{border:1px solid;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;margin-right:4px}
+.bok{background:#E8F5EE;color:#2D7A4F;border-color:#BFE3CD}.bok:hover{background:#2D7A4F;color:#fff}
+.bko{background:#FDECEA;color:#C0392B;border-color:#F4C3BD}.bko:hover{background:#C0392B;color:#fff}
 .emsg{text-align:center;color:#999;padding:18px;font-size:12px}
 .ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;align-items:center;justify-content:center;padding:16px}
 .ov.open{display:flex}
@@ -130,40 +148,67 @@ body{font-family:'Inter',sans-serif;background:#F2F2F0;color:#1A1A1A;font-size:1
 .ck{display:flex;align-items:center;gap:5px;padding:6px 8px;border:1.5px solid #E5E5E0;border-radius:7px;cursor:pointer;font-size:11px;font-weight:500}
 .ck:hover,.ck.on{border-color:#1B2D5B;background:#EEF2FF;color:#1B2D5B}
 .ck input{accent-color:#1B2D5B}
+.mnote{background:#FDF3F3;border:1px solid #F4C3BD;color:#B91C1C;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;display:none}
+.minfo{background:#FFF8EB;border:1px solid #F5D9A8;color:#92400E;border-radius:8px;padding:8px 10px;font-size:11px;margin-bottom:12px}
 .mft{padding:11px 18px;border-top:1px solid #E5E5E0;display:flex;gap:7px;justify-content:flex-end}
 .btn{padding:7px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:'Inter',sans-serif}
 .btnp{background:#1B2D5B;color:#fff}
 .btns{background:#F2F2F0;color:#1A1A1A;border:1px solid #E5E5E0}
 .btnd{background:#FDECEA;color:#C0392B}
-@media(max-width:768px){.obj{grid-template-columns:1fr}.oblk{padding:0}.oblk+.oblk{border-left:0;border-top:1px solid #EEEEEA;padding-top:14px;margin-top:14px}.vgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:500px){.vgrid{grid-template-columns:1fr}.ckg{grid-template-columns:repeat(2,1fr)}}
+#login{position:fixed;inset:0;background:#F2F2F0;z-index:500;display:flex;align-items:center;justify-content:center;padding:16px}
+#login.hide{display:none}
+.lbox{background:#fff;border:1px solid #E5E5E0;border-radius:14px;padding:28px 26px;width:100%;max-width:360px;box-shadow:0 10px 40px rgba(0,0,0,.06)}
+.lbox h2{font-size:16px;font-weight:700;text-align:center}
+.lsub{font-size:11px;color:#999;text-align:center;margin:4px 0 18px}
+.lerr{color:#C0392B;font-size:12px;min-height:16px;margin-bottom:8px;text-align:center}
+@media(max-width:768px){.obj{grid-template-columns:1fr}.oblk{padding:0}.oblk+.oblk{border-left:0;border-top:1px solid #EEEEEA;padding-top:14px;margin-top:14px}.vgrid{grid-template-columns:1fr 1fr}.nav-title{display:none}}
+@media(max-width:500px){.vgrid{grid-template-columns:1fr}.ckg{grid-template-columns:repeat(2,1fr)}.nav-tab{display:none}}
 </style>
 </head>
 <body>
+<!-- ── CONNEXION ── -->
+<div id="login">
+  <form class="lbox" id="lform" onsubmit="doLogin(event)">
+    <div class="nav-logo" style="margin:0 auto 12px">MB</div>
+    <h2>Suivi VO · Villeneuve-Loubet</h2>
+    <p class="lsub">Connectez-vous avec votre identifiant personnel</p>
+    <div class="fr"><label>Email</label><input id="lem" type="email" autocomplete="username" required></div>
+    <div class="fr"><label>Mot de passe</label><input id="lpw" type="password" autocomplete="current-password" required></div>
+    <div id="lerr" class="lerr"></div>
+    <button class="btn btnp" style="width:100%;padding:10px" id="lbtn">Se connecter</button>
+  </form>
+</div>
+
 <nav class="nav">
   <div class="nav-logo">MB</div>
   <div class="nav-title">Mercedes-Benz Villeneuve-Loubet — Tableau de bord</div>
   <div class="nav-tab active">Suivi VO Journalier</div>
+  <div class="nav-user">
+    <span id="who"></span>
+    <button class="ibtn" onclick="chPwd()" title="Changer mon mot de passe">🔑</button>
+    <button class="ibtn" onclick="logout()">Déconnexion</button>
+  </div>
 </nav>
 <div class="page">
   <div class="card annual-bar">
     <div class="annual-label"><h3>Cumul annuel 2026</h3><p>Toutes activités · 2026</p></div>
     <div class="chips" id="chips"></div>
     <div class="anav">
-      <label class="ibtn">⬆ Màj annuel<input type="file" accept=".xlsx,.xls" id="impA" style="display:none"></label>
+      <label class="ibtn adm">⬆ Màj annuel<input type="file" accept=".xlsx,.xls" id="impA" style="display:none"></label>
       <button class="arr" onclick="chMois(-1)">‹</button>
       <div class="mois-lbl" id="moisLbl"></div>
       <button class="arr" onclick="chMois(1)">›</button>
     </div>
   </div>
   <div class="card sbar">
-    <div><h4>Données suivi VO</h4><p id="sst">Chargement...</p><p style="font-size:10px;color:#bbb;margin-top:2px">Version du 03/11/2026</p></div>
+    <div><h4>Données suivi VO</h4><p id="sst">Chargement...</p><p style="font-size:10px;color:#bbb;margin-top:2px">Version du 01/12/2026</p></div>
     <div style="display:flex;gap:7px">
-      <button class="sbtn reset" onclick="resetAll()">🗑 Réinitialiser</button>
       <button class="sbtn save" onclick="saveAll()">💾 Sauvegarder</button>
     </div>
   </div>
-  <div class="card obj">
+  <!-- Commandes saisies par les vendeurs, en attente de validation (admins uniquement) -->
+  <div class="card pend adm" id="pend" style="display:none"></div>
+  <div class="card obj adm">
     <div class="oblk">
       <div class="olbl">Facture mensuelle</div>
       <div class="orow"><span class="olab">Objectif</span><input type="number" class="oinput" id="oi" value="50" min="1" onchange="updObj()" style="width:84px"><span class="ounit">véhicules</span><span class="ohint" id="or">—</span></div>
@@ -203,16 +248,22 @@ body{font-family:'Inter',sans-serif;background:#F2F2F0;color:#1A1A1A;font-size:1
       </div>
     </div>
   </div>
-  <div class="stitle">Vendeurs — Cliquer le nom pour renommer</div>
+  <div class="stitle" id="tCards">Vendeurs</div>
   <div class="vgrid" id="vgrid"></div>
-  <div class="stitle">Cumul mensuel — Toutes équipes</div>
-  <div class="cgrid" id="cgrid"></div>
+  <div class="stitle adm">Cumul mensuel — Toutes équipes (commandes validées)</div>
+  <div class="cgrid adm" id="cgrid"></div>
   <div class="stitle">
-    Ventes du mois par vendeur
-    <label class="ibtn" style="text-transform:none;letter-spacing:0;font-size:10px">⬆ Importer factures<input type="file" accept=".xlsx,.xls" id="impM" style="display:none"></label>
-    <button class="ibtn" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px" onclick="dedupe()">🧹 Doublons</button>
-    <button class="ibtn" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px" onclick="exportCmd(false)">⬇ Exporter le mois</button>
-    <button class="ibtn" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px" onclick="exportCmd(true)">⬇ Exporter tout</button>
+    <span id="tVentes">Ventes du mois par vendeur</span>
+    <label class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px">⬆ Importer factures<input type="file" accept=".xlsx,.xls" id="impM" style="display:none"></label>
+    <button class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px" onclick="dedupe()">🧹 Doublons</button>
+    <button class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px" onclick="exportCmd(false)">⬇ Exporter le mois</button>
+    <button class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px" onclick="exportCmd(true)">⬇ Exporter tout</button>
+    <button class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px" onclick="shareWA()">💬 WhatsApp</button>
+    <select id="sortsel" class="ibtn" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px;padding:5px 8px" onchange="setSort(this.value)" title="Classement des commandes dans chaque vendeur">
+      <option value="attente">Classer : My Ana en attente d'abord</option>
+      <option value="facture">Classer : à facturer d'abord</option>
+      <option value="saisie">Classer : ordre de saisie</option>
+    </select>
   </div>
   <div id="vsecs"></div>
 </div>
@@ -220,6 +271,8 @@ body{font-family:'Inter',sans-serif;background:#F2F2F0;color:#1A1A1A;font-size:1
   <div class="modal">
     <div class="mhd"><h3 id="mtit">Ajouter</h3><button class="mx" onclick="cov()">✕</button></div>
     <div class="mbd">
+      <div class="mnote" id="fmot"></div>
+      <div class="minfo" id="finfo" style="display:none">Votre commande sera envoyée à la direction pour validation. Elle ne compte dans les chiffres qu'une fois validée.</div>
       <input type="hidden" id="evi"><input type="hidden" id="eidx">
       <div class="f2">
         <div class="fr"><label>Date</label><input type="text" id="fd" placeholder="JJ/MM/AAAA"></div>
@@ -235,9 +288,9 @@ body{font-family:'Inter',sans-serif;background:#F2F2F0;color:#1A1A1A;font-size:1
       </div>
       <div class="f2">
         <div class="fr"><label>My Ana</label><select id="fmy"><option value="">—</option><option value="valide">✓ Validé</option><option value="attente">⏳ Attente</option></select></div>
-        <div class="fr"><label>Facturé</label><select id="ffa"><option value="">—</option><option value="oui">Oui</option></select></div>
+        <div class="fr adm"><label>Facturé</label><select id="ffa"><option value="">—</option><option value="oui">Oui</option></select></div>
       </div>
-      <div class="fr"><label>Statut</label><select id="fan"><option value="">Vente en cours</option><option value="annule">❌ Annulée (retirée des compteurs)</option></select></div>
+      <div class="fr adm"><label>Statut</label><select id="fan"><option value="">Vente en cours</option><option value="annule">❌ Annulée (retirée des compteurs)</option></select></div>
       <div class="fr"><label>Options</label>
         <div class="ckg">
           <label class="ck"><input type="checkbox" id="xfi"> FI</label>
@@ -257,7 +310,7 @@ body{font-family:'Inter',sans-serif;background:#F2F2F0;color:#1A1A1A;font-size:1
     <div class="mft">
       <button class="btn btnd" id="bdel" onclick="delV()" style="display:none;margin-right:auto">Supprimer</button>
       <button class="btn btns" onclick="cov()">Annuler</button>
-      <button class="btn btnp" onclick="savV()">Enregistrer</button>
+      <button class="btn btnp" id="bsav" onclick="savV()">Enregistrer</button>
     </div>
   </div>
 </div>
@@ -266,7 +319,7 @@ body{font-family:'Inter',sans-serif;background:#F2F2F0;color:#1A1A1A;font-size:1
 const SB_URL = 'https://mcxkadaorfvphcpcbilc.supabase.co';
 const SB_KEY = 'sb_publishable_U1elRvWbupuQq_xRlKefRg_NShc0vWK';
 const SB_TABLE = 'Commande%20VO';
-const SB_HDR = {'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'};
+const BASE_TITLE = document.title;
 
 const MNOMS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 const VDEF=[
@@ -280,22 +333,87 @@ const VDEF=[
 ];
 // La marge mensuelle dégagée ne compte que ces vendeurs (+ Cession, Marchand, Alcopa via l'import)
 const VMARGE=['CHAUMONT','DONATO','LE GALLO','SAEZ','ROUTARD'];
-
-// ── DONNÉES EXCEL INTÉGRÉES ──
-const EXCEL = {"CHAUMONT": [{"date": "Jeu 1", "modele": "SWIFT", "immat": "GW-688-PK", "client": "FERAT", "marge": -3066.62, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "GLE", "immat": "GT-723-GC", "client": "ECO RENOV", "marge": -2473.0, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": true, "plus120": false, "ca": 66199.23, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "CLASSE A", "immat": "HA-470-PS", "client": "GABRIELE", "marge": -1017.79, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "R604", "immat": "HH-614-ZD", "client": "PAYTWEAK", "marge": 12139.79, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 100000.0, "mois": 0, "annee": 2026, "moisCde": 11, "anneeCde": 2025}, {"date": "Dim 1", "modele": "CLASSE A", "immat": "FH-715-TT", "client": "PASTORINO", "marge": 3293.86, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 8000.0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLE 350DE", "immat": "GV-654-KP", "client": "ERIC STENWAGA", "marge": 6534.11, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 78067.76, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLC", "immat": "GN-388-JP", "client": "GASTRONOME", "marge": 2280.86, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": true, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLE", "immat": "HH-391-DL", "client": "SOTO", "marge": 7486.71, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA 250E", "immat": "HC-429-TZ", "client": "BOUSSAUD", "marge": -797.53, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": true, "plus120": false, "ca": 36595.24, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "GLA", "immat": "HC-781-BV", "client": "HOCKMEIR", "marge": 645.77, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "CLASSE C", "immat": "EL-653-ZE", "client": "CAPPELAERE", "marge": 1329.26, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 11, "anneeCde": 2025}, {"date": "Jeu 1", "modele": "MODEL  3", "immat": "GB-063-TC", "client": "RANAIVOSOLO", "marge": 1300.94, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "CX30", "immat": "GJ-396-TK", "client": "CULLUYERE", "marge": 1505.83, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "F2", "immat": "FS-105-MW", "client": "CRAHAY", "marge": 1678.3, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 14571.76, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "TESLA", "immat": "GS-720-GL", "client": "SARVARIE", "marge": 2204.8, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "CLASSE C", "immat": "GX-857-BV", "client": "THC HOLDING", "marge": 3239.25, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 8000.0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "CLASSE A", "immat": "FX-311-KV", "client": "OUNAS", "marge": 5224.0, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE A", "immat": "GL-308-BW", "client": "BROVIA", "marge": 780.83, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLC", "immat": "GM-997-GK", "client": "GLOBAL INSURANCE", "marge": 1090.0, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "EQB", "immat": "GX-230-WE", "client": "ROMETTI", "marge": 2340.0, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 23326.0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLB", "immat": "GL-676-TS", "client": "HATTON", "marge": 2875.93, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "F2", "immat": "GD-315-CQ", "client": "GARCIA", "marge": 3155.27, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLE 350DE", "immat": "GG-963-YM", "client": "MACHADO RIBEIRO", "marge": 5284.07, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLE", "immat": "HA-820-BG", "client": "AGENCE FRANCAISE", "marge": 3383.29, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA", "immat": "GX-292-VA", "client": "ALESI", "marge": 18.0, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE C", "immat": "HD-465-CA", "client": "CHEFFAJ", "marge": 2195.04, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "F2", "immat": "FC-072-QK", "client": "LESSATINI", "marge": 550.0, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA", "immat": "HC-736-AL", "client": "PINTEAU", "marge": -2654.04, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE A", "immat": "HB-953-AA", "client": "RAMPON", "marge": 245.33, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": true, "voe": false, "plus120": false, "ca": 26976.26, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA", "immat": "GD-758-MJ", "client": "VIGNONI", "marge": 545.37, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE A", "immat": "GE-982-VR", "client": "ZOCCO", "marge": 1922.97, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE A", "immat": "GV-665-KE", "client": "CALBOCCI", "marge": 1090.0, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 26574.16, "mois": 3, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE A", "immat": "FT-958-GY", "client": "LIEGE", "marge": 3621.82, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "S3", "immat": "EY-781-RK", "client": "RISSO", "marge": 4164.63, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Mer 1", "modele": "SMART", "immat": "GC-898-NM", "client": "RUBER", "marge": 1337.16, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Mer 1", "modele": "GLE", "immat": "GT-940-HT", "client": "BOUTEFROY", "marge": 8601.21, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 8000.0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Ven 1", "modele": "GLA", "immat": "GJ-675-VT", "client": "DESSAGNE", "marge": -260.76, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "GLA", "immat": "HC-744-WH", "client": "SERINET", "marge": 758.75, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": true, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "GLC", "immat": "GZ-513-ZK", "client": "ANGELETTI", "marge": 1695.47, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Ven 1", "modele": "EQA", "immat": "GX-606-VG", "client": "GULBRANDSEN", "marge": 4142.62, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Lun 1", "modele": "GLA 250E", "immat": "HC-617-AL", "client": "GIUGE", "marge": 1456.3, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": true, "plus120": false, "ca": 35796.33, "mois": 5, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Lun 1", "modele": "GLA", "immat": "GT-875-VG", "client": "JAUVAT", "marge": 250.0, "myana": "", "facture": false, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 5, "annee": 2026, "moisCde": 5, "anneeCde": 2026}, {"date": "Lun 1", "modele": "GLA", "immat": "HC-946-SD", "client": "LEGRAND", "marge": 590.44, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": true, "plus120": false, "ca": 29187.86, "mois": 5, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Lun 1", "modele": "GLA", "immat": "HJ-825-MH", "client": "ZARTARIAN", "marge": 427.3, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 5, "annee": 2026, "moisCde": 5, "anneeCde": 2026}, {"date": "Lun 1", "modele": "GLB", "immat": "GJ-465-YY", "client": "ASSOR", "marge": 6189.72, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 5, "annee": 2026, "moisCde": 5, "anneeCde": 2026}, {"date": "Lun 1", "modele": "CLASSE A", "immat": "HD-047-PL", "client": "SEMINARA -KOSINSKI", "marge": 918.0, "myana": "", "facture": false, "fi": true, "mad": false, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 5, "annee": 2026, "moisCde": 5, "anneeCde": 2026}, {"date": "Lun 1", "modele": "CLASSE A", "immat": "GK-002-EF", "client": "MAILLARD", "marge": 1111.0, "myana": "", "facture": false, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 5, "annee": 2026, "moisCde": 5, "anneeCde": 2026}, {"date": "Lun 1", "modele": "EQS", "immat": "HC-984-VX", "client": "TAXI VERGINE", "marge": 1272.83, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 5, "annee": 2026, "moisCde": 3, "anneeCde": 2026}], "DONATO": [{"date": "Dim 1", "modele": "CLASSE A", "immat": "HJ-082-JN", "client": "MOURTADA", "marge": -1648.66, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA 200D", "immat": "GJ-025-EJ", "client": "FONTANILI OLIVIER", "marge": -743.45, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "EQB", "immat": "GH-838-RJ", "client": "KLEIN", "marge": 3124.14, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE A", "immat": "GR-473-SQ", "client": "LE SERT", "marge": 3177.84, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": true, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 18989.25, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE A", "immat": "FM-717-FM", "client": "LEFEVRE", "marge": 3544.53, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE A", "immat": "GC-642-WP", "client": "MARCURAT", "marge": 2023.51, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 16370.76, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "GLA 250", "immat": "FX-937-XA", "client": "DELAET", "marge": -1228.62, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "GLA 250", "immat": "GL-904-JF", "client": "BOULINGUEZ", "marge": 676.99, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "CLASSE A", "immat": "GP-875-EP", "client": "ABADIE -LUQUET", "marge": 1478.72, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "CLA", "immat": "GJ-916-GG", "client": "ROS PLOMBERIE", "marge": 4244.64, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "CLASSE A", "immat": "GG-021-TG", "client": "LUI-HIN TSAN", "marge": 3390.3, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 11, "anneeCde": 2025}, {"date": "Jeu 1", "modele": "CLASSE  E", "immat": "GW-270-KK", "client": "VORONOV", "marge": 1890.19, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "EQE", "immat": "GY-695-TM", "client": "PANTAENIUS", "marge": 2893.81, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": true, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "RANGE", "immat": "GG-698-ZF", "client": "MONVOISIN", "marge": 3032.81, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": true, "cession": false, "reprise": false, "voe": true, "plus120": false, "ca": 23802.3, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "CLASSE A", "immat": "GD-666-YL", "client": "DUFAIT", "marge": 5152.49, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE C", "immat": "GG-374-XW", "client": "CHIAPETTA", "marge": 1332.46, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLE 350DE", "immat": "GK-772-JH", "client": "BERGERON", "marge": 1657.01, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE A", "immat": "GV-059-MF", "client": "COLACCIO", "marge": 1807.59, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA", "immat": "FS-672-YJ", "client": "BONFIGLIO", "marge": 1614.2, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE A", "immat": "HB-443-YT", "client": "CHARBIT", "marge": -436.34, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA", "immat": "HC-796-XV", "client": "IBRA MARKET", "marge": 869.23, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 24062.59, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA", "immat": "GJ-927-RD", "client": "RITZ", "marge": 2761.61, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "KAMIQ", "immat": "GQ-394-MJ", "client": "COULET", "marge": 534.11, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 8012.76, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE A", "immat": "FV-736-NG", "client": "BADAOUI", "marge": 792.8, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 16000.25, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "GLA", "immat": "HC-714-AL", "client": "NJR HOME", "marge": 834.93, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE A  250E", "immat": "HD-643-WR", "client": "MARTINA", "marge": 1806.81, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE A", "immat": "GH-484-TS", "client": "MELCHIORETTO", "marge": 2388.84, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE A", "immat": "HC-362-VR", "client": "PISANI", "marge": 2791.33, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 8329.25, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE A", "immat": "HB-214-YT", "client": "BISTARELLI", "marge": 1296.74, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": true, "ca": 24095.63, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "ARKANA", "immat": "GM-845-BV", "client": "BARTHEYE", "marge": 2480.54, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "GLA", "immat": "GP-469-SJ", "client": "LA SERRE", "marge": 2585.13, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE A", "immat": "GH-056-EB", "client": "DRIZI", "marge": 1397.35, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLA", "immat": "HD-586-RD", "client": "AKAROUID", "marge": 1410.4, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 27254.42, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "GLA", "immat": "208S", "client": "CUTAIA", "marge": 2158.58, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": true, "plus120": false, "ca": 21711.37, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE E", "immat": "GT-951-GA", "client": "RIVIERA PRESTIGE", "marge": 4373.23, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE A", "immat": "HA-476-PP", "client": "MAAZA", "marge": 229.78, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Ven 1", "modele": "CLASSE A", "immat": "HD-071-WH", "client": "DOLCE DRAGO PONZO", "marge": 1327.23, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "EQA", "immat": "GE-707-XQ", "client": "OUERGHI", "marge": 1466.77, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": true, "plus120": false, "ca": 18451.01, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "CLASSE B", "immat": "GQ-827-TG", "client": "PILLE", "marge": 1983.89, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "GLC 300E", "immat": "GS-382-HL", "client": "PORTELLA", "marge": 3511.98, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "TIGUAN", "immat": "HE-202-QQ", "client": "POISSONNET", "marge": 3728.36, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "X4", "immat": "FT-379-BY", "client": "MIRCESCU", "marge": 5382.13, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 23825.76, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "GLB", "immat": "GT-056-GX", "client": "BIRD", "marge": 5311.48, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "CLASSE C", "immat": "GZ-755-SQ", "client": "LEITE", "marge": 5233.89, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 40502.38, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "SERIE 4", "immat": "EP-809-NV", "client": "DRISSI", "marge": 6985.24, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "GLE", "immat": "GZ-426-PG", "client": "LION INDUSTRIE", "marge": 11840.33, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 92228.13, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "GLA", "immat": "GM-617-RZ", "client": "HELAL", "marge": 3078.0, "myana": "", "facture": false, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Lun 1", "modele": "CLASSE A", "immat": "HA-558-FH", "client": "BENAISSA", "marge": 0.0, "myana": "", "facture": false, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 5, "annee": 2026, "moisCde": 5, "anneeCde": 2026}], "LE GALLO": [{"date": "Dim 1", "modele": "CLS", "immat": "DA-418-HB", "client": "VISITAYEV", "marge": 500.0, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA 200D", "immat": "FT-897-JV", "client": "PERRIER", "marge": 1172.78, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "CLASSE A", "immat": "FJ-929-YE", "client": "BELLE", "marge": 170.56, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "GLA 200", "immat": "GS-160-ZA", "client": "OKALA", "marge": 4812.35, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 25000.0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "GLE", "immat": "HB-515-ED", "client": "BENSOUNA", "marge": 5051.72, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Dim 1", "modele": "Q2", "immat": "GD-970-KM", "client": "AUTO SPORT TOULON", "marge": 3398.67, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "RAV 4", "immat": "EH400075", "client": "CALIPPE", "marge": 1093.16, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": true, "plus120": false, "ca": 35602.3, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "2008", "immat": "HF-657-AK", "client": "MATNEY", "marge": 3728.64, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLC", "immat": "GZ-656-ZK", "client": "VARENE", "marge": 1996.1, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 8000.0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "MINI", "immat": "GV-752-LL", "client": "PAUJEMA", "marge": 3106.97, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 11, "anneeCde": 2025}, {"date": "Dim 1", "modele": "CLA", "immat": "GV-373-ZC", "client": "LENOIR", "marge": 0.0, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE A", "immat": "GX-382-MN", "client": "VANBAELINGHEM", "marge": 534.1, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 15000.0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "CLASSE A", "immat": "HB-410-YT", "client": "FERNANDEZ", "marge": -251.55, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "TESLA", "immat": "GR-505-ZS", "client": "GASIGLIA", "marge": 1579.81, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Dim 1", "modele": "EQB", "immat": "GT-066-JF", "client": "BERTHAUD", "marge": 2012.82, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA", "immat": "GW-842-TX", "client": "BOISSIERE", "marge": -3450.37, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": true, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "AMG GT", "immat": "FJ-539-EB", "client": "MARTINS GONCALVES", "marge": 4313.87, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "AUDI", "immat": "HD-272-XD", "client": "ROVERA", "marge": 175.31, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "AUDI", "immat": "HC-601-EV", "client": "ROVERA", "marge": 886.97, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "SERIE 3", "immat": "FT-903-VN", "client": "LAKHCHAI", "marge": -520.88, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 11, "anneeCde": 2025}, {"date": "Mer 1", "modele": "SMART", "immat": "GJ-216-VX", "client": "LA SALVIA", "marge": 1143.83, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE A", "immat": "FH-912-LF", "client": "MARTINS RODRIGUEZ", "marge": 848.46, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Mer 1", "modele": "ARONA", "immat": "6090MSR", "client": "HUMMEL", "marge": 1285.91, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE A", "immat": "HD-847-PG", "client": "VIROLET", "marge": 1740.52, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "GLA 250E", "immat": "GK-330-VB", "client": "BEN NEJMA", "marge": 3245.83, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "GLA", "immat": "GG-183-XN", "client": "S2L", "marge": 1090.0, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 26396.64, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "GLA 250E", "immat": "GW-138-AC", "client": "SPINAZZOLA", "marge": 2679.92, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": true, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 12000.0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE A", "immat": "HA-940-PS", "client": "COSTE", "marge": 1037.99, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": true, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Ven 1", "modele": "GLA", "immat": "GK-709-CC", "client": "YK ARCHITECTURES", "marge": -1963.21, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": true, "coyote": false, "protech": false, "euro": true, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Ven 1", "modele": "CLASSE S", "immat": "HD-382-CA", "client": "WD CONSEILS", "marge": 4110.44, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Lun 1", "modele": "GLA 205E", "immat": "HC-980-SD", "client": "CORREIA", "marge": 3631.88, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": true, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 21706.13, "mois": 5, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "Q2", "immat": "HD-772-MP", "client": "HOWARD", "marge": 3920.0, "myana": "", "facture": false, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": true, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Lun 1", "modele": "CLASSE G", "immat": "GD-939-HM", "client": "MDA", "marge": 6250.0, "myana": "", "facture": false, "fi": false, "mad": true, "bulbee": true, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 5, "annee": 2026, "moisCde": 5, "anneeCde": 2026}], "SAEZ": [{"date": "Jeu 1", "modele": "CLASSE", "immat": "DX-439-EE", "client": "REYGNIER", "marge": 4449.47, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 11, "anneeCde": 2025}, {"date": "Dim 1", "modele": "MG3", "immat": "HE-805-QQ", "client": "PAPPALARDO", "marge": 2185.0, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 12902.0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "218D", "immat": "EQ-816-XK", "client": "LEONARDI", "marge": 2408.57, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": true, "protech": false, "euro": true, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE A", "immat": "HA-914-PQ", "client": "TOSAS F", "marge": 2482.32, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": true, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLA", "immat": "GJ-954-HS", "client": "SEBAH", "marge": 2522.98, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 21104.76, "mois": 1, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "GLA", "immat": "HJ-542-NP", "client": "GARCIA", "marge": 2146.43, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": true, "plus120": true, "ca": 36013.97, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "CLASSE A", "immat": "HA-372-PS", "client": "SAID", "marge": 3732.85, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 13983.76, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "GLC 300", "immat": "GZ-935-ZK", "client": "COURTIGO", "marge": 6363.9, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "GLE", "immat": "GL-478-HT", "client": "HATEM", "marge": 5344.33, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA 200D", "immat": "GH-248-DZ", "client": "CARVALHO DE PINA", "marge": 5886.5, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "F2", "immat": "GK-907-JZ", "client": "BG & ASSOCIES", "marge": 791.29, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 11, "anneeCde": 2025}, {"date": "Dim 1", "modele": "GLA", "immat": "HC-425-FS", "client": "ALFARO", "marge": -278.98, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "MAZDA3", "immat": "GH-114-GQ", "client": "PAUL -HAZARD", "marge": 1183.7, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLA", "immat": "GK-848-QY", "client": "CIARDI", "marge": 2567.51, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE C", "immat": "GK-805-HY", "client": "GRAVA", "marge": 3004.7, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": true, "plus120": false, "ca": 32491.67, "mois": 1, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "GLA  250E", "immat": "GW-856-TX", "client": "DONADEY", "marge": -2201.65, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": true, "plus120": true, "ca": 29166.67, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "GLC", "immat": "GG-716-CA", "client": "SCIMONE", "marge": 42.84, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "GLA 250E", "immat": "HC-612-AL", "client": "COMEBAT", "marge": 1882.84, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "CLASSE A", "immat": "GA-130-WY", "client": "DALL OLIO", "marge": 1926.28, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 7939.76, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "CLASSE E", "immat": "FQ-074-QG", "client": "PLOMBEKO", "marge": 3344.34, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "CLA", "immat": "GL-656-BP", "client": "SAVOLDELLI", "marge": 3418.08, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "A1", "immat": "GK-090-QT", "client": "LARSONNIER", "marge": 4963.35, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Jeu 1", "modele": "GLE", "immat": "GH-787-YX", "client": "BURDUJA", "marge": 6951.63, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 53998.0, "mois": 0, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLC", "immat": "FM-692-DD", "client": "RADINEZ", "marge": 4929.86, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 15000.0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "X6", "immat": "GM-856-CD", "client": "REVUZ", "marge": 7431.71, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": true, "protech": true, "euro": true, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "F2", "immat": "GL-281-DK", "client": "BOUCHOT", "marge": 3242.6, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Mer 1", "modele": "GLA", "immat": "HD-766-DD", "client": "COULOMBEL", "marge": 3473.4, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": true, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": true, "plus120": false, "ca": 31888.13, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLA", "immat": "HC-086-KY", "client": "GATTI", "marge": 1895.86, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 23790.0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "GLA", "immat": "FJ-744-PF", "client": "PRESTAT", "marge": 2805.94, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Mer 1", "modele": "GLE", "immat": "FV-216-LN", "client": "TLS BATIMENT", "marge": 5317.35, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": true, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 38809.76, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE A", "immat": "GT-994-FY", "client": "FETHI", "marge": 1718.56, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Ven 1", "modele": "GLA", "immat": "3239MYG", "client": "THILLET", "marge": -3549.15, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": true, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Ven 1", "modele": "GLA", "immat": "HK-755-ZM", "client": "CESARONI", "marge": -2149.13, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Ven 1", "modele": "CLASSE A A", "immat": "HD-437-CV", "client": "GILBERTE", "marge": 476.91, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "GLC 300E", "immat": "FT-575-MX", "client": "BALTUS", "marge": 2579.71, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 31818.56, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "CLASSE A", "immat": "HF-013-DE", "client": "STRICKLAND", "marge": 3884.8, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "EQA", "immat": "HC-427-AR", "client": "BRIARD", "marge": 4495.95, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "CLASSE C", "immat": "HD-984-ZZ", "client": "GENERALE DE CONSTRUCTION", "marge": 4958.51, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": true, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Lun 1", "modele": "EQB", "immat": "GN-464-NN", "client": "BAZIN", "marge": 750.83, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 5, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE G", "immat": "HA-864-AT", "client": "PETROV ENERGY", "marge": 5000.0, "myana": "", "facture": false, "fi": false, "mad": true, "bulbee": false, "coyote": true, "protech": true, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": true, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Ven 1", "modele": "CLASSE C", "immat": "HD-781-QL", "client": "JUST IN TIMZ", "marge": -2500.0, "myana": "", "facture": false, "fi": false, "mad": true, "bulbee": true, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}], "ROUTARD": [{"date": "Dim 1", "modele": "CLASSE  A", "immat": "HJ-336-JN", "client": "POUYLEAU", "marge": 139.79, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": true, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA 200D", "immat": "3195MYG", "client": "GLM ALPILLES", "marge": 437.18, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "EQA", "immat": "GK-369-DG", "client": "FIDICIARE EXPERTISE", "marge": 2284.77, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA 220D", "immat": "FT-792-BX", "client": "OLIVERO", "marge": 2305.51, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": true, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLA", "immat": "GF-761-MQ", "client": "ABDOUL WAHABI", "marge": 3501.29, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE A", "immat": "HA-864-PR", "client": "BAAILI", "marge": 3685.52, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 38596.76, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "EQE", "immat": "HB-458-AX", "client": "CHUVAEVA", "marge": 346.42, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "MINI", "immat": "GG-859-KF", "client": "ZRIBI", "marge": 2014.59, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 4800.0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE A", "immat": "GH-071-DL", "client": "MORICE", "marge": 222.81, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "MG4", "immat": "GR-380-EY", "client": "OUAQERROUCH", "marge": 707.3, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "ASTRA", "immat": "GP-828-FQ", "client": "ROSFELDER", "marge": 1823.53, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Dim 1", "modele": "F2", "immat": "GR-473-NC", "client": "DRAPERI", "marge": 2829.49, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLC", "immat": "GS-106-AR", "client": "PEYRROS", "marge": 3468.06, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE B", "immat": "FT-938-XN", "client": "SERGE BORDIN", "marge": 3477.51, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 0, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE C", "immat": "HD-895-PG", "client": "JOHN HAIGH", "marge": 3509.25, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": true, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA 250 E", "immat": "HD-527-CV", "client": "AGOERGES", "marge": 3544.56, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "MINI", "immat": "FV-811-VA", "client": "BERTRAND", "marge": 4011.2, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 16129.76, "mois": 1, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLE", "immat": "GW-585-NF", "client": "ABF SAS", "marge": 1265.83, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": true, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLC", "immat": "GE-087-QA", "client": "AVA LUXURY", "marge": 4018.95, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA", "immat": "HC-531-PP", "client": "BOHIN", "marge": 2952.29, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLC", "immat": "GH-633-BX", "client": "DOS SANTOS", "marge": -600.81, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": true, "plus120": true, "ca": 32166.67, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA", "immat": "HB-033-WE", "client": "BOR", "marge": 763.54, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA", "immat": "HA-581-EJ", "client": "GAIT", "marge": 4234.21, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE C", "immat": "EY-064-SB", "client": "GOSIO", "marge": 1622.35, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 18600.0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "FIAT", "immat": "GJ-390-QP", "client": "CHOKKO", "marge": -998.23, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": true, "plus120": false, "ca": 12653.13, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE C", "immat": "HC-546-AL", "client": "KHALOUAOUI", "marge": -1376.4, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA", "immat": "GD-874-JQ", "client": "COUTIN", "marge": 287.0, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLC", "immat": "GW-557-PV", "client": "DUBELCCO", "marge": 1737.5, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA", "immat": "3268MYG", "client": "ICART", "marge": 2163.17, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE A", "immat": "ES-450-GM", "client": "LEO", "marge": 973.32, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": true, "voe": false, "plus120": false, "ca": 18234.46, "mois": 2, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "IGNIS", "immat": "GR-765-DD", "client": "MC EXPORT", "marge": 1166.67, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA", "immat": "HD-959-YL", "client": "MORAINE", "marge": 679.75, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE  A", "immat": "HJ-626-VC", "client": "MATE", "marge": 441.23, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "TCROSS", "immat": "GJ-377-XX", "client": "MATTAS", "marge": 227.61, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "F2", "immat": "GD-206-LJ", "client": "SCIARRA", "marge": 631.88, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE C", "immat": "HD-853-QL", "client": "SOLY", "marge": 681.74, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "YARIS", "immat": "GL-920-SH", "client": "MC EXPORT", "marge": 750.0, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "GLA", "immat": "HK-464-BF", "client": "TREMOLIERE", "marge": -935.32, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": true, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "X3", "immat": "GK-171-PT", "client": "PHAURE", "marge": 349.4, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 1, "anneeCde": 2026}, {"date": "Dim 1", "modele": "A3", "immat": "HE-841-NM", "client": "TAIB", "marge": 1243.0, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Dim 1", "modele": "CLASSE C", "immat": "GY-684-TM", "client": "TRIQUENAUX", "marge": 2430.0, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": true, "plus120": false, "ca": 26845.63, "mois": 2, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE A", "immat": "HB-265-YT", "client": "QUIGNON /PALLANCA", "marge": -1215.35, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Mer 1", "modele": "GLA", "immat": "HD-568-CV", "client": "SARDA", "marge": 563.39, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "GLA", "immat": "HC-162-BB", "client": "BATTISTONI", "marge": 1777.35, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "Q2", "immat": "HL-048-EE", "client": "JOUANIN", "marge": 698.88, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 18495.5, "mois": 3, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Mer 1", "modele": "PEUGEOT", "immat": "HK-398-SX", "client": "BUI", "marge": 1560.56, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 14880.9, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE A", "immat": "HA-617-PS", "client": "DNIDENE", "marge": 232.07, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 28904.0, "mois": 3, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE A", "immat": "FY-102-AL", "client": "RAINAUD", "marge": 1393.69, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "YARIS", "immat": "GM-158-ES", "client": "MC EXPORT", "marge": 750.0, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "RAV 4", "immat": "EH96022", "client": "ROSFELDER", "marge": 1250.0, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Mer 1", "modele": "FIAT 500", "immat": "HK-896-QE", "client": "MANUGUERRA", "marge": 1299.5, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 17585.76, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "GLE", "immat": "GB-252-NH", "client": "ZENOU", "marge": 2241.12, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "GLC", "immat": "FS-980-EN", "client": "AHMETOVIC", "marge": 3937.17, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 8000.0, "mois": 3, "annee": 2026, "moisCde": 2, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CLASSE A", "immat": "FV-424-FQ", "client": "LASPERGES", "marge": 1074.52, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "GLC", "immat": "GS-159-QG", "client": "MEYER", "marge": 2365.0, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "GLA", "immat": "GV-813-KC", "client": "LAURENT", "marge": 2739.22, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "CAYENNE", "immat": "GK-858-VJ", "client": "SARL ROC", "marge": 9935.38, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 78537.76, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "TESLA", "immat": "GV-956-DA", "client": "MEYNIER", "marge": 2024.8, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 30900.0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "GLE", "immat": "672Y", "client": "ORIENTALYS NEGOCE", "marge": 2534.87, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 56000.0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Mer 1", "modele": "YARIS", "immat": "GN-360-ZY", "client": "MC EXPORT", "marge": 750.0, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 3, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Ven 1", "modele": "GLC", "immat": "GG-476-RB", "client": "JAMA", "marge": 20.0, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 3523.76, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "POLO", "immat": "GT-121-AW", "client": "HUBERT", "marge": 218.38, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "C3", "immat": "GP-756-HF", "client": "HASSEN", "marge": 859.96, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "JEEP", "immat": "GD-816-LB", "client": "DUTRIAUX", "marge": 1151.47, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "GLC", "immat": "GF-666-EA", "client": "CAIULO", "marge": 1065.61, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": false, "voe": false, "plus120": false, "ca": 8809.0, "mois": 4, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Ven 1", "modele": "CORSA", "immat": "GG-997-GM", "client": "BERNARD", "marge": 1359.94, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": true, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "F2", "immat": "GH-698-PA", "client": "MARTIN", "marge": 1806.34, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "F2", "immat": "GE-866-YV", "client": "VON FURSTENBERG", "marge": 2849.71, "myana": "", "facture": true, "fi": false, "mad": false, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "CLASSE A", "immat": "FY-257-CL", "client": "BROQUA", "marge": 2931.32, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "CLA", "immat": "HD-575-RD", "client": "SARL AD ASTRA", "marge": 3089.54, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": true, "plus120": false, "ca": 31778.48, "mois": 4, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Ven 1", "modele": "GLC", "immat": "GX-638-AA", "client": "QUIGNON", "marge": 4052.93, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": true, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "EQB", "immat": "GX-463-TG", "client": "BOUSEKHSEKH", "marge": 4423.14, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 19900.0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "GLC", "immat": "GX-260-PR", "client": "CAIULO", "marge": 5239.44, "myana": "", "facture": true, "fi": true, "mad": false, "bulbee": true, "coyote": true, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": true, "ca": 8000.0, "mois": 4, "annee": 2026, "moisCde": 3, "anneeCde": 2026}, {"date": "Ven 1", "modele": "CLASSE C", "immat": "HB-335-CS", "client": "STOJANOSKI", "marge": 5554.31, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Ven 1", "modele": "GLB", "immat": "GT-042-GX", "client": "VIGNACOURT", "marge": 6237.06, "myana": "", "facture": true, "fi": true, "mad": true, "bulbee": true, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": true, "plus120": false, "ca": 30776.43, "mois": 4, "annee": 2026, "moisCde": 4, "anneeCde": 2026}, {"date": "Lun 1", "modele": "CLASSE A", "immat": "HD-741-HF", "client": "GINER", "marge": -648.95, "myana": "", "facture": true, "fi": false, "mad": true, "bulbee": false, "coyote": false, "protech": false, "euro": false, "cession": false, "reprise": false, "voe": false, "plus120": false, "ca": 0, "mois": 5, "annee": 2026, "moisCde": 4, "anneeCde": 2026}]};
+// Les données de l'année sont dans Supabase : plus aucune donnée n'est intégrée dans ce fichier
+// (sinon n'importe quel vendeur pourrait lire les ventes des autres en ouvrant le code de la page).
 
 // ── ÉTAT ──
 const _now = new Date();
-let S = {obj:50, objDef:50, objs:{}, objM:{}, extra:{}, mois:_now.getMonth(), annee:_now.getFullYear(), vendeurs:VDEF.map(v=>({...v,ventes:(EXCEL[v.nom]||[]).map(x=>({...x}))}))};
+let S = {obj:50, objDef:50, objs:{}, objM:{}, extra:{}, mois:_now.getMonth(), annee:_now.getFullYear(), vendeurs:VDEF.map(v=>({...v,ventes:[]}))};
+
+// ── CONNEXION (Supabase Auth) ──
+// Chaque personne a son identifiant. Son rôle est dans la table « profils » :
+//   admin   → voit tout, valide les commandes, importe, exporte
+//   vendeur → ne voit QUE ses commandes ; ses saisies arrivent « à valider »
+// Le filtrage est fait par la base elle-même (règles RLS), pas seulement par l'affichage.
+let SESS=null, ME=null, _started=false;
+const isAdm=()=>!!ME&&ME.role==='admin';
+function visV(vi){return isAdm()||(ME&&S.vendeurs[vi].nom===ME.vendeur);}
+function saveSess(s){SESS=s;try{s?localStorage.setItem('vo_sess',JSON.stringify(s)):localStorage.removeItem('vo_sess');}catch(e){}}
+function normSess(j){return {access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),user:j.user};}
+async function authPost(grant,body){
+  const r=await fetch(`${SB_URL}/auth/v1/token?grant_type=${grant}`,{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error_description||j.msg||j.message||('Erreur '+r.status));
+  return normSess(j);
+}
+let _refP=null;
+function refreshTok(){
+  if(!SESS)return Promise.reject(new Error('Pas de session'));
+  if(!_refP)_refP=authPost('refresh_token',{refresh_token:SESS.refresh_token}).then(saveSess).finally(()=>{_refP=null;});
+  return _refP;
+}
+async function api(path,opt={}){
+  if(!SESS)throw new Error('Non connecté');
+  if(Date.now()/1000>SESS.expires_at-60){try{await refreshTok();}catch(e){sessionLost();throw e;}}
+  const go=()=>fetch(SB_URL+path,{...opt,headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SESS.access_token,'Content-Type':'application/json',...(opt.headers||{})}});
+  let r=await go();
+  if(r.status===401){try{await refreshTok();}catch(e){sessionLost();throw e;}r=await go();}
+  return r;
+}
+function showLogin(msg){
+  document.getElementById('login').classList.remove('hide');
+  document.getElementById('lerr').textContent=msg||'';
+  document.getElementById('lbtn').disabled=false;document.getElementById('lbtn').textContent='Se connecter';
+}
+function hideLogin(){document.getElementById('login').classList.add('hide');}
+function sessionLost(){saveSess(null);showLogin('Session expirée : reconnectez-vous.');}
+async function doLogin(e){
+  e.preventDefault();
+  const b=document.getElementById('lbtn');b.disabled=true;b.textContent='Connexion...';
+  document.getElementById('lerr').textContent='';
+  try{
+    const s=await authPost('password',{email:document.getElementById('lem').value.trim().toLowerCase(),password:document.getElementById('lpw').value});
+    saveSess(s);
+    if(_started){location.reload();return;}
+    await boot();
+  }catch(x){
+    showLogin(/invalid/i.test(x.message)?'Email ou mot de passe incorrect':x.message);
+  }
+}
+async function logout(){
+  try{if(SESS)await fetch(`${SB_URL}/auth/v1/logout`,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SESS.access_token}});}catch(e){}
+  saveSess(null);location.reload();
+}
+async function chPwd(){
+  const p=prompt('Nouveau mot de passe (8 caractères minimum) :');if(p===null)return;
+  if(p.length<8){alert('8 caractères minimum.');return;}
+  const r=await api('/auth/v1/user',{method:'PUT',body:JSON.stringify({password:p})}).catch(()=>null);
+  alert(r&&r.ok?'✅ Mot de passe modifié':'⚠️ Modification impossible');
+}
+async function loadMe(){
+  const r=await api(`/rest/v1/profils?select=*&user_id=eq.${SESS.user.id}`);
+  if(!r.ok)throw new Error('Lecture du profil impossible ('+r.status+')');
+  const a=await r.json();
+  if(!a.length)return null;
+  return {...a[0],vendeur:String(a[0].vendeur||'').trim().toUpperCase(),email:SESS.user.email};
+}
 
 // ── SUPABASE (synchro multi-appareils) ──
-// Principe : chaque vente = une ligne en base, repérée par son id. On n'envoie que ce qui a changé
-// (ajout / modification / suppression) et on relit la base toutes les 20 s pour afficher les
-// changements faits sur un autre appareil. Plus aucune réécriture globale de la table.
+// Chaque vente = une ligne en base, repérée par son id. On n'envoie que ce qui a changé
+// et on relit la base toutes les 20 s pour afficher les changements faits ailleurs.
 const SYNC_MS = 20000;
 let _busy=false, _del=[], _cfgId=null, _cfgSig='', _seq=0, _lastRemote='', _loaded=false;
 
-// Objectif par mois : S.objs = {'2026-9':50,...} ; S.objDef = valeur par défaut (ancien objectif unique)
 function objKey(a,m){return a+'-'+m;}
 function objFor(a,m){const v=S.objs[objKey(a,m)];return (v!==undefined&&v!==null)?v:S.objDef;}
 function cfgStr(){return JSON.stringify({def:S.objDef,m:S.objs,mo:S.objM,ex:S.extra});}
@@ -306,10 +424,8 @@ function parseCfg(txt){
   }catch(e){}
   return {def:parseInt(txt)||50,m:{},mo:{},ex:{}};
 }
-// Marge mensuelle dégagée = marge des ventes facturées du mois (vendeurs suivis, en direct)
-// + marge Cession / Alcopa / Marchand de l'Excel, mémorisée à l'import (Direction, Mottas et BDC ne sont pas comptés)
 function margeVend(){
-  return S.vendeurs.filter(v=>VMARGE.includes(v.nom)).flatMap(v=>v.ventes.filter(x=>x.facture===true&&!isAnn(x)&&parseInt(x.mois)===S.mois&&parseInt(x.annee)===S.annee)).reduce((s,x)=>s+(x.marge||0),0);
+  return S.vendeurs.filter(v=>VMARGE.includes(v.nom)).flatMap(v=>v.ventes.filter(x=>x.facture===true&&!isOff(x)&&parseInt(x.mois)===S.mois&&parseInt(x.annee)===S.annee)).reduce((s,x)=>s+(x.marge||0),0);
 }
 function margeAutres(){return S.extra[objKey(S.annee,S.mois)]||0;}
 function eur(n){return Math.round(n).toLocaleString('fr-FR')+' €';}
@@ -317,7 +433,7 @@ async function updObjM(){
   S.objM[objKey(S.annee,S.mois)]=parseFloat(document.getElementById('omi').value)||0;
   rProg();await saveAll();
 }
-// Dépôt vente : mémorisé dans la colonne texte « myana » sous la forme 'valide+dv' (aucune colonne à ajouter dans Supabase)
+// Dépôt vente : mémorisé dans la colonne texte « myana » sous la forme 'valide+dv'
 function serMy(vt){return (vt.myana||'')+(vt.depot?'+dv':'');}
 function parseMy(t){const p=String(t||'').split('+');return {myana:p[0]||'',depot:p.slice(1).includes('dv')};}
 function rowOf(v,vt){
@@ -329,17 +445,18 @@ function rowOf(v,vt){
     reprise:!!vt.reprise,voe:!!vt.voe,plus120:!!vt.plus120,ca:vt.ca||0,
     mois:vt.mois??0,annee:vt.annee||2026,mois_cde:vt.moisCde??vt.mois??0,
     annee_cde:vt.anneeCde||vt.annee||2026,
+    statut_valid:vt.sv||'valide',motif_refus:vt.motif||'',
   };
 }
 function cfgRow(){
   return {vendeur:'__CFG__',modele:cfgStr(),immat:String(S.mois),client:String(S.annee),
     marge:0,myana:'',facture:false,fi:false,mad:false,bulbee:false,coyote:false,protech:false,
     euro:false,cession:false,reprise:false,voe:false,plus120:false,ca:0,
-    mois:S.mois,annee:S.annee,mois_cde:S.mois,annee_cde:S.annee};
+    mois:S.mois,annee:S.annee,mois_cde:S.mois,annee_cde:S.annee,statut_valid:'valide',motif_refus:''};
 }
 function localDirty(){
   if(_del.length) return true;
-  if(cfgStr()!==_cfgSig) return true;
+  if(isAdm()&&cfgStr()!==_cfgSig) return true;
   for(const v of S.vendeurs) for(const vt of v.ventes){
     if(vt._id==null||vt._sig!==JSON.stringify(rowOf(v,vt))) return true;
   }
@@ -348,36 +465,40 @@ function localDirty(){
 
 async function sbFetch(){
   try{
-    const r = await fetch(`${SB_URL}/rest/v1/${SB_TABLE}?select=*&order=id`,{headers:SB_HDR});
-    if(!r.ok){console.error('Load error:',r.status);return null;}
+    const r = await api(`/rest/v1/${SB_TABLE}?select=*&order=id`);
+    if(!r.ok){console.error('Load error:',r.status,await r.text());return null;}
     return await r.json();
   }catch(e){console.error('sbFetch exception:',e);return null;}
 }
 
+function ini(n){return String(n).split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();}
 function applyRows(rows){
   const cfg = rows.find(r=>r.vendeur==='__CFG__');
-  // On ne restaure que l'objectif ; le mois/année reste calé sur la date du jour (voir const _now).
   if(cfg){
     _cfgId=cfg.id;
-    const el=document.getElementById('oi');
+    const el=document.getElementById('oi'),el2=document.getElementById('omi');
     const pc=parseCfg(cfg.modele);
     _cfgSig=JSON.stringify({def:pc.def,m:pc.m,mo:pc.mo,ex:pc.ex});
-    // Si vous êtes en train de taper dans un champ objectif, on ne l'écrase pas
-    const el2=document.getElementById('omi');
     if(!((el&&document.activeElement===el)||(el2&&document.activeElement===el2))){S.objDef=pc.def;S.objs=pc.m;S.objM=pc.mo;S.extra=pc.ex;S.obj=objFor(S.annee,S.mois);}
   }
-  S.vendeurs = VDEF.map(v=>{
-    const nv={...v,ventes:[]};
-    nv.ventes = rows.filter(r=>r.vendeur===v.nom).map(r=>{
+  // Vendeurs : liste de base + tout vendeur trouvé en base + le vendeur connecté
+  const names=VDEF.map(v=>v.nom);
+  rows.forEach(r=>{if(r.vendeur&&r.vendeur!=='__CFG__'&&!names.includes(r.vendeur))names.push(r.vendeur);});
+  if(ME&&ME.vendeur&&!names.includes(ME.vendeur))names.push(ME.vendeur);
+  S.vendeurs = names.map(n=>{
+    const d=VDEF.find(v=>v.nom===n)||{nom:n,i:ini(n),c:'#64748B'};
+    const nv={...d,ventes:[]};
+    nv.ventes = rows.filter(r=>r.vendeur===n).map(r=>{
+      const b=k=>r[k]===true||r[k]==='true';
       const vt={
         date:r.date||'',modele:r.modele||'',immat:r.immat||'',client:r.client||'',
-        marge:parseFloat(r.marge)||0,myana:parseMy(r.myana).myana,depot:parseMy(r.myana).depot,facture:r.facture===true||r.facture==='true',
-        fi:r.fi===true||r.fi==='true',mad:r.mad===true||r.mad==='true',bulbee:r.bulbee===true||r.bulbee==='true',coyote:r.coyote===true||r.coyote==='true',
-        protech:r.protech===true||r.protech==='true',euro:r.euro===true||r.euro==='true',cession:r.cession===true||r.cession==='true',
-        reprise:r.reprise===true||r.reprise==='true',voe:r.voe===true||r.voe==='true',plus120:r.plus120===true||r.plus120==='true',ca:parseFloat(r.ca)||0,
+        marge:parseFloat(r.marge)||0,myana:parseMy(r.myana).myana,depot:parseMy(r.myana).depot,facture:b('facture'),
+        fi:b('fi'),mad:b('mad'),bulbee:b('bulbee'),coyote:b('coyote'),protech:b('protech'),euro:b('euro'),cession:b('cession'),
+        reprise:b('reprise'),voe:b('voe'),plus120:b('plus120'),ca:parseFloat(r.ca)||0,
         mois:parseInt(r.mois)||0,annee:parseInt(r.annee)||2026,
         moisCde:parseInt(r.mois_cde)>=0?parseInt(r.mois_cde):parseInt(r.mois)||0,
         anneeCde:parseInt(r.annee_cde)||parseInt(r.annee)||2026,
+        sv:r.statut_valid||'valide',motif:r.motif_refus||'',
         _id:r.id,
       };
       vt._sig=JSON.stringify(rowOf(nv,vt));
@@ -388,25 +509,23 @@ function applyRows(rows){
   _del=[];
 }
 
-// Retourne 'ok', 'empty' (base vide) ou 'error' (chargement impossible)
 async function sbLoad(){
   const rows = await sbFetch();
   if(rows===null) return 'error';
-  if(rows.length===0) return 'empty';
   applyRows(rows);
   _lastRemote = JSON.stringify(rows);
   _loaded = true;
-  return 'ok';
+  return rows.length?'ok':'empty';
 }
 
 async function sbSave(){
   if(!_loaded){console.error('Sauvegarde bloquée : base non chargée');return false;}
   try{
-    const T=`${SB_URL}/rest/v1/${SB_TABLE}`;
+    const T=`/rest/v1/${SB_TABLE}`;
     // 1) Suppressions
     while(_del.length){
       const ids=_del.slice(0,100);
-      const r=await fetch(`${T}?id=in.(${ids.join(',')})`,{method:'DELETE',headers:SB_HDR});
+      const r=await api(`${T}?id=in.(${ids.join(',')})`,{method:'DELETE'});
       if(!r.ok) throw new Error('delete '+r.status);
       _del=_del.filter(x=>!ids.includes(x));
     }
@@ -419,7 +538,7 @@ async function sbSave(){
     }
     for(let i=0;i<news.length;i+=100){
       const lot=news.slice(i,i+100);
-      const r=await fetch(T,{method:'POST',headers:{...SB_HDR,'Prefer':'return=representation'},body:JSON.stringify(lot.map(x=>x.row))});
+      const r=await api(T,{method:'POST',headers:{'Prefer':'return=representation'},body:JSON.stringify(lot.map(x=>x.row))});
       if(!r.ok) throw new Error('insert '+r.status+' '+await r.text());
       const back=await r.json();
       if(!Array.isArray(back)||back.length!==lot.length) throw new Error('insert: réponse inattendue');
@@ -427,20 +546,25 @@ async function sbSave(){
     }
     for(let i=0;i<mods.length;i+=10){
       await Promise.all(mods.slice(i,i+10).map(async x=>{
-        const r=await fetch(`${T}?id=eq.${x.vt._id}`,{method:'PATCH',headers:{...SB_HDR,'Prefer':'return=minimal'},body:JSON.stringify(x.row)});
+        const r=await api(`${T}?id=eq.${x.vt._id}`,{method:'PATCH',headers:{'Prefer':'return=representation'},body:JSON.stringify(x.row)});
         if(!r.ok) throw new Error('update '+r.status);
+        const back=await r.json().catch(()=>[]);
+        // 0 ligne modifiée = la base a refusé (ex. vendeur qui touche une commande déjà validée)
+        if(Array.isArray(back)&&back.length===0) throw new Error('update refusé par la base');
         x.vt._sig=x.sig;
       }));
     }
-    // 3) Objectif
-    if(_cfgId==null){
-      const r=await fetch(T,{method:'POST',headers:{...SB_HDR,'Prefer':'return=representation'},body:JSON.stringify([cfgRow()])});
-      if(!r.ok) throw new Error('cfg insert '+r.status);
-      const back=await r.json();_cfgId=back[0].id;_cfgSig=cfgStr();
-    } else if(_cfgSig!==cfgStr()){
-      const r=await fetch(`${T}?id=eq.${_cfgId}`,{method:'PATCH',headers:{...SB_HDR,'Prefer':'return=minimal'},body:JSON.stringify(cfgRow())});
-      if(!r.ok) throw new Error('cfg update '+r.status);
-      _cfgSig=cfgStr();
+    // 3) Objectifs (admins uniquement)
+    if(isAdm()){
+      if(_cfgId==null){
+        const r=await api(T,{method:'POST',headers:{'Prefer':'return=representation'},body:JSON.stringify([cfgRow()])});
+        if(!r.ok) throw new Error('cfg insert '+r.status);
+        const back=await r.json();_cfgId=back[0].id;_cfgSig=cfgStr();
+      } else if(_cfgSig!==cfgStr()){
+        const r=await api(`${T}?id=eq.${_cfgId}`,{method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify(cfgRow())});
+        if(!r.ok) throw new Error('cfg update '+r.status);
+        _cfgSig=cfgStr();
+      }
     }
     return true;
   }catch(e){console.error('sbSave exception:',e);return false;}
@@ -454,21 +578,19 @@ async function saveAll(){
   try{ ok = await sbSave(); } finally { _busy=false; _seq++; }
   document.getElementById('sst').textContent = ok
     ? 'Sauvegardé le '+new Date().toLocaleTimeString('fr-FR')
-    : (_loaded?'⚠️ Erreur de sauvegarde':'⚠️ Hors ligne : rien n\'a été enregistré');
+    : (_loaded?'⚠️ Erreur de sauvegarde — rechargez la page':'⚠️ Hors ligne : rien n\'a été enregistré');
+  return ok;
 }
 
 // ── MISE À JOUR EN DIRECT ──
 async function syncPoll(){
-  if(document.hidden||_busy) return;
+  if(document.hidden||_busy||!SESS) return;
   const seq=_seq;
   const rows=await sbFetch();
   if(rows===null) return;
-  // Pendant la requête, une sauvegarde a pu avoir lieu, une fenêtre s'ouvrir, ou des modifs locales apparaître : on laisse tomber
   if(_busy||seq!==_seq) return;
   if(document.getElementById('ov').classList.contains('open')) return;
   if(!_loaded){
-    // Premier chargement qui avait échoué : on récupère enfin les vraies données
-    if(rows.length===0) return;
     applyRows(rows);_loaded=true;_lastRemote=JSON.stringify(rows);render();
     document.getElementById('sst').textContent='Données chargées';
     return;
@@ -486,31 +608,30 @@ function startSync(){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPoll();});
 }
 
-async function resetAll(){
-  if(!confirm('Réinitialiser depuis les données Excel ?')) return;
-  S.vendeurs.forEach(v=>v.ventes.forEach(x=>{if(x._id!=null)_del.push(x._id);}));
-  S.vendeurs = VDEF.map(v=>({...v,ventes:(EXCEL[v.nom]||[]).map(x=>({...x}))}));
-  const n=new Date();S.objDef=50;S.objs={};S.objM={};S.extra={};S.obj=50;S.mois=n.getMonth();S.annee=n.getFullYear();
-  render();
-  await saveAll();
-}
-
 // ── UTILITAIRES ──
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function fE(v){if(!v||v===0)return'0€';const r=Math.round(v);return(r<0?'−':'')+Math.abs(r).toLocaleString('fr-FR')+'€'}
 function joOuv(an,mo){const dim=new Date(an,mo+1,0).getDate(),today=new Date();let tot=0,ec=0;for(let i=1;i<=dim;i++){const j=new Date(an,mo,i).getDay();if(j!==0){tot++;if(new Date(an,mo,i)<=today)ec++;}}return{tot,ec,re:tot-ec};}
-// Une vente annulée est repérée par myana==='annule' (colonne texte existante, aucun changement de base)
+// Vente annulée : myana==='annule'
 function isAnn(x){return x.myana==='annule';}
-function vFact(){return S.vendeurs.flatMap(v=>v.ventes.filter(x=>x.facture===true&&!isAnn(x)&&parseInt(x.mois)===S.mois&&parseInt(x.annee)===S.annee));}
-function vCde(){return S.vendeurs.flatMap(v=>v.ventes.filter(x=>!isAnn(x)&&parseInt(x.moisCde??x.mois)===S.mois&&parseInt(x.anneeCde??x.annee)===S.annee));}
-function vCdeV(vi){return S.vendeurs[vi].ventes.filter(x=>!isAnn(x)&&parseInt(x.moisCde??x.mois)===S.mois&&parseInt(x.anneeCde??x.annee)===S.annee);}
-function vAnnV(vi){return S.vendeurs[vi].ventes.filter(x=>isAnn(x)&&parseInt(x.moisCde??x.mois)===S.mois&&parseInt(x.anneeCde??x.annee)===S.annee);}
+// Hors compteurs : annulée, ou pas encore validée (à valider / refusée)
+function isOff(x){return isAnn(x)||(x.sv||'valide')!=='valide';}
+function inMoisCde(x){return parseInt(x.moisCde??x.mois)===S.mois&&parseInt(x.anneeCde??x.annee)===S.annee;}
+function vFact(){return S.vendeurs.flatMap(v=>v.ventes.filter(x=>x.facture===true&&!isOff(x)&&parseInt(x.mois)===S.mois&&parseInt(x.annee)===S.annee));}
+function vCde(){return S.vendeurs.flatMap(v=>v.ventes.filter(x=>!isOff(x)&&inMoisCde(x)));}
+function vCdeV(vi){return S.vendeurs[vi].ventes.filter(x=>!isOff(x)&&inMoisCde(x));}
+function vAnnV(vi){return S.vendeurs[vi].ventes.filter(x=>isAnn(x)&&inMoisCde(x));}
+function vPendV(vi){return S.vendeurs[vi].ventes.filter(x=>!isAnn(x)&&(x.sv||'valide')!=='valide'&&inMoisCde(x));}
+const OPTS=[['fi','FI'],['mad','MAD'],['euro','Eurodata'],['coyote','Coyote'],['bulbee','Bulbee'],['protech','Protech'],['cession','Cession'],['reprise','Reprise'],['depot','Dépôt vente'],['voe','VOE'],['plus120','+120J']];
+function optsTxt(x){return OPTS.filter(([k])=>x[k]).map(([,l])=>l).join(' · ')||'—';}
+function margeBadge(m){return !m?`<span class="mb mbz">0€</span>`:m<0?`<span class="mb mbn">${fE(m)}</span>`:`<span class="mb mbp">${fE(m)}</span>`;}
 
 // ── RENDER ──
 function rAnnual(){
-  const t=S.vendeurs.flatMap(v=>v.ventes).filter(x=>x.facture&&!isAnn(x)&&parseInt(x.annee)===S.annee);
+  const t=S.vendeurs.flatMap((v,vi)=>visV(vi)?v.ventes:[]).filter(x=>x.facture&&!isOff(x)&&parseInt(x.annee)===S.annee);
   const g=k=>t.filter(x=>x[k]).length;
-  document.querySelector('.annual-label h3').textContent='Cumul annuel '+S.annee;
-  document.querySelector('.annual-label p').textContent='Toutes activités · '+S.annee;
+  document.querySelector('.annual-label h3').textContent=(isAdm()?'Cumul annuel ':'Mon cumul annuel ')+S.annee;
+  document.querySelector('.annual-label p').textContent=(isAdm()?'Toutes activités · ':'Ventes facturées et validées · ')+S.annee;
   document.getElementById('chips').innerHTML=[
     {v:t.length,l:'VENTES',a:true},{v:g('fi'),l:'FI'},{v:g('mad'),l:'MAD'},
     {v:g('coyote'),l:'COYOTE'},{v:g('protech'),l:'PROTECH'},{v:g('bulbee'),l:'BULBEE'},
@@ -538,7 +659,6 @@ function rProg(){
   document.getElementById('dt').textContent=jo.tot;
   document.getElementById('or').textContent=(jo.ec?Math.round(nb/jo.ec*100)/100:'—')+' vte/jour';
   document.getElementById('srt').textContent=(jo.re&&(obj-nb)>0?Math.round((obj-nb)/jo.re*100)/100:'—');
-  // --- Marge mensuelle ---
   const mv=margeVend(),mx=margeAutres(),mtot=mv+mx,mobj=S.objM[objKey(S.annee,S.mois)]||0;
   const mpct=mobj>0?Math.max(0,Math.min(Math.round(mtot/mobj*100),100)):0,mok=mobj>0&&mtot>=mobj;
   document.getElementById('omi').value=mobj||'';
@@ -553,11 +673,54 @@ function rProg(){
   document.getElementById('mx').textContent=eur(mx);
 }
 
+// Bloc « Commandes à valider » (admins) : toutes les saisies vendeurs en attente, tous mois confondus
+function pendAll(){const L=[];S.vendeurs.forEach((v,vi)=>v.ventes.forEach((x,idx)=>{if(!isAnn(x)&&x.sv==='a_valider')L.push({v,vi,idx,x});}));return L;}
+function rPend(){
+  const el=document.getElementById('pend');
+  if(!isAdm()){el.style.display='none';return;}
+  const L=pendAll();
+  document.title=(L.length?'('+L.length+') ':'')+BASE_TITLE;
+  if(!L.length){el.style.display='none';el.innerHTML='';return;}
+  el.style.display='';
+  const rows=L.map(({v,vi,idx,x})=>`<tr>
+    <td><div style="display:flex;align-items:center;gap:7px"><div class="av" style="background:${v.c};width:24px;height:24px;font-size:9px">${esc(v.i)}</div><b>${esc(v.nom)}</b></div></td>
+    <td>${esc(x.date)||'—'}</td><td><b>${esc(x.modele)||'—'}</b></td>
+    <td style="font-family:monospace;font-size:10px;color:#999">${esc(x.immat)||'—'}</td>
+    <td>${esc(x.client)||'—'}</td><td>${margeBadge(x.marge)}</td>
+    <td>${x.ca>0?Math.round(x.ca).toLocaleString('fr-FR')+' €':'<span class="sn">—</span>'}</td>
+    <td style="font-size:11px;color:#666">${optsTxt(x)}</td>
+    <td style="font-size:11px;color:#666">${MNOMS[parseInt(x.moisCde??x.mois)]||''} ${x.anneeCde||x.annee}</td>
+    <td><button class="bok" onclick="valider(${vi},${idx})">✓ Valider</button><button class="bko" onclick="refuser(${vi},${idx})">✗ Refuser</button><button class="bmod" onclick="oEdit(${vi},${idx})">Voir</button></td>
+  </tr>`).join('');
+  el.innerHTML=`<div class="phd"><b>🕓 Commandes à valider</b><span class="pcount">${L.length}</span>
+    <span style="font-size:10px;color:#999">Saisies par les vendeurs — elles ne comptent dans aucun chiffre tant qu'elles ne sont pas validées</span>
+    ${L.length>1?'<button class="bok" style="margin-left:auto" onclick="validerTout()">✓ Tout valider</button>':''}</div>
+    <div class="pwrap"><table class="ptbl"><thead><tr><th>Vendeur</th><th>Date</th><th>Modèle</th><th>Immat</th><th>Client</th><th>Marge</th><th>Financé</th><th>Options</th><th>Mois cde</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+async function valider(vi,idx){
+  const x=S.vendeurs[vi].ventes[idx];if(!x)return;
+  x.sv='valide';x.motif='';render();await saveAll();
+}
+async function refuser(vi,idx){
+  const x=S.vendeurs[vi].ventes[idx];if(!x)return;
+  const m=prompt('Motif du refus (le vendeur le verra et pourra corriger sa commande) :',x.motif||'');
+  if(m===null)return;
+  x.sv='refuse';x.motif=m.trim()||'Refusée';render();await saveAll();
+}
+async function validerTout(){
+  const L=pendAll();if(!L.length)return;
+  if(!confirm('Valider les '+L.length+' commandes en attente ?'))return;
+  L.forEach(({x})=>{x.sv='valide';x.motif='';});render();await saveAll();
+}
+
 function rCards(){
+  document.getElementById('tCards').textContent=isAdm()?'Vendeurs':'Mes chiffres du mois (commandes validées)';
   document.getElementById('vgrid').innerHTML=S.vendeurs.map((v,i)=>{
+    if(!visV(i))return '';
     const vm=vCdeV(i),mg=vm.reduce((s,x)=>s+(x.marge||0),0),nb=vm.length,g=k=>vm.filter(x=>x[k]).length;
-    const ca=vm.filter(x=>x.fi).reduce((s,x)=>s+(x.ca||0),0); // même calcul que « Décaiss. FI » du bandeau
-    return`<div class="vc"><div class="vch"><div class="av" style="background:${v.c}">${v.i}</div><div><div class="vname" onclick="renV(${i})">${v.nom}</div><div class="vmarge">${fE(mg)} marge</div></div></div>
+    const ca=vm.filter(x=>x.fi).reduce((s,x)=>s+(x.ca||0),0);
+    const np=vPendV(i).filter(x=>x.sv==='a_valider').length;
+    return`<div class="vc"><div class="vch"><div class="av" style="background:${v.c}">${esc(v.i)}</div><div><div class="vname">${esc(v.nom)}</div><div class="vmarge">${fE(mg)} marge${np?` · <span style="color:#B45309;font-weight:600">${np} à valider</span>`:''}</div></div></div>
     <div class="vsg">
       <div class="vs"><div class="vsv${nb>0?' pos':''}">${nb}</div><div class="vsl">VENTES</div></div>
       <div class="vs"><div class="vsv">${g('fi')}</div><div class="vsl">FI</div></div>
@@ -576,10 +739,10 @@ function rCards(){
 }
 
 function rCumul(){
+  if(!isAdm()){document.getElementById('cgrid').innerHTML='';return;}
   const vm=vCde(),g=k=>vm.filter(x=>x[k]).length;
-  const ip=n=>vm.length?Math.round(n/vm.length*100)+' %':'—'; // taux de pénétration = nombre / commandes du mois
+  const ip=n=>vm.length?Math.round(n/vm.length*100)+' %':'—';
   const ca=vm.filter(x=>x.fi).reduce((s,x)=>s+(x.ca||0),0);
-  // Marge restante à facturer = marge des commandes du mois pas encore facturées (les factures faites se déduisent)
   const mgp=vm.filter(x=>!x.facture).reduce((s,x)=>s+(x.marge||0),0);
   document.getElementById('cgrid').innerHTML=[
     {k:0,v:vm.length,l:'VENTES'},{k:1,v:vm.filter(x=>x.myana==='valide').length,l:'MY ANA OK'},
@@ -598,23 +761,45 @@ function rCumul(){
   ].map(it=>`<div class="cs c${it.k}"><div class="csv" style="${it.sm?'font-size:12px;':''}">${it.v}</div><div class="csl">${it.l}</div><div class="css"${it.sub?' style="color:#0D9488;font-weight:700;font-size:9px"':''}>${it.sub||'ce mois'}</div></div>`).join('');
 }
 
+// Rang d'affichage : à valider, puis refusées, puis le classement choisi
+function rkAll(x){if(!isAnn(x)&&x.sv==='a_valider')return -2;if(!isAnn(x)&&x.sv==='refuse')return -1;return rankV(x);}
+function labK(k){if(k===-2)return '🕓 À valider';if(k===-1)return '✗ Refusées — à corriger';return LABV()[k];}
 function rVentes(){
+  const se=document.getElementById('sortsel');if(se)se.value=SORTV;
+  const adm=isAdm();
+  document.getElementById('tVentes').textContent=adm?'Ventes du mois par vendeur':'Mes commandes du mois';
   document.getElementById('vsecs').innerHTML=S.vendeurs.map((v,vi)=>{
-    const vm=vCdeV(vi),an=vAnnV(vi),mg=vm.reduce((s,x)=>s+(x.marge||0),0);
-    // Toutes les lignes du mois (annulées comprises) dans leur ordre d'origine ; les annulées ne comptent dans aucun total
-    const all=S.vendeurs[vi].ventes.filter(x=>vm.includes(x)||an.includes(x));
-    const rows=all.map(vt=>{
-      const gi=S.vendeurs[vi].ventes.indexOf(vt),ann=isAnn(vt);
-      const mb=!vt.marge||vt.marge===0?`<span class="mb mbz">0€</span>`:vt.marge<0?`<span class="mb mbn">${fE(vt.marge)}</span>`:`<span class="mb mbp">${fE(vt.marge)}</span>`;
+    if(!visV(vi))return '';
+    const vm=vCdeV(vi),an=vAnnV(vi),pe=vPendV(vi),mg=vm.reduce((s,x)=>s+(x.marge||0),0);
+    const all=v.ventes.filter(x=>vm.includes(x)||an.includes(x)||pe.includes(x));
+    const grp=SORTV!=='saisie';
+    const ord=all.map((x,i)=>({x,i,k:grp?rkAll(x):0}));
+    if(grp)ord.sort((a,b)=>a.k-b.k||a.i-b.i);
+    let lastK=null;
+    const rows=ord.map(({x:vt,k})=>{
+      let head='';
+      if(grp&&k!==lastK){lastK=k;head=`<tr class="grp"><td colspan="9">${labK(k)} · ${ord.filter(o=>o.k===k).length}</td></tr>`;}
+      const gi=v.ventes.indexOf(vt),ann=isAnn(vt),pend=!ann&&vt.sv==='a_valider',ref=!ann&&vt.sv==='refuse';
+      const cls=ann?'rann':pend?'rpend':ref?'rref':'';
       const my=ann?'<span class="sx">❌ Annulée</span>':vt.myana==='valide'?'<span class="sv">✓ Validé</span>':vt.myana==='attente'?'<span class="sa">⏳ Attente</span>':'<span class="sn">—</span>';
-      return`<tr${ann?' class="rann"':''}><td><span class="dot${vt.facture?'':' p'}"></span>${vt.date||'—'}</td><td><b>${vt.modele||'—'}</b></td><td style="font-family:monospace;font-size:10px;color:#999">${vt.immat||'—'}</td><td>${vt.client||'—'}</td><td>${mb}</td><td>${vt.ca>0?'<b>'+Math.round(vt.ca).toLocaleString('fr-FR')+' €</b>':'<span class="sn">—</span>'}</td><td>${my}</td><td>${vt.facture?'<span class="sv">Oui</span>':'<span class="sn">—</span>'}</td><td><button class="bmod" onclick="oEdit(${vi},${gi})">Modifier</button></td></tr>`;
+      const fa=pend?'<span class="st-p">À valider</span>':ref?'<span class="st-r">Refusée</span>':vt.facture?'<span class="sv">Oui</span>':'<span class="sn">—</span>';
+      let act='';
+      if(adm){
+        if(pend)act+=`<button class="bok" onclick="valider(${vi},${gi})" title="Valider">✓</button><button class="bko" onclick="refuser(${vi},${gi})" title="Refuser">✗</button>`;
+        act+=`<button class="bmod" onclick="oEdit(${vi},${gi})">Modifier</button>`;
+      } else {
+        act=(pend||ref)?`<button class="bmod" onclick="oEdit(${vi},${gi})">${ref?'Corriger':'Modifier'}</button>`:'<span class="lock">🔒 Validée</span>';
+      }
+      let tr=head+`<tr${cls?` class="${cls}"`:''}><td><span class="dot${vt.facture?'':' p'}"></span>${esc(vt.date)||'—'}</td><td><b>${esc(vt.modele)||'—'}</b></td><td style="font-family:monospace;font-size:10px;color:#999">${esc(vt.immat)||'—'}</td><td>${esc(vt.client)||'—'}</td><td>${margeBadge(vt.marge)}</td><td>${vt.ca>0?'<b>'+Math.round(vt.ca).toLocaleString('fr-FR')+' €</b>':'<span class="sn">—</span>'}</td><td>${my}</td><td>${fa}</td><td>${act}</td></tr>`;
+      if(ref&&vt.motif)tr+=`<tr class="mot"><td colspan="9">↳ Motif du refus : ${esc(vt.motif)}</td></tr>`;
+      return tr;
     }).join('');
-    const nAnn=an.length?`<span style="color:#B91C1C">${an.length} annulée${an.length>1?'s':''}</span>`:'';
-    return`<div class="vsec"><div class="vsh"><div class="av" style="background:${v.c};width:28px;height:28px;font-size:10px">${v.i}</div><b style="font-size:13px">${v.nom}</b><div class="vshst">${nAnn}<span>${fE(mg)}</span><span>${vm.length} véh.</span></div><button class="badd" onclick="oAdd(${vi})">+ Ajouter</button></div>${all.length?`<table class="vtbl"><thead><tr><th>DATE</th><th>MODÈLE</th><th>IMMAT</th><th>CLIENT</th><th>MARGE</th><th>FINANCÉ</th><th>MY ANA</th><th>FACTURÉ</th><th></th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="emsg">Aucune vente ce mois</div>'}</div>`;
+    const nP=pe.filter(x=>x.sv==='a_valider').length,nR=pe.length-nP;
+    const tags=(nP?`<span style="color:#B45309">${nP} à valider</span>`:'')+(nR?`<span style="color:#B91C1C">${nR} refusée${nR>1?'s':''}</span>`:'')+(an.length?`<span style="color:#B91C1C">${an.length} annulée${an.length>1?'s':''}</span>`:'');
+    return`<div class="vsec"><div class="vsh"><div class="av" style="background:${v.c};width:28px;height:28px;font-size:10px">${esc(v.i)}</div><b style="font-size:13px">${esc(v.nom)}</b><div class="vshst">${tags}<span>${fE(mg)}</span><span>${vm.length} véh. validé${vm.length>1?'s':''}</span></div><button class="badd" onclick="oAdd(${vi})">+ Ajouter</button></div>${all.length?`<table class="vtbl"><thead><tr><th>DATE</th><th>MODÈLE</th><th>IMMAT</th><th>CLIENT</th><th>MARGE</th><th>FINANCÉ</th><th>MY ANA</th><th>FACTURÉ</th><th></th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="emsg">Aucune vente ce mois</div>'}</div>`;
   }).join('');
 }
 
-function renV(vi){const n=prompt('Nouveau nom :',S.vendeurs[vi].nom);if(n&&n.trim()){S.vendeurs[vi].nom=n.trim().toUpperCase();S.vendeurs[vi].i=n.trim().toUpperCase().split(' ').map(w=>w[0]).join('').slice(0,2);render();}}
 function chMois(d){S.mois+=d;if(S.mois<0){S.mois=11;S.annee--;}if(S.mois>11){S.mois=0;S.annee++;}S.obj=objFor(S.annee,S.mois);render();}
 
 // ── MODAL ──
@@ -622,11 +807,12 @@ function rmModal(){
   ['fd','fm','fi2','fcl','fmg','fca'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('fmy').value='';document.getElementById('ffa').value='';document.getElementById('fan').value='';
   document.getElementById('eidx').value='';document.getElementById('bdel').style.display='none';
+  document.getElementById('fmot').style.display='none';
+  document.getElementById('finfo').style.display=isAdm()?'none':'block';
+  document.getElementById('bsav').textContent=isAdm()?'Enregistrer':'Envoyer pour validation';
   document.querySelectorAll('.ck input').forEach(cb=>{cb.checked=false;cb.closest('.ck').classList.remove('on');});
 }
 function sc(id,v){const el=document.getElementById(id);el.checked=!!v;el.closest('.ck').classList.toggle('on',!!v);}
-// Immatriculation : met en majuscules et ajoute les tirets au format AA-123-AA pendant la saisie
-// (les autres formats — anciennes plaques, WW, motos — sont seulement mis en majuscules)
 function fmtImmat(v){
   const raw=String(v||'').toUpperCase();
   const c=raw.replace(/[^A-Z0-9]/g,'');
@@ -638,16 +824,20 @@ function fmtImmat(v){
   }
   return raw;
 }
-function oAdd(vi){rmModal();
-  // Date du jour préremplie (JJ/MM/AAAA) quand on ajoute une commande dans le mois en cours
+function oAdd(vi){
+  if(!visV(vi))return;
+  rmModal();
   const nd=new Date();
   if(S.mois===nd.getMonth()&&S.annee===nd.getFullYear())
     document.getElementById('fd').value=String(nd.getDate()).padStart(2,'0')+'/'+String(nd.getMonth()+1).padStart(2,'0')+'/'+nd.getFullYear();
   document.getElementById('evi').value=vi;document.getElementById('mtit').textContent='Ajouter — '+S.vendeurs[vi].nom;document.getElementById('ov').classList.add('open');}
 function oEdit(vi,idx){
-  rmModal();const vt=S.vendeurs[vi].ventes[idx];
+  const vt=S.vendeurs[vi].ventes[idx];if(!vt)return;
+  if(!isAdm()&&(vt.sv||'valide')==='valide'){alert('Commande validée : demandez la modification à la direction.');return;}
+  rmModal();
   document.getElementById('evi').value=vi;document.getElementById('eidx').value=idx;
   document.getElementById('mtit').textContent='Modifier — '+S.vendeurs[vi].nom;
+  if(vt.sv==='refuse'&&vt.motif){const m=document.getElementById('fmot');m.textContent='Refusée : '+vt.motif;m.style.display='block';}
   document.getElementById('fd').value=vt.date||'';document.getElementById('fm').value=vt.modele||'';
   document.getElementById('fi2').value=vt.immat||'';document.getElementById('fcl').value=vt.client||'';
   document.getElementById('fmg').value=vt.marge||'';document.getElementById('fca').value=vt.ca||'';document.getElementById('fmy').value=vt.myana==='annule'?'':(vt.myana||'');document.getElementById('fan').value=vt.myana==='annule'?'annule':'';
@@ -660,11 +850,16 @@ function oEdit(vi,idx){
 
 async function savV(){
   const vi=parseInt(document.getElementById('evi').value);
+  if(!visV(vi))return;
+  const adm=isAdm();
+  const idx=document.getElementById('eidx').value;
+  const old=idx!==''?(S.vendeurs[vi].ventes[parseInt(idx)]||{}):null;
   const obj={
     date:document.getElementById('fd').value.trim(),modele:document.getElementById('fm').value.trim(),
     immat:fmtImmat(document.getElementById('fi2').value.trim()),client:document.getElementById('fcl').value.trim(),
-    marge:parseFloat(document.getElementById('fmg').value)||0,myana:document.getElementById('fan').value==='annule'?'annule':document.getElementById('fmy').value,
-    facture:document.getElementById('ffa').value==='oui',
+    marge:parseFloat(document.getElementById('fmg').value)||0,
+    myana:adm&&document.getElementById('fan').value==='annule'?'annule':document.getElementById('fmy').value,
+    facture:adm?document.getElementById('ffa').value==='oui':(old?!!old.facture:false),
     fi:document.getElementById('xfi').checked,mad:document.getElementById('xma').checked,
     bulbee:document.getElementById('xbu').checked,coyote:document.getElementById('xco').checked,
     protech:document.getElementById('xpr').checked,euro:document.getElementById('xeu').checked,
@@ -672,23 +867,27 @@ async function savV(){
     voe:document.getElementById('xvo').checked,plus120:document.getElementById('xpl').checked,
     ca:parseFloat(document.getElementById('fca').value)||0,mois:S.mois,annee:S.annee,moisCde:S.mois,anneeCde:S.annee,
   };
-  const idx=document.getElementById('eidx').value;
-  if(idx!==''){
-    // À la modification, on garde les mois/années d'origine (facture + commande),
-    // sinon la vente serait déplacée vers le mois actuellement affiché.
-    const old=S.vendeurs[vi].ventes[parseInt(idx)]||{};
+  if(!obj.modele&&!obj.client){alert('Renseignez au moins le modèle et le client.');return;}
+  // Validation : une saisie vendeur (ou sa correction) part toujours « à valider » ;
+  // un admin crée directement des commandes validées et ne change pas le statut en modifiant.
+  if(adm){obj.sv=old?(old.sv||'valide'):'valide';obj.motif=old?(old.motif||''):'';}
+  else {obj.sv='a_valider';obj.motif='';}
+  if(old){
     ['mois','annee','moisCde','anneeCde','_id'].forEach(k=>{if(old[k]!==undefined)obj[k]=old[k];});
     S.vendeurs[vi].ventes[parseInt(idx)]=obj;
   }
   else S.vendeurs[vi].ventes.push(obj);
   cov();render();
-  await saveAll();
+  const ok=await saveAll();
+  if(!ok)alert('⚠️ La commande n\'a pas pu être enregistrée. Rechargez la page et réessayez.');
 }
 
 async function delV(){
   if(!confirm('Supprimer ?'))return;
   const vi=parseInt(document.getElementById('evi').value);
   const idx=parseInt(document.getElementById('eidx').value);
+  const vt=S.vendeurs[vi].ventes[idx];
+  if(!isAdm()&&vt&&(vt.sv||'valide')==='valide'){alert('Commande validée : suppression réservée à la direction.');return;}
   const gone=S.vendeurs[vi].ventes.splice(idx,1)[0];if(gone&&gone._id!=null)_del.push(gone._id);cov();render();
   await saveAll();
 }
@@ -697,7 +896,7 @@ function cov(){document.getElementById('ov').classList.remove('open');}
 function cif(e){if(e.target.id==='ov')cov();}
 document.querySelectorAll('.ck input').forEach(cb=>cb.addEventListener('change',()=>cb.closest('.ck').classList.toggle('on',cb.checked)));
 
-// ── IMPORT EXCEL ──
+// ── IMPORT EXCEL (admins) ──
 function xlYM(df){
   if(df instanceof Date){const d=fixXLDate(df);return {mois:d.getMonth(),annee:d.getFullYear()};}
   if(typeof df==='string'){const m=df.match(/(\d{4})-(\d{2})-(\d{2})/);return m?{mois:parseInt(m[2])-1,annee:parseInt(m[1])}:null;}
@@ -705,14 +904,13 @@ function xlYM(df){
   return null;
 }
 function fixXLDate(d){
-  // Les dates Excel arrivent parfois décalées de quelques minutes ou d'1 h (heure d'été/hiver).
-  // Si on est à moins de 90 min d'un minuit, on se recale dessus pour ne jamais changer de jour/mois.
   const t=d.getTime(),mid=new Date(d.getFullYear(),d.getMonth(),d.getDate()),nxt=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);
   if(t-mid.getTime()<=5400000) return mid;
   if(nxt.getTime()-t<=5400000) return nxt;
   return new Date(Math.round(t/60000)*60000);
 }
 function importXL(file, moisCible){
+  if(!isAdm())return;
   const reader=new FileReader();
   reader.onload=async e=>{
     try{
@@ -729,30 +927,18 @@ function importXL(file, moisCible){
       const iIm=ci('IMMAT'),iCl=ci('CLIENT'),iG=ci('CESSION'),iAd=ci('FRAIS ADMIN');
       const iCo=ci('COYOTE'),iFI=ci('FI '),iAN=ci('ANNULATION'),iCA=ci('CA FIN');
       const iEu=ci('EURODATACAR'),iBu=ci('BULB'),iPr=ci('PROTECH'),iLo=ci('LOA'),iRe=ci('REPRISE'),iJ=ci('NBRE JOUR');
-      console.log('Colonnes:',{iV,iF,iM,iMo,iIm,hi});
-      // Test sur les 5 premières lignes
-      for(let t=hi+1;t<Math.min(hi+5,rows.length);t++){
-        const r=rows[t];
-        if(!r)continue;
-        console.log(`Ligne ${t}: vendeur=${r[iV]}, dateF=${r[iF]}, type=${typeof r[iF]}, annul=${r[iAN]}`);
-      }
       const VNOMS=S.vendeurs.map(v=>v.nom);
-      // Import non destructif : rien n'est supprimé. Les ventes déjà présentes (repérées par
-      // l'immatriculation) sont mises à jour, les nouvelles sont ajoutées.
       const imKey=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-      // Une immatriculation peut figurer sur plusieurs ventes (véhicule revendu) : on garde la liste
       const parIm=new Map();
       const addIm=x=>{const k=imKey(x.immat);if(!k)return;if(!parIm.has(k))parIm.set(k,[]);parIm.get(k).push(x);};
       S.vendeurs.forEach(v=>v.ventes.forEach(addIm));
       const ownerOf=x=>S.vendeurs.find(v=>v.ventes.includes(x));
       let nb=0,nbMaj=0;const vues=new Set();
-      // Marge (colonne MARGE REELLE HT) des lignes Cession, Alcopa et Marchand (non suivies en cartes vendeur),
-      // par mois de facture : elle sert à calculer la marge mensuelle dégagée de toute l'équipe
       const extraAcc={};const VEXTRA=['CESSION','MARCHAND','ALCOPA'];
       for(let i=hi+1;i<rows.length;i++){
         const r=rows[i];if(!r)continue;
         const vn=String(r[iV]||'').trim().toUpperCase();
-        if(!VEXTRA.includes(vn))continue; // seulement Cession, Marchand, Alcopa (pas Direction, Mottas, BDC)
+        if(!VEXTRA.includes(vn))continue;
         if(r[iAN]&&String(r[iAN]).trim()!=='')continue;
         const ym=r[iF]?xlYM(r[iF]):null;if(!ym)continue;
         if(moisCible!==null&&(ym.mois!==moisCible||ym.annee!==S.annee))continue;
@@ -765,13 +951,12 @@ function importXL(file, moisCible){
         const vnom=String(r[iV]||'').trim().toUpperCase();
         if(!vnom||!VNOMS.includes(vnom))continue;
         if(r[iAN]&&String(r[iAN]).trim()!=='')continue;
-        if(!r[iF]) continue;
         const df=r[iF];if(!df)continue;
         let mois=null,annee=null,dateStr='';
+        const jn=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
         if(df instanceof Date){
           const dfx=fixXLDate(df);
           mois=dfx.getMonth();annee=dfx.getFullYear();
-          const jn=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
           dateStr=jn[dfx.getDay()]+' '+dfx.getDate();
         } else if(typeof df==='string'){
           const m=df.match(/(\d{4})-(\d{2})-(\d{2})/);
@@ -780,11 +965,10 @@ function importXL(file, moisCible){
           const d=new Date(Date.UTC(1899,11,30));
           d.setUTCDate(d.getUTCDate()+Math.floor(df));
           mois=d.getUTCMonth();annee=d.getUTCFullYear();
-          const jn=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
           dateStr=jn[d.getUTCDay()]+' '+d.getUTCDate();
         }
         if(mois===null)continue;
-        if(moisCible!==null&&(mois!==moisCible||annee!==S.annee)){console.log(`Ignoré: ${r[iV]} mois=${mois} moisCible=${moisCible}`);continue;}
+        if(moisCible!==null&&(mois!==moisCible||annee!==S.annee))continue;
         const dc=r[0];let moisCde=mois,anneeCde=annee;
         if(dc instanceof Date){const dcx=fixXLDate(dc);moisCde=dcx.getMonth();anneeCde=dcx.getFullYear();}
         else if(typeof dc==='number'){
@@ -800,30 +984,24 @@ function importXL(file, moisCible){
         const immat=String(r[iIm]||'').trim();
         const vend=S.vendeurs.find(v=>v.nom===vnom);
         if(vend){
+          // Une facture issue de l'Excel est une vente réelle : elle est validée d'office
           const nouv={
             date:dateStr,modele:String(r[iMo]||'').trim(),immat,client:String(r[iCl]||'').trim(),
             marge:Math.round(mg*100)/100,myana:'',facture:true,
             fi:r[iFI]===1,mad:r[iAd]===1,bulbee:r[iBu]===1,coyote:r[iCo]===1,protech:r[iPr]===1,euro:r[iEu]===1,
             cession:String(r[iG]||'').toUpperCase().includes('OUI'),reprise:r[iRe]===1,voe:r[iLo]===1,
-            plus120:nj>=120,ca,mois,annee,moisCde,anneeCde,
+            plus120:nj>=120,ca,mois,annee,moisCde,anneeCde,sv:'valide',motif:'',
           };
           const kIm=imKey(immat);
           if(kIm)vues.add(kIm+'|'+annee+'-'+mois+'|'+vnom);
-          // Quelle ligne existante correspond à cette facture ?
-          //  1) la même facture déjà importée (même immat, même mois de facture, même vendeur)
-          //  2) sinon une commande en attente (non facturée) passée avant cette facture
-          //  Jamais une vente déjà facturée à un autre mois ou par un autre vendeur : c'est une autre vente.
           const cands=kIm?(parIm.get(kIm)||[]).filter(x=>!isAnn(x)):[];
           const ex=cands.find(x=>x.facture&&parseInt(x.mois)===mois&&parseInt(x.annee)===annee&&ownerOf(x)===vend)
                  ||cands.find(x=>!x.facture&&((parseInt(x.anneeCde??x.annee)*12+parseInt(x.moisCde??x.mois))<=(annee*12+mois)))
                  ||null;
           if(ex){
-            // Vente déjà connue : on met à jour avec l'Excel, en gardant le suivi My Ana saisi dans l'appli
-            // On garde la date de commande déjà en place (texte + mois/année de commande) : l'import ne la modifie pas
-            Object.assign(ex,nouv,{myana:ex.myana||'',date:ex.date||nouv.date,
+            Object.assign(ex,nouv,{myana:ex.myana||'',depot:!!ex.depot,date:ex.date||nouv.date,
               moisCde:(ex.moisCde!==undefined&&ex.moisCde!==null)?ex.moisCde:nouv.moisCde,
               anneeCde:ex.anneeCde||nouv.anneeCde});
-            // Si la commande était rangée chez un autre vendeur, on la déplace chez le vendeur de l'Excel
             const ow=ownerOf(ex);
             if(ow&&ow!==vend){ow.ventes.splice(ow.ventes.indexOf(ex),1);vend.ventes.push(ex);}
             nbMaj++;
@@ -836,11 +1014,9 @@ function importXL(file, moisCible){
       }
       render();await saveAll();
       alert('✅ '+nb+' vente'+(nb>1?'s':'')+' ajoutée'+(nb>1?'s':'')+' · '+nbMaj+' mise'+(nbMaj>1?'s':'')+' à jour');
-      // Contrôle : ventes comptées « facturées » dans l'appli mais absentes de cet Excel
-      // (facture annulée ou retirée depuis, autre date de facture, doublon, saisie manuelle…)
       const orph=[];
       S.vendeurs.forEach(v=>v.ventes.forEach(x=>{
-        if(!x.facture||isAnn(x))return;
+        if(!x.facture||isOff(x))return;
         if(moisCible!==null&&!(parseInt(x.mois)===moisCible&&parseInt(x.annee)===S.annee))return;
         const k=imKey(x.immat);
         if(k&&vues.has(k+'|'+x.annee+'-'+x.mois+'|'+v.nom))return;
@@ -861,36 +1037,78 @@ function importXL(file, moisCible){
 document.getElementById('impM').addEventListener('change',e=>{if(e.target.files[0])importXL(e.target.files[0],S.mois);e.target.value='';});
 document.getElementById('impA').addEventListener('change',e=>{if(e.target.files[0])importXL(e.target.files[0],null);e.target.value='';});
 
-// Détecte les ventes en double (même immatriculation, tirets/espaces ignorés) et propose de les fusionner
-// Export Excel des commandes : du mois affiché (all=false) ou de toutes les commandes (all=true)
+// Classement des commandes dans le détail de chaque vendeur (mémorisé sur cet appareil)
+let SORTV='attente';
+try{SORTV=localStorage.getItem('vo_sort')||'attente';}catch(e){}
+function rankV(x){
+  if(isAnn(x))return SORTV==='attente'?3:2;
+  if(SORTV==='attente')return x.myana==='attente'?0:x.myana==='valide'?2:1;
+  return x.facture?1:0;
+}
+function LABV(){return SORTV==='attente'?['⏳ En attente My Ana','Sans statut My Ana','✓ Validé My Ana','❌ Annulées']:['À facturer','Facturées','❌ Annulées'];}
+function setSort(v){SORTV=v;try{localStorage.setItem('vo_sort',v);}catch(e){}rVentes();}
+
+// Partage WhatsApp (admins) : commandes validées du mois
+function buildWA(){
+  const mn=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  const cde=vCde();
+  if(!cde.length&&!S.vendeurs.some((v,vi)=>vAnnV(vi).length))return '';
+  const mgp=cde.filter(x=>!x.facture).reduce((s,x)=>s+(x.marge||0),0);
+  let t='*📊 Commandes '+mn[S.mois]+' '+S.annee+'*\n';
+  t+='Commandes : *'+cde.length+'* · Factures : *'+vFact().length+'*\n';
+  t+='Marge à facturer : *'+eur(mgp)+'* · Marge dégagée : *'+eur(margeVend()+margeAutres())+'*\n';
+  S.vendeurs.forEach((v,vi)=>{
+    const act=vCdeV(vi),an=vAnnV(vi);
+    if(!act.length&&!an.length)return;
+    const mg=act.reduce((s,x)=>s+(x.marge||0),0);
+    t+='\n*'+v.nom+'* — '+act.length+' véh. · '+eur(mg)+'\n';
+    const ord=[...act,...an].map((x,i)=>({x,i,k:SORTV==='saisie'?0:rankV(x)}));
+    if(SORTV!=='saisie')ord.sort((a,b)=>a.k-b.k||a.i-b.i);
+    ord.forEach(({x})=>{
+      const ic=isAnn(x)?'❌':x.myana==='attente'?'⏳':x.facture?'🧾':'▫️';
+      t+=ic+' '+[x.modele,x.client,x.immat].filter(Boolean).join(' · ')+' · '+eur(x.marge||0)+'\n';
+    });
+  });
+  t+='\n⏳ attente My Ana · 🧾 facturée · ❌ annulée';
+  return t;
+}
+async function shareWA(){
+  const txt=buildWA();
+  if(!txt){alert('Aucune commande à partager pour ce mois.');return;}
+  if(navigator.share){
+    try{await navigator.share({text:txt});return;}catch(e){if(e&&e.name==='AbortError')return;}
+  }
+  const MAX=3500;
+  const court=txt.length>MAX?txt.slice(0,txt.lastIndexOf('\n',MAX))+'\n… (message complet copié : le coller dans la conversation)':txt;
+  try{await navigator.clipboard.writeText(txt);}catch(e){}
+  window.open('https://wa.me/?text='+encodeURIComponent(court),'_blank');
+}
+// Export Excel des commandes (admins)
 function exportCmd(all){
   const mn=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   const oui=b=>b?'Oui':'';
-  const head=['Vendeur','Date','Modèle','Immat','Client','Marge (€)','Montant financé (€)','My Ana','Facturé','Annulée','FI','MAD','Eurodatacar','Coyote','Bulbee','Protech','Cession','Reprise','Dépôt vente','VOE','+120 j','Mois de commande','Mois de facture'];
+  const head=['Vendeur','Date','Modèle','Immat','Client','Marge (€)','Montant financé (€)','My Ana','Facturé','Annulée','Validation','Motif refus','FI','MAD','Eurodatacar','Coyote','Bulbee','Protech','Cession','Reprise','Dépôt vente','VOE','+120 j','Mois de commande','Mois de facture'];
   const rows=[head];
   S.vendeurs.forEach(v=>v.ventes.forEach(x=>{
     const mc=parseInt(x.moisCde??x.mois),ac=parseInt(x.anneeCde??x.annee);
     if(!all&&!(mc===S.mois&&ac===S.annee))return;
     rows.push([v.nom,x.date||'',x.modele||'',x.immat||'',x.client||'',Number(x.marge)||0,Number(x.ca)||0,
       x.myana==='valide'?'Validé':x.myana==='attente'?'Attente':'',oui(x.facture),oui(isAnn(x)),
+      x.sv==='a_valider'?'À valider':x.sv==='refuse'?'Refusée':'Validée',x.motif||'',
       oui(x.fi),oui(x.mad),oui(x.euro),oui(x.coyote),oui(x.bulbee),oui(x.protech),oui(x.cession),oui(x.reprise),oui(x.depot),oui(x.voe),oui(x.plus120),
       (mn[mc]||'')+' '+ac,x.facture?(mn[parseInt(x.mois)]||'')+' '+parseInt(x.annee):'']);
   }));
   if(rows.length===1){alert('Aucune commande à exporter pour cette période.');return;}
   const ws=XLSX.utils.aoa_to_sheet(rows);
-  const w=[10,12,16,12,22,11,13,10,8,8,5,6,11,8,8,8,8,8,11,5,7,17,16];
+  const w=[10,12,16,12,22,11,13,10,8,8,10,20,5,6,11,8,8,8,8,8,11,5,7,17,16];
   ws['!cols']=w.map(n=>({wch:n}));
   const wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,ws,all?'Toutes les commandes':'Commandes du mois');
   XLSX.writeFile(wb,all?'commandes_toutes.xlsx':'commandes_'+S.annee+'-'+String(S.mois+1).padStart(2,'0')+'_'+mn[S.mois]+'.xlsx');
 }
+// Doublons (admins) : même immat, même vendeur, même vente
 async function dedupe(){
   const key=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-  // Deux lignes sont la même vente si : même immatriculation, même vendeur, et
-  //  - toutes deux facturées le même mois, ou
-  //  - toutes deux en attente, commandées le même mois, ou
-  //  - l'une en attente, l'autre facturée, commandées le même mois.
-  // Un véhicule revendu (autre mois de facture) n'est PAS un doublon.
   const sameSale=(a,b)=>{
     if(a.facture&&b.facture)return parseInt(a.mois)===parseInt(b.mois)&&parseInt(a.annee)===parseInt(b.annee);
     return parseInt(a.moisCde??a.mois)===parseInt(b.moisCde??b.mois)&&parseInt(a.anneeCde??a.annee)===parseInt(b.anneeCde??b.annee);
@@ -904,7 +1122,8 @@ async function dedupe(){
   }));
   const plans=[];
   groups.forEach(g=>{
-    const sorted=[...g].sort((a,b)=>(b.x.facture?1:0)-(a.x.facture?1:0)); // les facturées d'abord
+    // on garde d'abord la ligne facturée, puis la ligne validée
+    const sorted=[...g].sort((a,b)=>((b.x.facture?2:0)+((b.x.sv||'valide')==='valide'?1:0))-((a.x.facture?2:0)+((a.x.sv||'valide')==='valide'?1:0)));
     const clusters=[];
     sorted.forEach(it=>{const c=clusters.find(c=>sameSale(c[0].x,it.x));if(c)c.push(it);else clusters.push([it]);});
     clusters.filter(c=>c.length>1).forEach(c=>plans.push({keep:c[0],drop:c.slice(1)}));
@@ -912,7 +1131,7 @@ async function dedupe(){
   const n=plans.reduce((t,p)=>t+p.drop.length,0);
   if(!n){alert('Aucun doublon trouvé (même immatriculation, même vendeur, même vente).');return;}
   const ex=plans.slice(0,10).map(p=>'• '+p.keep.x.immat+' · '+(p.keep.x.client||'—')+' ('+p.keep.v.nom+') ×'+(p.drop.length+1)).join('\n');
-  if(!confirm(n+' ligne'+(n>1?'s':'')+' en double à supprimer ('+plans.length+' véhicule'+(plans.length>1?'s':'')+').\nOn garde la ligne facturée et on conserve le suivi My Ana.\n\n'+ex+(plans.length>10?'\n…':'')+'\n\nContinuer ?'))return;
+  if(!confirm(n+' ligne'+(n>1?'s':'')+' en double à supprimer ('+plans.length+' véhicule'+(plans.length>1?'s':'')+').\nOn garde la ligne facturée/validée et on conserve le suivi My Ana.\n\n'+ex+(plans.length>10?'\n…':'')+'\n\nContinuer ?'))return;
   plans.forEach(p=>p.drop.forEach(d=>{
     if(!p.keep.x.myana&&d.x.myana)p.keep.x.myana=d.x.myana;
     if(d.x.depot)p.keep.x.depot=true;
@@ -923,25 +1142,30 @@ async function dedupe(){
   alert('✅ '+n+' doublon'+(n>1?'s':'')+' supprimé'+(n>1?'s':''));
 }
 
-function render(){rAnnual();rProg();rCards();rCumul();rVentes();}
+function render(){rAnnual();rProg();rPend();rCards();rCumul();rVentes();}
 
 // ── DÉMARRAGE ──
-(async()=>{
+async function boot(){
+  let me=null;
+  try{me=await loadMe();}catch(e){showLogin('Connexion impossible : '+e.message);return;}
+  if(!me){saveSess(null);showLogin('Ce compte n\'est rattaché à aucun profil : demandez à un administrateur.');return;}
+  if(me.role!=='admin'&&!me.vendeur){saveSess(null);showLogin('Profil vendeur incomplet (nom de vendeur manquant).');return;}
+  ME=me;
+  document.body.classList.toggle('vend',!isAdm());
+  document.getElementById('who').innerHTML='<b>'+esc(ME.nom||ME.email)+'</b> · '+(isAdm()?'Administrateur':'Vendeur '+esc(ME.vendeur));
+  hideLogin();
   const st = await sbLoad();
-  if(st==='ok'){
-    document.getElementById('sst').textContent='Données chargées';
-  } else if(st==='empty'){
-    // Base vraiment vide (réponse OK mais 0 ligne) : on la remplit avec les données Excel intégrées
-    document.getElementById('sst').textContent='Initialisation depuis Excel...';
-    _loaded=true;
-    await saveAll();
-    document.getElementById('sst').textContent='Prêt';
-  } else {
-    // Chargement impossible : on n'écrit RIEN pour ne pas écraser la base
-    document.getElementById('sst').textContent='⚠️ Connexion impossible — rechargez la page (rien n\'est enregistré)';
-  }
+  document.getElementById('sst').textContent = st==='error'
+    ? '⚠️ Connexion impossible — rechargez la page (rien n\'est enregistré)'
+    : st==='empty' ? (isAdm()?'Base vide':'Aucune commande saisie pour l\'instant') : 'Données chargées';
   render();
-  startSync();
+  if(!_started){_started=true;startSync();}
+}
+(async()=>{
+  try{SESS=JSON.parse(localStorage.getItem('vo_sess')||'null');}catch(e){SESS=null;}
+  if(!SESS){showLogin();return;}
+  try{await refreshTok();}catch(e){saveSess(null);showLogin('Reconnectez-vous.');return;}
+  await boot();
 })();
 </script>
 </body>
