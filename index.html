@@ -41,6 +41,15 @@ body.vend .adm{display:none!important}
 .sbar p{font-size:10px;color:#999;margin-top:1px}
 .sbtn{border:none;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif}
 .sbtn.save{background:#1A1A1A;color:#fff}
+.objbar{display:flex;align-items:center;gap:10px;padding:11px 20px;cursor:pointer;user-select:none}
+.objbar:hover{background:#FAFAF8}
+.objbar b{font-size:13px}
+.objsum{font-size:11px;color:#666;display:flex;gap:14px;flex-wrap:wrap}
+.objsum span b{font-size:11px;color:#1A1A1A}
+.objchev{margin-left:auto;font-size:11px;color:#999;font-weight:600;white-space:nowrap}
+.objwrap{padding:0;overflow:hidden}
+.objwrap .obj{padding:16px 20px;border-top:1px solid #EEEEEA}
+.objwrap.closed .obj{display:none}
 .obj{display:grid;grid-template-columns:1fr 1.15fr 175px;gap:0;align-items:start}
 .oblk{padding:0 26px;min-width:0}.oblk:first-child{padding-left:0}.oblk:last-child{padding-right:0}
 .oblk+.oblk{border-left:1px solid #EEEEEA}
@@ -208,7 +217,9 @@ body.vend .adm{display:none!important}
   </div>
   <!-- Commandes saisies par les vendeurs, en attente de validation (admins uniquement) -->
   <div class="card pend adm" id="pend" style="display:none"></div>
-  <div class="card obj adm">
+  <div class="card objwrap adm closed" id="objw">
+  <div class="objbar" onclick="togObj()"><b>📈 Facturation du mois</b><div class="objsum" id="objsum"></div><span class="objchev" id="objchev">Afficher ▾</span></div>
+  <div class="obj">
     <div class="oblk">
       <div class="olbl">Facture mensuelle</div>
       <div class="orow"><span class="olab">Objectif</span><input type="number" class="oinput" id="oi" value="50" min="1" onchange="updObj()" style="width:84px"><span class="ounit">véhicules</span><span class="ohint" id="or">—</span></div>
@@ -248,9 +259,10 @@ body.vend .adm{display:none!important}
       </div>
     </div>
   </div>
+  </div>
   <div class="stitle" id="tCards">Vendeurs</div>
   <div class="vgrid" id="vgrid"></div>
-  <div class="stitle adm">Cumul mensuel — Toutes équipes (commandes validées)</div>
+  <div class="stitle adm">Cumul mensuel</div>
   <div class="cgrid adm" id="cgrid"></div>
   <div class="stitle">
     <span id="tVentes">Ventes du mois par vendeur</span>
@@ -651,6 +663,9 @@ function rAnnual(){
 }
 
 async function updObj(){S.obj=parseInt(document.getElementById('oi').value)||1;S.objs[objKey(S.annee,S.mois)]=S.obj;rProg();await saveAll();}
+// Bandeau facturation repliable : fermé par défaut, choix mémorisé sur l'appareil
+function setObjOpen(o){document.getElementById('objw').classList.toggle('closed',!o);document.getElementById('objchev').textContent=o?'Masquer ▴':'Afficher ▾';}
+function togObj(){const o=document.getElementById('objw').classList.contains('closed');setObjOpen(o);try{localStorage.setItem('vo_obj',o?'1':'0');}catch(e){}}
 function rProg(){
   const vm=vFact(),nb=vm.length,obj=S.obj,pct=obj?Math.min(Math.round(nb/obj*100),100):0,ok=nb>=obj;
   const jo=joOuv(S.annee,S.mois);
@@ -680,6 +695,7 @@ function rProg(){
   document.getElementById('mr').textContent=mobj>0?eur(Math.max(0,mobj-mtot)):'—';
   document.getElementById('mv').textContent=eur(mv);
   document.getElementById('mx').textContent=eur(mx);
+  document.getElementById('objsum').innerHTML=`<span>Factures <b>${nb} / ${obj}</b> (${pct} %)</span><span>Marge <b>${eur(mtot)}</b>${mobj>0?' / '+eur(mobj):''}</span><span>Jours restants <b>${jo.re}</b></span>`;
 }
 
 // Bloc « Commandes à valider » (admins) : toutes les saisies vendeurs en attente, tous mois confondus
@@ -1077,19 +1093,6 @@ function buildWA(){
   t+='Bulbee : *'+n('bulbee')+'*'+pc('bulbee')+'\n';
   t+='VO +120 j : *'+n('plus120')+'*\n';
   t+='Reprises : *'+n('reprise')+'*'+pc('reprise')+'\n';
-  S.vendeurs.forEach((v,vi)=>{
-    const act=waV(vi),an=vAnnV(vi);
-    if(!act.length&&!an.length)return;
-    const mg=act.reduce((s,x)=>s+(x.marge||0),0);
-    t+='\n*'+v.nom+'* — '+act.length+' véh. · '+eur(mg)+'\n';
-    const ord=[...act,...an].map((x,i)=>({x,i,k:SORTV==='saisie'?0:rankV(x)}));
-    if(SORTV!=='saisie')ord.sort((a,b)=>a.k-b.k||a.i-b.i);
-    ord.forEach(({x})=>{
-      const ic=isAnn(x)?'❌':x.sv==='a_valider'?'🕓':x.myana==='attente'?'⏳':x.facture?'🧾':'▫️';
-      t+=ic+' '+[x.modele,x.client,x.immat].filter(Boolean).join(' · ')+' · '+eur(x.marge||0)+'\n';
-    });
-  });
-  t+='\n🕓 à valider · ⏳ attente My Ana · 🧾 facturée · ❌ annulée';
   return t;
 }
 async function shareWA(){
@@ -1172,6 +1175,7 @@ async function boot(){
   if(me.role!=='admin'&&!me.vendeur){saveSess(null);showLogin('Profil vendeur incomplet (nom de vendeur manquant).');return;}
   ME=me;
   document.body.classList.toggle('vend',!isAdm());
+  let oo=false;try{oo=localStorage.getItem('vo_obj')==='1';}catch(e){}setObjOpen(oo);
   document.getElementById('who').innerHTML='<b>'+esc(ME.nom||ME.email)+'</b> · '+(isAdm()?'Administrateur':'Vendeur '+esc(ME.vendeur));
   hideLogin();
   const st = await sbLoad();
