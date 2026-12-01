@@ -1163,18 +1163,20 @@ function buildWA(){
   const cde=S.vendeurs.flatMap((v,vi)=>waV(vi));
   if(!cde.length&&!S.vendeurs.some((v,vi)=>vAnnV(vi).length))return '';
   const n=k=>cde.filter(x=>x[k]).length;
-  const pc=k=>cde.length?' ('+Math.round(n(k)/cde.length*100)+' %)':'';
-  let t='📊 Commandes '+mn[S.mois]+' '+S.annee+'\n\n';
-  t+='Commandes : '+cde.length+'\n';
-  t+='   dont VOE : '+n('voe')+'\n';
-  t+='   dont cessions : '+n('cession')+'\n';
-  t+='FI : '+n('fi')+''+pc('fi')+'\n';
-  t+='MAD : '+n('mad')+''+pc('mad')+'\n';
-  t+='Eurodatacar : '+n('euro')+''+pc('euro')+'\n';
-  t+='Coyote : '+n('coyote')+''+pc('coyote')+'\n';
-  t+='Bulbee : '+n('bulbee')+''+pc('bulbee')+'\n';
-  t+='VO +120 j : '+n('plus120')+'\n';
-  t+='Reprises : '+n('reprise')+''+pc('reprise')+'\n';
+  const pc=k=>cde.length?' '+Math.round(n(k)/cde.length*100)+' %':'';
+  const pl=(v,a,b)=>v+' '+(v>1?b:a);
+  let t='Commandes Villeneuve-Loubet '+mn[S.mois]+' '+S.annee+'\n';
+  t+=pl(cde.length,'commande','commandes')+'\n';
+  t+=n('voe')+' VOE\n';
+  t+=pl(n('cession'),'cession','cessions')+'\n';
+  t+=n('fi')+' FI'+pc('fi')+'\n';
+  t+=n('mad')+' MAD'+pc('mad')+'\n';
+  t+=n('euro')+' Eurodatacar'+pc('euro')+'\n';
+  t+=n('coyote')+' Coyote'+pc('coyote')+'\n';
+  t+=n('bulbee')+' Bulbee'+pc('bulbee')+'\n';
+  t+=n('plus120')+' VO +120 j\n';
+  t+=pl(n('reprise'),'reprise','reprises')+pc('reprise')+'\n';
+  t+='\nMerci\n';
   return t;
 }
 async function shareWA(){
