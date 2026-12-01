@@ -112,7 +112,7 @@ body.vend .adm{display:none!important}
 .vtbl{width:100%;min-width:820px;border-collapse:collapse;table-layout:fixed}
 .vtbl th:nth-child(1){width:10%}.vtbl th:nth-child(2){width:13%}.vtbl th:nth-child(3){width:11%}
 .vtbl th:nth-child(4){width:17%}.vtbl th:nth-child(5){width:9%}.vtbl th:nth-child(6){width:10%}
-.vtbl th:nth-child(7){width:10%}.vtbl th:nth-child(8){width:9%}.vtbl th:nth-child(9){width:150px}
+.vtbl th:nth-child(7){width:10%}.vtbl th:nth-child(8){width:9%}.vtbl th:nth-child(9){width:190px}
 .vtbl td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vtbl th,.ptbl th{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#999;padding:8px 14px;text-align:left;background:#F8F8F6;border-bottom:1px solid #E5E5E0}
 .vtbl td,.ptbl td{padding:9px 14px;border-bottom:1px solid #E5E5E0;font-size:12px;vertical-align:middle}
@@ -157,6 +157,9 @@ body.vend .adm{display:none!important}
 .ck{display:flex;align-items:center;gap:5px;padding:6px 8px;border:1.5px solid #E5E5E0;border-radius:7px;cursor:pointer;font-size:11px;font-weight:500}
 .ck:hover,.ck.on{border-color:#1B2D5B;background:#EEF2FF;color:#1B2D5B}
 .ck input{accent-color:#1B2D5B}
+.fr .ck{display:flex;margin:0;text-transform:none;letter-spacing:0;font-size:11px;font-weight:500;color:#1A1A1A}
+.fr .ck.on{color:#1B2D5B}
+.fr .ck input{width:auto;padding:0;flex-shrink:0;width:16px;height:16px}
 .mnote{background:#FDF3F3;border:1px solid #F4C3BD;color:#B91C1C;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:12px;display:none}
 .minfo{background:#FFF8EB;border:1px solid #F5D9A8;color:#92400E;border-radius:8px;padding:8px 10px;font-size:11px;margin-bottom:12px}
 .mft{padding:11px 18px;border-top:1px solid #E5E5E0;display:flex;gap:7px;justify-content:flex-end}
@@ -170,6 +173,85 @@ body.vend .adm{display:none!important}
 .lbox h2{font-size:16px;font-weight:700;text-align:center}
 .lsub{font-size:11px;color:#999;text-align:center;margin:4px 0 18px}
 .lerr{color:#C0392B;font-size:12px;min-height:16px;margin-bottom:8px;text-align:center}
+.wabtn{text-transform:none;letter-spacing:0;font-size:11px;background:#25D366;color:#fff;border-color:#25D366}
+.wabtn:hover{background:#1DA851;border-color:#1DA851}
+/* ── TÉLÉPHONE ── */
+@media(max-width:640px){
+  body{font-size:13px}
+  .nav{padding:0 12px;gap:8px}
+  .nav-tab{display:none}
+  .nav-user{gap:6px}
+  #who{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .page{padding:12px 10px}
+  .card{padding:12px 14px;border-radius:14px}
+  .annual-bar{gap:8px}
+  .annual-label h3{min-width:0}
+  .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;order:3;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .chip{flex-shrink:0}
+  .anav{width:100%;margin-left:0}
+  .anav .mois-lbl{flex:1}
+  .sbar{gap:8px}
+  .sbar .sbtn{padding:7px 10px}
+  .objbar{padding:11px 14px;flex-wrap:wrap}
+  .objchev{margin-left:0}
+  .stitle{flex-wrap:wrap;row-gap:6px;font-size:10px}
+  .stitle::after{display:none}
+  .stitle #tVentes{width:100%}
+  .wabtn{font-size:13px;padding:8px 14px}
+  .cgrid{grid-template-columns:repeat(3,1fr)}
+  .vsg{grid-template-columns:repeat(4,1fr)}
+  .vs{padding:7px 2px}
+  .vsv{font-size:15px}
+  .vch{padding:10px 14px}
+  .vsec{overflow:hidden;border-radius:14px}
+  .vsh{flex-wrap:wrap;padding:12px 14px}
+  .vshst{order:3;width:100%;margin-left:0;font-size:11px}
+  .badd{margin-left:auto;padding:8px 14px;font-size:12px}
+  /* commandes en cartes au lieu du tableau */
+  .vtbl{min-width:0;table-layout:auto}
+  .vtbl thead{display:none}
+  .vtbl,.vtbl tbody{display:block}
+  .vtbl tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"mod mrg" "cli fin" "imm date" "my fa" "act act";gap:4px 10px;padding:11px 14px;border-bottom:1px solid #EEEEEA}
+  .vtbl tr:last-child{border-bottom:none}
+  .vtbl td{display:block;padding:0;border:none!important;white-space:normal;overflow:visible;font-size:12px;background:none!important}
+  .vtbl tr.rann,.vtbl tr.rann:hover{background:#F6F6F3}
+  .vtbl tr.rpend{background:#FFF8EB}.vtbl tr.rref{background:#FDF3F3}
+  .vtbl td:nth-child(1){grid-area:date;text-align:right;color:#999;font-size:11px}
+  .vtbl td:nth-child(2){grid-area:mod;font-size:14px}
+  .vtbl td:nth-child(3){grid-area:imm}
+  .vtbl td:nth-child(4){grid-area:cli;color:#444}
+  .vtbl td:nth-child(5){grid-area:mrg;text-align:right}
+  .vtbl td:nth-child(6){grid-area:fin;text-align:right;font-size:11px}
+  .vtbl td:nth-child(7){grid-area:my}
+  .vtbl td:nth-child(8){grid-area:fa;text-align:right}
+  .vtbl td:nth-child(9){grid-area:act;display:flex;gap:6px;justify-content:flex-end;padding-top:4px}
+  .vtbl td:nth-child(9) button{padding:7px 14px;font-size:12px}
+  .vtbl tr.grp,.vtbl tr.mot{display:block;padding:0;border-bottom:none}
+  .vtbl tr.grp td{display:block;padding:7px 14px}
+  .vtbl tr.mot td{display:block;padding:0 14px 10px;background:#FDF3F3!important}
+  .vtbl tr.rref+tr.mot{margin-top:-4px}
+  /* bloc à valider en cartes */
+  .ptbl thead{display:none}
+  .ptbl,.ptbl tbody{display:block}
+  .ptbl tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"ven mrg" "mod fin" "cli imm" "opt opt" "date mois" "act act";gap:4px 10px;padding:12px 14px;border-bottom:1px solid #F5E6C8}
+  .ptbl td{display:block;padding:0;border:none!important;white-space:normal}
+  .ptbl td:nth-child(1){grid-area:ven}.ptbl td:nth-child(2){grid-area:date;color:#999;font-size:11px}
+  .ptbl td:nth-child(3){grid-area:mod}.ptbl td:nth-child(4){grid-area:imm;text-align:right}
+  .ptbl td:nth-child(5){grid-area:cli}.ptbl td:nth-child(6){grid-area:mrg;text-align:right}
+  .ptbl td:nth-child(7){grid-area:fin;text-align:right}.ptbl td:nth-child(8){grid-area:opt}
+  .ptbl td:nth-child(9){grid-area:mois;text-align:right}
+  .ptbl td:nth-child(10){grid-area:act;display:flex;gap:6px;padding-top:4px}
+  .ptbl td:nth-child(10) button{flex:1;padding:8px;font-size:12px}
+  .phd{flex-wrap:wrap}
+  /* fenêtre de saisie plein écran */
+  .ov{padding:0;align-items:flex-end}
+  .modal{max-width:none;border-radius:16px 16px 0 0;max-height:94vh}
+  .fr input,.fr select{font-size:16px;padding:10px 12px}
+  .fr .ck{padding:10px;font-size:13px}
+  .fr .ck input{padding:0;font-size:13px}
+  .mft{position:sticky;bottom:0;background:#fff}
+  .mft .btn{padding:11px 16px;font-size:13px}
+}
 @media(max-width:768px){.obj{grid-template-columns:1fr}.oblk{padding:0}.oblk+.oblk{border-left:0;border-top:1px solid #EEEEEA;padding-top:14px;margin-top:14px}.vgrid{grid-template-columns:1fr 1fr}.nav-title{display:none}}
 @media(max-width:500px){.vgrid{grid-template-columns:1fr}.ckg{grid-template-columns:repeat(2,1fr)}.nav-tab{display:none}}
 </style>
@@ -266,11 +348,11 @@ body.vend .adm{display:none!important}
   <div class="cgrid adm" id="cgrid"></div>
   <div class="stitle">
     <span id="tVentes">Ventes du mois par vendeur</span>
+    <button class="ibtn adm wabtn" onclick="shareWA()">💬 WhatsApp</button>
     <label class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px">⬆ Importer factures<input type="file" accept=".xlsx,.xls" id="impM" style="display:none"></label>
     <button class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px" onclick="dedupe()">🧹 Doublons</button>
     <button class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px" onclick="exportCmd(false)">⬇ Exporter le mois</button>
     <button class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px" onclick="exportCmd(true)">⬇ Exporter tout</button>
-    <button class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px" onclick="shareWA()">💬 WhatsApp</button>
     <select id="sortsel" class="ibtn" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px;padding:5px 8px" onchange="setSort(this.value)" title="Classement des commandes dans chaque vendeur">
       <option value="attente">Classer : My Ana en attente d'abord</option>
       <option value="facture">Classer : à facturer d'abord</option>
@@ -1082,17 +1164,17 @@ function buildWA(){
   if(!cde.length&&!S.vendeurs.some((v,vi)=>vAnnV(vi).length))return '';
   const n=k=>cde.filter(x=>x[k]).length;
   const pc=k=>cde.length?' ('+Math.round(n(k)/cde.length*100)+' %)':'';
-  let t='*📊 Commandes '+mn[S.mois]+' '+S.annee+'*\n';
-  t+='Commandes : *'+cde.length+'* · Factures : *'+vFact().length+'*\n';
-  t+='   dont VOE : *'+n('voe')+'*\n';
-  t+='   dont cessions : *'+n('cession')+'*\n';
-  t+='FI : *'+n('fi')+'*'+pc('fi')+'\n';
-  t+='MAD : *'+n('mad')+'*'+pc('mad')+'\n';
-  t+='Eurodatacar : *'+n('euro')+'*'+pc('euro')+'\n';
-  t+='Coyote : *'+n('coyote')+'*'+pc('coyote')+'\n';
-  t+='Bulbee : *'+n('bulbee')+'*'+pc('bulbee')+'\n';
-  t+='VO +120 j : *'+n('plus120')+'*\n';
-  t+='Reprises : *'+n('reprise')+'*'+pc('reprise')+'\n';
+  let t='📊 Commandes '+mn[S.mois]+' '+S.annee+'\n\n';
+  t+='Commandes : '+cde.length+'\n';
+  t+='   dont VOE : '+n('voe')+'\n';
+  t+='   dont cessions : '+n('cession')+'\n';
+  t+='FI : '+n('fi')+''+pc('fi')+'\n';
+  t+='MAD : '+n('mad')+''+pc('mad')+'\n';
+  t+='Eurodatacar : '+n('euro')+''+pc('euro')+'\n';
+  t+='Coyote : '+n('coyote')+''+pc('coyote')+'\n';
+  t+='Bulbee : '+n('bulbee')+''+pc('bulbee')+'\n';
+  t+='VO +120 j : '+n('plus120')+'\n';
+  t+='Reprises : '+n('reprise')+''+pc('reprise')+'\n';
   return t;
 }
 async function shareWA(){
