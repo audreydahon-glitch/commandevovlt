@@ -325,8 +325,9 @@ const MNOMS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août',
 const VDEF=[
   {nom:'CHAUMONT',i:'CH',c:'#1B2D5B'},
   {nom:'DONATO',i:'DO',c:'#2D7A4F'},
-  {nom:'LE GALLO',i:'LG',c:'#7C6A00'},
-  {nom:'SAEZ',i:'SA',c:'#C0392B'},
+  // fin = 1er mois où le vendeur n'apparaît plus (mois 0 = janvier, 11 = décembre)
+  {nom:'LE GALLO',i:'LG',c:'#7C6A00',fin:{a:2026,m:11}},
+  {nom:'SAEZ',i:'SA',c:'#C0392B',fin:{a:2026,m:11}},
   {nom:'ROUTARD',i:'RO',c:'#0891B2'},
   {nom:'DANIEL',i:'DA',c:'#7C3AED'},
   {nom:'DIRECTION',i:'DI',c:'#475569'},
@@ -348,6 +349,14 @@ let S = {obj:50, objDef:50, objs:{}, objM:{}, extra:{}, mois:_now.getMonth(), an
 let SESS=null, ME=null, _started=false;
 const isAdm=()=>!!ME&&ME.role==='admin';
 function visV(vi){return isAdm()||(ME&&S.vendeurs[vi].nom===ME.vendeur);}
+// Vendeur parti du groupe : sa carte et son tableau disparaissent à partir de son mois de fin
+// (les mois précédents et les cumuls annuels gardent ses ventes ; s'il reste une commande sur le mois, on l'affiche quand même)
+function actifV(vi){
+  const v=S.vendeurs[vi];
+  if(!v.fin||S.annee*12+S.mois<v.fin.a*12+v.fin.m)return true;
+  return v.ventes.some(x=>inMoisCde(x));
+}
+function showV(vi){return visV(vi)&&actifV(vi);}
 function saveSess(s){SESS=s;try{s?localStorage.setItem('vo_sess',JSON.stringify(s)):localStorage.removeItem('vo_sess');}catch(e){}}
 function normSess(j){return {access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),user:j.user};}
 async function authPost(grant,body){
@@ -716,7 +725,7 @@ async function validerTout(){
 function rCards(){
   document.getElementById('tCards').textContent=isAdm()?'Vendeurs':'Mes chiffres du mois (commandes validées)';
   document.getElementById('vgrid').innerHTML=S.vendeurs.map((v,i)=>{
-    if(!visV(i))return '';
+    if(!showV(i))return '';
     const vm=vCdeV(i),mg=vm.reduce((s,x)=>s+(x.marge||0),0),nb=vm.length,g=k=>vm.filter(x=>x[k]).length;
     const ca=vm.filter(x=>x.fi).reduce((s,x)=>s+(x.ca||0),0);
     const np=vPendV(i).filter(x=>x.sv==='a_valider').length;
@@ -769,7 +778,7 @@ function rVentes(){
   const adm=isAdm();
   document.getElementById('tVentes').textContent=adm?'Ventes du mois par vendeur':'Mes commandes du mois';
   document.getElementById('vsecs').innerHTML=S.vendeurs.map((v,vi)=>{
-    if(!visV(vi))return '';
+    if(!showV(vi))return '';
     const vm=vCdeV(vi),an=vAnnV(vi),pe=vPendV(vi),mg=vm.reduce((s,x)=>s+(x.marge||0),0);
     const all=v.ventes.filter(x=>vm.includes(x)||an.includes(x)||pe.includes(x));
     const grp=SORTV!=='saisie';
