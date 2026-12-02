@@ -173,6 +173,12 @@ body.vend .adm{display:none!important}
 .lbox h2{font-size:16px;font-weight:700;text-align:center}
 .lsub{font-size:11px;color:#999;text-align:center;margin:4px 0 18px}
 .lerr{color:#C0392B;font-size:12px;min-height:16px;margin-bottom:8px;text-align:center}
+.toasts{position:fixed;top:62px;right:16px;z-index:400;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{pointer-events:auto;background:#fff;border:1px solid #E5E5E0;border-left:4px solid #D97706;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:10px 14px;max-width:340px;font-size:12px;cursor:pointer;animation:tin .25s ease}
+.toast b{display:block;font-size:13px;margin-bottom:2px}
+.toast.ok{border-left-color:#2D7A4F}.toast.ko{border-left-color:#C0392B}
+@keyframes tin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#bnot.on{background:#E8F5EE;border-color:#BFE3CD;color:#2D7A4F}
 .wabtn{text-transform:none;letter-spacing:0;font-size:11px;background:#25D366;color:#fff;border-color:#25D366}
 .wabtn:hover{background:#1DA851;border-color:#1DA851}
 /* ── TÉLÉPHONE ── */
@@ -207,42 +213,37 @@ body.vend .adm{display:none!important}
   .vsh{flex-wrap:wrap;padding:12px 14px}
   .vshst{order:3;width:100%;margin-left:0;font-size:11px}
   .badd{margin-left:auto;padding:8px 14px;font-size:12px}
-  /* commandes en cartes au lieu du tableau */
+  /* commandes en cartes simples : client, immat, modèle (+ boutons) */
   .vtbl{min-width:0;table-layout:auto}
   .vtbl thead{display:none}
   .vtbl,.vtbl tbody{display:block}
-  .vtbl tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"mod mrg" "cli fin" "imm date" "my fa" "act act";gap:4px 10px;padding:11px 14px;border-bottom:1px solid #EEEEEA}
+  .vtbl tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"mod act" "cli act" "imm act";gap:2px 10px;align-items:center;padding:11px 14px;border-bottom:1px solid #EEEEEA}
   .vtbl tr:last-child{border-bottom:none}
-  .vtbl td{display:block;padding:0;border:none!important;white-space:normal;overflow:visible;font-size:12px;background:none!important}
+  .vtbl td{display:block;padding:0;border:none!important;white-space:normal;overflow:visible;background:none!important}
   .vtbl tr.rann,.vtbl tr.rann:hover{background:#F6F6F3}
   .vtbl tr.rpend{background:#FFF8EB}.vtbl tr.rref{background:#FDF3F3}
-  .vtbl td:nth-child(1){grid-area:date;text-align:right;color:#999;font-size:11px}
+  .vtbl td:nth-child(1),.vtbl td:nth-child(5),.vtbl td:nth-child(6),.vtbl td:nth-child(7),.vtbl td:nth-child(8){display:none}
   .vtbl td:nth-child(2){grid-area:mod;font-size:14px}
-  .vtbl td:nth-child(3){grid-area:imm}
-  .vtbl td:nth-child(4){grid-area:cli;color:#444}
-  .vtbl td:nth-child(5){grid-area:mrg;text-align:right}
-  .vtbl td:nth-child(6){grid-area:fin;text-align:right;font-size:11px}
-  .vtbl td:nth-child(7){grid-area:my}
-  .vtbl td:nth-child(8){grid-area:fa;text-align:right}
-  .vtbl td:nth-child(9){grid-area:act;display:flex;gap:6px;justify-content:flex-end;padding-top:4px}
-  .vtbl td:nth-child(9) button{padding:7px 14px;font-size:12px}
+  .vtbl td:nth-child(3){grid-area:imm;font-size:11px!important}
+  .vtbl td:nth-child(4){grid-area:cli;font-size:13px;color:#444}
+  .vtbl td:nth-child(9){grid-area:act;display:flex;gap:6px;justify-content:flex-end}
+  .vtbl td:nth-child(9) button{padding:8px 12px;font-size:12px}
   .vtbl tr.grp,.vtbl tr.mot{display:block;padding:0;border-bottom:none}
   .vtbl tr.grp td{display:block;padding:7px 14px}
-  .vtbl tr.mot td{display:block;padding:0 14px 10px;background:#FDF3F3!important}
-  .vtbl tr.rref+tr.mot{margin-top:-4px}
-  /* bloc à valider en cartes */
+  .vtbl tr.mot td{display:block;padding:0 14px 10px;background:#FDF3F3!important;font-size:11px}
+  /* bloc à valider en cartes simples */
   .ptbl thead{display:none}
   .ptbl,.ptbl tbody{display:block}
-  .ptbl tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"ven mrg" "mod fin" "cli imm" "opt opt" "date mois" "act act";gap:4px 10px;padding:12px 14px;border-bottom:1px solid #F5E6C8}
+  .ptbl tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"ven ven" "mod imm" "cli cli" "act act";gap:4px 10px;padding:12px 14px;border-bottom:1px solid #F5E6C8}
   .ptbl td{display:block;padding:0;border:none!important;white-space:normal}
-  .ptbl td:nth-child(1){grid-area:ven}.ptbl td:nth-child(2){grid-area:date;color:#999;font-size:11px}
-  .ptbl td:nth-child(3){grid-area:mod}.ptbl td:nth-child(4){grid-area:imm;text-align:right}
-  .ptbl td:nth-child(5){grid-area:cli}.ptbl td:nth-child(6){grid-area:mrg;text-align:right}
-  .ptbl td:nth-child(7){grid-area:fin;text-align:right}.ptbl td:nth-child(8){grid-area:opt}
-  .ptbl td:nth-child(9){grid-area:mois;text-align:right}
+  .ptbl td:nth-child(2),.ptbl td:nth-child(6),.ptbl td:nth-child(7),.ptbl td:nth-child(8),.ptbl td:nth-child(9){display:none}
+  .ptbl td:nth-child(1){grid-area:ven}.ptbl td:nth-child(3){grid-area:mod;font-size:14px}
+  .ptbl td:nth-child(4){grid-area:imm;text-align:right}.ptbl td:nth-child(5){grid-area:cli;font-size:13px}
   .ptbl td:nth-child(10){grid-area:act;display:flex;gap:6px;padding-top:4px}
-  .ptbl td:nth-child(10) button{flex:1;padding:8px;font-size:12px}
+  .ptbl td:nth-child(10) button{flex:1;padding:9px;font-size:13px}
   .phd{flex-wrap:wrap}
+  .toasts{left:10px;right:10px;top:60px}
+  .toast{max-width:none}
   /* fenêtre de saisie plein écran */
   .ov{padding:0;align-items:flex-end}
   .modal{max-width:none;border-radius:16px 16px 0 0;max-height:94vh}
@@ -276,10 +277,12 @@ body.vend .adm{display:none!important}
   <div class="nav-tab active">Suivi VO Journalier</div>
   <div class="nav-user">
     <span id="who"></span>
+    <button class="ibtn" id="bnot" onclick="askNotif()" title="Activer les notifications" style="display:none">🔔</button>
     <button class="ibtn" onclick="chPwd()" title="Changer mon mot de passe">🔑</button>
     <button class="ibtn" onclick="logout()">Déconnexion</button>
   </div>
 </nav>
+<div class="toasts" id="toasts"></div>
 <div class="page">
   <div class="card annual-bar">
     <div class="annual-label"><h3>Cumul annuel 2026</h3><p>Toutes activités · 2026</p></div>
@@ -618,6 +621,7 @@ async function sbLoad(){
   applyRows(rows);
   _lastRemote = JSON.stringify(rows);
   _loaded = true;
+  setTimeout(checkNotifs,0);
   return rows.length?'ok':'empty';
 }
 
@@ -694,7 +698,7 @@ async function syncPoll(){
   if(_busy||seq!==_seq) return;
   if(document.getElementById('ov').classList.contains('open')) return;
   if(!_loaded){
-    applyRows(rows);_loaded=true;_lastRemote=JSON.stringify(rows);render();
+    applyRows(rows);_loaded=true;_lastRemote=JSON.stringify(rows);render();checkNotifs();
     document.getElementById('sst').textContent='Données chargées';
     return;
   }
@@ -704,6 +708,7 @@ async function syncPoll(){
   _lastRemote=sig;
   applyRows(rows);
   render();
+  checkNotifs();
   document.getElementById('sst').textContent='Mis à jour à '+new Date().toLocaleTimeString('fr-FR');
 }
 function startSync(){
@@ -1249,6 +1254,64 @@ async function dedupe(){
   alert('✅ '+n+' doublon'+(n>1?'s':'')+' supprimé'+(n>1?'s':''));
 }
 
+// ── NOTIFICATIONS ──
+// Admin : nouvelle commande envoyée « à valider » par un vendeur.
+// Vendeur : sa commande vient d'être validée ou refusée.
+// Le dernier statut connu de chaque commande est gardé sur l'appareil : à l'ouverture de la page,
+// on prévient aussi de ce qui a changé depuis la dernière visite.
+function notifKey(){return 'vo_seen_'+(SESS&&SESS.user?SESS.user.id:'x');}
+function checkNotifs(){
+  if(!ME||!_loaded)return;
+  const cur={},info={};
+  S.vendeurs.forEach(v=>v.ventes.forEach(x=>{if(x._id==null||isAnn(x))return;cur[x._id]=x.sv||'valide';info[x._id]={v,x};}));
+  let prev=null;try{prev=JSON.parse(localStorage.getItem(notifKey())||'null');}catch(e){}
+  try{localStorage.setItem(notifKey(),JSON.stringify(cur));}catch(e){}
+  if(!prev)return; // première ouverture sur cet appareil : on mémorise sans notifier
+  const lib=x=>[x.client,x.immat,x.modele].filter(Boolean).join(' · ');
+  if(isAdm()){
+    const nv=Object.keys(cur).filter(id=>cur[id]==='a_valider'&&prev[id]!=='a_valider').map(id=>info[id]);
+    if(nv.length===1)notify('🕓 Commande à valider — '+nv[0].v.nom,lib(nv[0].x),'');
+    else if(nv.length>1)notify('🕓 '+nv.length+' commandes à valider',nv.map(o=>o.v.nom+' : '+lib(o.x)).slice(0,4).join('\n'),'');
+  } else {
+    Object.keys(cur).forEach(id=>{
+      if(prev[id]!=='a_valider')return;
+      const {x}=info[id];
+      if(cur[id]==='valide')notify('✅ Commande validée',lib(x),'ok');
+      else if(cur[id]==='refuse')notify('❌ Commande refusée',lib(x)+(x.motif?'\nMotif : '+x.motif:''),'ko');
+    });
+  }
+}
+function notify(title,body,cls){
+  // 1) bandeau dans la page (fonctionne partout, y compris iPhone)
+  const t=document.createElement('div');t.className='toast '+(cls||'');
+  t.innerHTML='<b>'+esc(title)+'</b>'+esc(body).replace(/\n/g,'<br>');
+  t.onclick=()=>{t.remove();const p=document.getElementById(isAdm()?'pend':'vsecs');if(p)p.scrollIntoView({behavior:'smooth'});};
+  document.getElementById('toasts').appendChild(t);setTimeout(()=>t.remove(),12000);
+  // 2) notification système (ordinateur / Android), si autorisée
+  try{
+    if(!('Notification' in window)||Notification.permission!=='granted')return;
+    const opt={body,tag:'vo-'+Date.now()};
+    if(_swReg)_swReg.showNotification(title,opt);else new Notification(title,opt);
+  }catch(e){}
+}
+let _swReg=null;
+async function initNotif(){
+  const b=document.getElementById('bnot');
+  if(!('Notification' in window)){b.style.display='none';return;}
+  b.style.display='';
+  b.classList.toggle('on',Notification.permission==='granted');
+  b.title=Notification.permission==='granted'?'Notifications activées':'Activer les notifications';
+  if('serviceWorker' in navigator&&!_swReg){try{_swReg=await navigator.serviceWorker.register('sw.js');}catch(e){_swReg=null;}}
+}
+async function askNotif(){
+  if(!('Notification' in window)){alert('Ce navigateur ne gère pas les notifications.');return;}
+  if(Notification.permission==='granted'){notify('🔔 Notifications activées','Elles sont déjà actives sur cet appareil.','ok');return;}
+  if(Notification.permission==='denied'){alert('Les notifications sont bloquées pour ce site : autorisez-les dans les réglages du navigateur.');return;}
+  const r=await Notification.requestPermission();
+  await initNotif();
+  if(r==='granted')notify('🔔 Notifications activées',isAdm()?'Vous serez prévenu à chaque commande à valider.':'Vous serez prévenu quand vos commandes seront validées ou refusées.','ok');
+}
+
 function render(){rAnnual();rProg();rPend();rCards();rCumul();rVentes();}
 
 // ── DÉMARRAGE ──
@@ -1267,6 +1330,7 @@ async function boot(){
     ? '⚠️ Connexion impossible — rechargez la page (rien n\'est enregistré)'
     : st==='empty' ? (isAdm()?'Base vide':'Aucune commande saisie pour l\'instant') : 'Données chargées';
   render();
+  initNotif();
   if(!_started){_started=true;startSync();}
 }
 (async()=>{
