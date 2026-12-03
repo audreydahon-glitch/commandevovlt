@@ -730,6 +730,8 @@ function vFact(){return S.vendeurs.flatMap(v=>v.ventes.filter(x=>x.facture===tru
 function vCde(){return S.vendeurs.flatMap(v=>v.ventes.filter(x=>!isOff(x)&&inMoisCde(x)));}
 function vCdeV(vi){return S.vendeurs[vi].ventes.filter(x=>!isOff(x)&&inMoisCde(x));}
 function vAnnV(vi){return S.vendeurs[vi].ventes.filter(x=>isAnn(x)&&inMoisCde(x));}
+// Facturées dans le mois affiché mais commandées un mois précédent (ex. commande octobre, facture décembre)
+function vFactAvantV(vi){return S.vendeurs[vi].ventes.filter(x=>!isOff(x)&&x.facture&&parseInt(x.mois)===S.mois&&parseInt(x.annee)===S.annee&&!inMoisCde(x));}
 function vPendV(vi){return S.vendeurs[vi].ventes.filter(x=>!isAnn(x)&&(x.sv||'valide')!=='valide'&&inMoisCde(x));}
 const OPTS=[['fi','FI'],['mad','MAD'],['euro','Eurodata'],['coyote','Coyote'],['bulbee','Bulbee'],['protech','Protech'],['cession','Cession'],['reprise','Reprise'],['depot','Dépôt vente'],['voe','VOE'],['plus120','+120J']];
 function optsTxt(x){return OPTS.filter(([k])=>x[k]).map(([,l])=>l).join(' · ')||'—';}
@@ -833,7 +835,8 @@ function rCards(){
     const vm=vCdeV(i),mg=vm.reduce((s,x)=>s+(x.marge||0),0),nb=vm.length,g=k=>vm.filter(x=>x[k]).length;
     const ca=vm.filter(x=>x.fi).reduce((s,x)=>s+(x.ca||0),0);
     const np=vPendV(i).filter(x=>x.sv==='a_valider').length;
-    return`<div class="vc"><div class="vch"><div class="av" style="background:${v.c}">${esc(v.i)}</div><div><div class="vname">${esc(v.nom)}</div><div class="vmarge">${fE(mg)} marge${np?` · <span style="color:#B45309;font-weight:600">${np} à valider</span>`:''}</div></div></div>
+    const nf=v.ventes.filter(x=>!isOff(x)&&x.facture&&parseInt(x.mois)===S.mois&&parseInt(x.annee)===S.annee).length;
+    return`<div class="vc"><div class="vch"><div class="av" style="background:${v.c}">${esc(v.i)}</div><div><div class="vname">${esc(v.nom)}</div><div class="vmarge">${fE(mg)} marge · <b style="color:#2D7A4F">${nf}</b> facturée${nf>1?'s':''}${np?` · <span style="color:#B45309;font-weight:600">${np} à valider</span>`:''}</div></div></div>
     <div class="vsg">
       <div class="vs"><div class="vsv${nb>0?' pos':''}">${nb}</div><div class="vsl">VENTES</div></div>
       <div class="vs"><div class="vsv">${g('fi')}</div><div class="vsl">FI</div></div>
@@ -875,8 +878,8 @@ function rCumul(){
 }
 
 // Rang d'affichage : à valider, puis refusées, puis le classement choisi
-function rkAll(x){if(!isAnn(x)&&x.sv==='a_valider')return -2;if(!isAnn(x)&&x.sv==='refuse')return -1;return rankV(x);}
-function labK(k){if(k===-2)return '🕓 À valider';if(k===-1)return '✗ Refusées — à corriger';return LABV()[k];}
+function rkAll(x){if(x._fav)return 99;if(!isAnn(x)&&x.sv==='a_valider')return -2;if(!isAnn(x)&&x.sv==='refuse')return -1;return rankV(x);}
+function labK(k){if(k===99)return '🧾 Facturées en '+MNOMS[S.mois].toLowerCase()+' · commandées avant';if(k===-2)return '🕓 À valider';if(k===-1)return '✗ Refusées — à corriger';return LABV()[k];}
 function rVentes(){
   const se=document.getElementById('sortsel');if(se)se.value=SORTV;
   const adm=isAdm();
@@ -884,18 +887,21 @@ function rVentes(){
   document.getElementById('vsecs').innerHTML=S.vendeurs.map((v,vi)=>{
     if(!showV(vi))return '';
     const vm=vCdeV(vi),an=vAnnV(vi),pe=vPendV(vi),mg=vm.reduce((s,x)=>s+(x.marge||0),0);
-    const all=v.ventes.filter(x=>vm.includes(x)||an.includes(x)||pe.includes(x));
+    const fav=vFactAvantV(vi);
+    v.ventes.forEach(x=>{x._fav=fav.includes(x);});
+    const all=v.ventes.filter(x=>vm.includes(x)||an.includes(x)||pe.includes(x)||x._fav);
     const grp=SORTV!=='saisie';
     const ord=all.map((x,i)=>({x,i,k:grp?rkAll(x):0}));
     if(grp)ord.sort((a,b)=>a.k-b.k||a.i-b.i);
+    else ord.sort((a,b)=>(a.x._fav?1:0)-(b.x._fav?1:0)||a.i-b.i);
     let lastK=null;
     const rows=ord.map(({x:vt,k})=>{
       let head='';
-      if(grp&&k!==lastK){lastK=k;head=`<tr class="grp"><td colspan="9">${labK(k)} · ${ord.filter(o=>o.k===k).length}</td></tr>`;}
+      if((grp||vt._fav)&&k!==lastK&&(grp||lastK!==99)){lastK=grp?k:99;head=`<tr class="grp"><td colspan="9">${labK(k)} · ${ord.filter(o=>o.k===k).length}</td></tr>`;}
       const gi=v.ventes.indexOf(vt),ann=isAnn(vt),pend=!ann&&vt.sv==='a_valider',ref=!ann&&vt.sv==='refuse';
       const cls=ann?'rann':pend?'rpend':ref?'rref':'';
       const my=ann?'<span class="sx">❌ Annulée</span>':vt.myana==='valide'?'<span class="sv">✓ Validé</span>':vt.myana==='attente'?'<span class="sa">⏳ Attente</span>':'<span class="sn">—</span>';
-      const fa=pend?'<span class="st-p">À valider</span>':ref?'<span class="st-r">Refusée</span>':vt.facture?'<span class="sv">Oui</span>':'<span class="sn">—</span>';
+      const fa=pend?'<span class="st-p">À valider</span>':ref?'<span class="st-r">Refusée</span>':vt._fav?'<span class="sv" title="Commandée en '+MNOMS[parseInt(vt.moisCde??vt.mois)]+'">Oui · cde '+['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][parseInt(vt.moisCde??vt.mois)]+'</span>':vt.facture?'<span class="sv">Oui</span>':'<span class="sn">—</span>';
       let act='';
       if(adm){
         if(pend)act+=`<button class="bok" onclick="valider(${vi},${gi})" title="Valider">✓</button><button class="bko" onclick="refuser(${vi},${gi})" title="Refuser">✗</button>`;
@@ -908,7 +914,7 @@ function rVentes(){
       return tr;
     }).join('');
     const nP=pe.filter(x=>x.sv==='a_valider').length,nR=pe.length-nP;
-    const tags=(nP?`<span style="color:#B45309">${nP} à valider</span>`:'')+(nR?`<span style="color:#B91C1C">${nR} refusée${nR>1?'s':''}</span>`:'')+(an.length?`<span style="color:#B91C1C">${an.length} annulée${an.length>1?'s':''}</span>`:'');
+    const tags=(fav.length?`<span style="color:#2D7A4F">+${fav.length} facturée${fav.length>1?'s':''} (cde avant)</span>`:'')+(nP?`<span style="color:#B45309">${nP} à valider</span>`:'')+(nR?`<span style="color:#B91C1C">${nR} refusée${nR>1?'s':''}</span>`:'')+(an.length?`<span style="color:#B91C1C">${an.length} annulée${an.length>1?'s':''}</span>`:'');
     return`<div class="vsec"><div class="vsh"><div class="av" style="background:${v.c};width:28px;height:28px;font-size:10px">${esc(v.i)}</div><b style="font-size:13px">${esc(v.nom)}</b><div class="vshst">${tags}<span>${fE(mg)}</span><span>${vm.length} véh. validé${vm.length>1?'s':''}</span></div><button class="badd" onclick="oAdd(${vi})">+ Ajouter</button></div>${all.length?`<table class="vtbl"><thead><tr><th>DATE</th><th>MODÈLE</th><th>IMMAT</th><th>CLIENT</th><th>MARGE</th><th>FINANCÉ</th><th>ANA</th><th>FACTURÉ</th><th></th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="emsg">Aucune vente ce mois</div>'}</div>`;
   }).join('');
 }
