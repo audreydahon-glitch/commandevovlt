@@ -835,8 +835,7 @@ function rCards(){
     const vm=vCdeV(i),mg=vm.reduce((s,x)=>s+(x.marge||0),0),nb=vm.length,g=k=>vm.filter(x=>x[k]).length;
     const ca=vm.filter(x=>x.fi).reduce((s,x)=>s+(x.ca||0),0);
     const np=vPendV(i).filter(x=>x.sv==='a_valider').length;
-    const nf=v.ventes.filter(x=>!isOff(x)&&x.facture&&parseInt(x.mois)===S.mois&&parseInt(x.annee)===S.annee).length;
-    return`<div class="vc"><div class="vch"><div class="av" style="background:${v.c}">${esc(v.i)}</div><div><div class="vname">${esc(v.nom)}</div><div class="vmarge">${fE(mg)} marge · <b style="color:#2D7A4F">${nf}</b> facturée${nf>1?'s':''}${np?` · <span style="color:#B45309;font-weight:600">${np} à valider</span>`:''}</div></div></div>
+    return`<div class="vc"><div class="vch"><div class="av" style="background:${v.c}">${esc(v.i)}</div><div><div class="vname">${esc(v.nom)}</div><div class="vmarge">${fE(mg)} marge${np?` · <span style="color:#B45309;font-weight:600">${np} à valider</span>`:''}</div></div></div>
     <div class="vsg">
       <div class="vs"><div class="vsv${nb>0?' pos':''}">${nb}</div><div class="vsl">VENTES</div></div>
       <div class="vs"><div class="vsv">${g('fi')}</div><div class="vsl">FI</div></div>
@@ -1039,7 +1038,7 @@ function importXL(file, moisCible){
       const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:null});
       let hi=-1;
       for(let i=0;i<rows.length;i++){if(rows[i]&&rows[i].some(c=>c&&String(c).includes('DATE CDE'))){hi=i;break;}}
-      if(hi<0){alert('En-tête non trouvé');return;}
+      if(hi<0){alert('⚠️ Import impossible : la ligne de titres (avec « DATE CDE ») est introuvable dans l\'onglet « '+(wb.SheetNames.find(n=>n.trim().toUpperCase()==='VO')||wb.SheetNames[0])+' ».\nDans le Classeur 2027 : onglet Commandes VO → « Exporter en Excel ».');return;}
       const hdr=rows[hi];
       const ci=n=>hdr.findIndex(h=>h&&String(h).toUpperCase().includes(n.toUpperCase()));
       const iV=ci('VENDEUR'),iF=ci('DATE DE FACTURE'),iM=ci('MARGE REELLE'),iMo=ci('MODELE');
@@ -1058,7 +1057,7 @@ function importXL(file, moisCible){
       const addIm=x=>{const k=imKey(x.immat);if(!k)return;if(!parIm.has(k))parIm.set(k,[]);parIm.get(k).push(x);};
       S.vendeurs.forEach(v=>v.ventes.forEach(addIm));
       const ownerOf=x=>S.vendeurs.find(v=>v.ventes.includes(x));
-      let nb=0,nbMaj=0;const vues=new Set();
+      let nb=0,nbMaj=0;const vues=new Set();const dg={lus:0,inc:new Set(),ann:0,nonf:0,autre:0};
       const extraAcc={};const VEXTRA=['CESSION','MARCHAND','ALCOPA'];
       for(let i=hi+1;i<rows.length;i++){
         const r=rows[i];if(!r)continue;
@@ -1074,9 +1073,13 @@ function importXL(file, moisCible){
       for(let i=hi+1;i<rows.length;i++){
         const r=rows[i];if(!r)continue;
         const vnom=String(r[iV]||'').trim().toUpperCase();
-        if(!vnom||!VNOMS.includes(vnom))continue;
-        if(r[iAN]&&String(r[iAN]).trim()!=='')continue;
-        const df=r[iF];if(!df)continue;
+        if(!vnom)continue;
+        dg.lus++;
+        // Vendeur : nom exact, sinon nom du tableau contenu dans celui du fichier (ex. « M. CHAUMONT »)
+        let vnomOk=VNOMS.includes(vnom)?vnom:VNOMS.find(n=>n.length>3&&vnom.split(/[^A-Z]+/).join(' ').includes(n));
+        if(!vnomOk){if(!VEXTRA.includes(vnom))dg.inc.add(vnom);continue;}
+        if(r[iAN]&&String(r[iAN]).trim()!==''){dg.ann++;continue;}
+        const df=r[iF];if(!df){dg.nonf++;continue;}
         let mois=null,annee=null,dateStr='';
         const jn=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
         if(df instanceof Date){
@@ -1093,7 +1096,7 @@ function importXL(file, moisCible){
           dateStr=jn[d.getUTCDay()]+' '+d.getUTCDate();
         }
         if(mois===null)continue;
-        if(moisCible!==null&&(mois!==moisCible||annee!==S.annee))continue;
+        if(moisCible!==null&&(mois!==moisCible||annee!==S.annee)){dg.autre++;continue;}
         const dc=r[0];let moisCde=mois,anneeCde=annee;
         if(dc instanceof Date){const dcx=fixXLDate(dc);moisCde=dcx.getMonth();anneeCde=dcx.getFullYear();}
         else if(typeof dc==='number'){
@@ -1107,7 +1110,7 @@ function importXL(file, moisCible){
         }
         const mg=parseFloat(r[iM])||0,ca=isFI(r)?caFI(r):0,nj=parseFloat(r[iJ])||0;
         const immat=String(r[iIm]||'').trim();
-        const vend=S.vendeurs.find(v=>v.nom===vnom);
+        const vend=S.vendeurs.find(v=>v.nom===vnomOk);
         if(vend){
           // Une facture issue de l'Excel est une vente réelle : elle est validée d'office
           const nouv={
@@ -1118,7 +1121,7 @@ function importXL(file, moisCible){
             plus120:nj>=120,ca,mois,annee,moisCde,anneeCde,sv:'valide',motif:'',
           };
           const kIm=imKey(immat);
-          if(kIm)vues.add(kIm+'|'+annee+'-'+mois+'|'+vnom);
+          if(kIm)vues.add(kIm+'|'+annee+'-'+mois+'|'+vnomOk);
           const cands=kIm?(parIm.get(kIm)||[]).filter(x=>!isAnn(x)):[];
           const ex=cands.find(x=>x.facture&&parseInt(x.mois)===mois&&parseInt(x.annee)===annee&&ownerOf(x)===vend)
                  ||cands.find(x=>!x.facture&&((parseInt(x.anneeCde??x.annee)*12+parseInt(x.moisCde??x.mois))<=(annee*12+mois)))
@@ -1138,7 +1141,13 @@ function importXL(file, moisCible){
         }
       }
       render();await saveAll();
-      alert('✅ '+nb+' vente'+(nb>1?'s':'')+' ajoutée'+(nb>1?'s':'')+' · '+nbMaj+' mise'+(nbMaj>1?'s':'')+' à jour');
+      const per=moisCible!==null?MNOMS[moisCible].toLowerCase()+' '+S.annee:'l\'année';
+      alert('✅ '+nb+' vente'+(nb>1?'s':'')+' ajoutée'+(nb>1?'s':'')+' · '+nbMaj+' mise'+(nbMaj>1?'s':'')+' à jour ('+per+')'
+        +'\n\nLignes lues : '+dg.lus
+        +'\n• non facturées (sans date de facture) : '+dg.nonf
+        +'\n• annulées : '+dg.ann
+        +(moisCible!==null?'\n• facturées un autre mois que '+per+' : '+dg.autre:'')
+        +(dg.inc.size?'\n• vendeurs inconnus du tableau, ignorés : '+[...dg.inc].join(', '):''));
       const orph=[];
       S.vendeurs.forEach(v=>v.ventes.forEach(x=>{
         if(!x.facture||isOff(x))return;
