@@ -288,7 +288,7 @@ body.vend .adm{display:none!important}
     <div class="annual-label"><h3>Cumul annuel 2026</h3><p>Toutes activités · 2026</p></div>
     <div class="chips" id="chips"></div>
     <div class="anav">
-      <label class="ibtn adm">⬆ Màj annuel<input type="file" accept=".xlsx,.xls" id="impA" style="display:none"></label>
+      <label class="ibtn adm">⬆ Màj annuel (Classeur 2027)<input type="file" accept=".xlsx,.xls" id="impA" style="display:none"></label>
       <button class="arr" onclick="chMois(-1)">‹</button>
       <div class="mois-lbl" id="moisLbl"></div>
       <button class="arr" onclick="chMois(1)">›</button>
@@ -352,7 +352,7 @@ body.vend .adm{display:none!important}
   <div class="stitle">
     <span id="tVentes">Ventes du mois par vendeur</span>
     <button class="ibtn adm wabtn" onclick="shareWA()">💬 WhatsApp</button>
-    <label class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px">⬆ Importer factures<input type="file" accept=".xlsx,.xls" id="impM" style="display:none"></label>
+    <label class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px">⬆ Importer factures (Classeur 2027)<input type="file" accept=".xlsx,.xls" id="impM" style="display:none"></label>
     <button class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px" onclick="dedupe()">🧹 Doublons</button>
     <button class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px" onclick="exportCmd(false)">⬇ Exporter le mois</button>
     <button class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px" onclick="exportCmd(true)">⬇ Exporter tout</button>
@@ -1040,6 +1040,12 @@ function importXL(file, moisCible){
       const iIm=ci('IMMAT'),iCl=ci('CLIENT'),iG=ci('CESSION'),iAd=ci('FRAIS ADMIN');
       const iCo=ci('COYOTE'),iFI=ci('FI '),iAN=ci('ANNULATION'),iCA=ci('CA FIN');
       const iEu=ci('EURODATACAR'),iBu=ci('BULB'),iPr=ci('PROTECH'),iLo=ci('LOA'),iRe=ci('REPRISE'),iJ=ci('NBRE JOUR');
+      // Export du Classeur VO 2027 : le financement est réparti en CRÉDIT / LOA / LLD et le montant s'appelle « CA FI HT »
+      const exact=n=>hdr.findIndex(h=>h&&String(h).trim().toUpperCase()===n);
+      const isTC=exact('CRÉDIT')>=0||exact('CREDIT')>=0;
+      const iCr=isTC?Math.max(exact('CRÉDIT'),exact('CREDIT')):-1,iLd=isTC?exact('LLD'):-1,iCA2=isTC?exact('CA FI HT'):-1;
+      const isFI=r=>isTC?(r[iCr]==1||r[iLo]==1||r[iLd]==1):r[iFI]===1;
+      const caFI=r=>isTC?(parseFloat(r[iCA2])||0):(parseFloat(r[iCA])||0);
       const VNOMS=S.vendeurs.map(v=>v.nom);
       const imKey=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
       const parIm=new Map();
@@ -1093,7 +1099,7 @@ function importXL(file, moisCible){
           if(a){moisCde=parseInt(a[2])-1;anneeCde=parseInt(a[1]);}
           else if(b){moisCde=parseInt(b[2])-1;anneeCde=parseInt(b[3]);}
         }
-        const mg=parseFloat(r[iM])||0,ca=r[iFI]==1?(parseFloat(r[iCA])||0):0,nj=parseFloat(r[iJ])||0;
+        const mg=parseFloat(r[iM])||0,ca=isFI(r)?caFI(r):0,nj=parseFloat(r[iJ])||0;
         const immat=String(r[iIm]||'').trim();
         const vend=S.vendeurs.find(v=>v.nom===vnom);
         if(vend){
@@ -1101,8 +1107,8 @@ function importXL(file, moisCible){
           const nouv={
             date:dateStr,modele:String(r[iMo]||'').trim(),immat,client:String(r[iCl]||'').trim(),
             marge:Math.round(mg*100)/100,myana:'',facture:true,
-            fi:r[iFI]===1,mad:r[iAd]===1,bulbee:r[iBu]===1,coyote:r[iCo]===1,protech:r[iPr]===1,euro:r[iEu]===1,
-            cession:String(r[iG]||'').toUpperCase().includes('OUI'),reprise:r[iRe]===1,voe:r[iLo]===1,
+            fi:isFI(r),mad:r[iAd]==1,bulbee:r[iBu]==1,coyote:r[iCo]==1,protech:r[iPr]==1,euro:r[iEu]==1,
+            cession:String(r[iG]||'').toUpperCase().includes('OUI'),reprise:r[iRe]==1,voe:false, // VOE (VO électrique) : pas dans l'Excel, se coche dans la commande
             plus120:nj>=120,ca,mois,annee,moisCde,anneeCde,sv:'valide',motif:'',
           };
           const kIm=imKey(immat);
@@ -1112,7 +1118,7 @@ function importXL(file, moisCible){
                  ||cands.find(x=>!x.facture&&((parseInt(x.anneeCde??x.annee)*12+parseInt(x.moisCde??x.mois))<=(annee*12+mois)))
                  ||null;
           if(ex){
-            Object.assign(ex,nouv,{myana:ex.myana||'',depot:!!ex.depot,date:ex.date||nouv.date,
+            Object.assign(ex,nouv,{myana:ex.myana||'',depot:!!ex.depot,voe:!!ex.voe,date:ex.date||nouv.date,
               moisCde:(ex.moisCde!==undefined&&ex.moisCde!==null)?ex.moisCde:nouv.moisCde,
               anneeCde:ex.anneeCde||nouv.anneeCde});
             const ow=ownerOf(ex);
