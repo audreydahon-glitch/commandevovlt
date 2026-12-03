@@ -922,10 +922,10 @@ function cmdFiltered(site) {
     return true;
   }).sort(cmdSort);
 }
-// Tri du tableau : clic sur un titre de colonne (2e clic = ordre inverse). Par défaut : date de commande, plus récente en premier
+// Tri du tableau : clic sur un titre de colonne (2e clic = ordre inverse). Par défaut : vendeur (A → Z), puis date de commande la plus récente
 const r2 = v => Math.round(v * 100) / 100;   // montants arrondis à 2 décimales
 function cmdSort(a, b) {
-  const st = S.sort || {k: 'date_cde', d: -1}, c = COLS.find(x => x[0] === st.k) || ['date_cde', '', 'date'], t = c[2];
+  const st = S.sort || {k: 'vendeur', d: 1}, c = COLS.find(x => x[0] === st.k) || ['date_cde', '', 'date'], t = c[2];
   let va = a[st.k], vb = b[st.k];
   const ea = va == null || va === '' || va === false, eb = vb == null || vb === '' || vb === false;
   if (ea !== eb) return ea ? 1 : -1;   // cases vides toujours en bas
@@ -937,7 +937,7 @@ function cmdSort(a, b) {
   }
   return r * st.d || (b.date_cde || '').localeCompare(a.date_cde || '');
 }
-function sortBy(k) { const st = S.sort || {k: 'date_cde', d: -1}; S.sort = st.k === k ? {k, d: -st.d} : {k, d: ['date_cde', 'date_fact'].includes(k) ? -1 : 1}; renderMain(); }
+function sortBy(k) { const st = S.sort || {k: 'vendeur', d: 1}; S.sort = st.k === k ? {k, d: -st.d} : {k, d: ['date_cde', 'date_fact'].includes(k) ? -1 : 1}; renderMain(); }
 function cmdView(site) {
   const edit = canEdit(site);
   const rows = cmdFiltered(site);
@@ -959,7 +959,7 @@ function cmdView(site) {
   let g = '<tr class="g">';
   GC.forEach((c, i) => { if (i === accStart) g += `<th class="acc" colspan="${accEnd - accStart + 1}">ACCESSOIRES</th>`; else if (i < accStart || i > accEnd) g += '<th></th>'; });
   g += '</tr>';
-  const so = S.sort || {k: 'date_cde', d: -1};
+  const so = S.sort || {k: 'vendeur', d: 1};
   const h = `<tr class="h">${GC.map(c => `<th class="srt${so.k === c[0] ? ' on' : ''}" title="Trier par ${esc(c[1])}" onclick="sortBy('${c[0]}')" style="background:${c[3]};color:${c[4] || '#000'}">${c[1]}${so.k === c[0] ? `<i>${so.d > 0 ? '▲' : '▼'}</i>` : ''}</th>`).join('')}</tr>`;
   const cg = `<colgroup>${GC.map(c => `<col style="width:${COLW[c[0]]}px">`).join('')}</colgroup>`;
   const body = rows.slice(0, 1500).map(r => `<tr class="${r.annulation ? 'annul' : ''}${r.couleur ? ' hl' : ''}" style="${r.couleur ? '--rowc:' + (LCOL[r.couleur] || r.couleur) : ''}" onclick="openCmd('${r.id}')">${GC.map(c => cell(c, r)).join('')}</tr>`).join('');
