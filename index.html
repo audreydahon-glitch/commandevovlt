@@ -1074,7 +1074,8 @@ function importXL(file, moisCible){
       else Object.keys(extraAcc).forEach(kk=>{S.extra[kk]=Math.round(extraAcc[kk]*100)/100;});
       for(let i=hi+1;i<rows.length;i++){
         const r=rows[i];if(!r)continue;
-        const vnom=String(r[iV]||'').trim().toUpperCase();
+        // accents retirés : « MATTÉO » = « MATTEO »
+        const vnom=String(r[iV]||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
         if(!vnom)continue;
         dg.lus++;
         // Vendeur : nom exact, sinon nom du tableau contenu dans celui du fichier (ex. « M. CHAUMONT »)
