@@ -431,6 +431,8 @@ const VDEF=[
 ];
 // La marge mensuelle dégagée ne compte que ces vendeurs (+ Cession, Marchand, Alcopa via l'import)
 const VMARGE=['CHAUMONT','DONATO','LE GALLO','SAEZ','ROUTARD'];
+// Import du Classeur VO 2027 : nom du vendeur dans le Classeur → carte du tableau (ajouter une ligne par vendeur si besoin)
+const ALIAS={'MATTEO':'CHAUMONT','ENZO':'DONATO','THIBAULT':'ROUTARD','NICOLAS':'DANIEL'};
 // Les données de l'année sont dans Supabase : plus aucune donnée n'est intégrée dans ce fichier
 // (sinon n'importe quel vendeur pourrait lire les ventes des autres en ouvrant le code de la page).
 
@@ -1076,7 +1078,8 @@ function importXL(file, moisCible){
         if(!vnom)continue;
         dg.lus++;
         // Vendeur : nom exact, sinon nom du tableau contenu dans celui du fichier (ex. « M. CHAUMONT »)
-        let vnomOk=VNOMS.includes(vnom)?vnom:VNOMS.find(n=>n.length>3&&vnom.split(/[^A-Z]+/).join(' ').includes(n));
+        const al=ALIAS[vnom]||Object.keys(ALIAS).find(k=>vnom.split(/[^A-Z]+/).includes(k))&&ALIAS[Object.keys(ALIAS).find(k=>vnom.split(/[^A-Z]+/).includes(k))];
+        let vnomOk=al&&VNOMS.includes(al)?al:VNOMS.includes(vnom)?vnom:VNOMS.find(n=>n.length>3&&vnom.split(/[^A-Z]+/).join(' ').includes(n));
         if(!vnomOk){if(!VEXTRA.includes(vnom))dg.inc.add(vnom);continue;}
         if(r[iAN]&&String(r[iAN]).trim()!==''){dg.ann++;continue;}
         const df=r[iF];if(!df){dg.nonf++;continue;}
