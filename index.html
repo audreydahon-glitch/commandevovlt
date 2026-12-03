@@ -1134,9 +1134,9 @@ function importXL(file, moisCible){
                  ||cands.find(x=>!x.facture&&((parseInt(x.anneeCde??x.annee)*12+parseInt(x.moisCde??x.mois))<=(annee*12+mois)))
                  ||null;
           if(ex){
-            Object.assign(ex,nouv,{myana:ex.myana||'',depot:!!ex.depot,voe:!!ex.voe,date:ex.date||nouv.date,
-              moisCde:(ex.moisCde!==undefined&&ex.moisCde!==null)?ex.moisCde:nouv.moisCde,
-              anneeCde:ex.anneeCde||nouv.anneeCde});
+            // Commande déjà saisie dans le suivi : l'import n'apporte que la facture (mois de facture) et la marge.
+            // Tout le reste (FI, options, montant financé, Ana, VOE…) reste tel que saisi par le vendeur.
+            Object.assign(ex,{facture:true,mois:nouv.mois,annee:nouv.annee,marge:nouv.marge,sv:'valide',motif:''});
             const ow=ownerOf(ex);
             if(ow&&ow!==vend){ow.ventes.splice(ow.ventes.indexOf(ex),1);vend.ventes.push(ex);}
             nbMaj++;
