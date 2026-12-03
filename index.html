@@ -533,7 +533,8 @@ function parseCfg(txt){
   return {def:parseInt(txt)||50,m:{},mo:{},ex:{}};
 }
 function margeVend(){
-  return S.vendeurs.filter(v=>VMARGE.includes(v.nom)).flatMap(v=>v.ventes.filter(x=>x.facture===true&&!isOff(x)&&parseInt(x.mois)===S.mois&&parseInt(x.annee)===S.annee)).reduce((s,x)=>s+(x.marge||0),0);
+  // Tous les vendeurs du tableau (DANIEL et DIRECTION compris) : toutes les commandes facturées dans le mois
+  return S.vendeurs.flatMap(v=>v.ventes.filter(x=>x.facture===true&&!isOff(x)&&parseInt(x.mois)===S.mois&&parseInt(x.annee)===S.annee)).reduce((s,x)=>s+(x.marge||0),0);
 }
 function margeAutres(){return S.extra[objKey(S.annee,S.mois)]||0;}
 function eur(n){return Math.round(n).toLocaleString('fr-FR')+' €';}
@@ -888,9 +889,11 @@ function rVentes(){
   document.getElementById('vsecs').innerHTML=S.vendeurs.map((v,vi)=>{
     if(!showV(vi))return '';
     const vm=vCdeV(vi),an=vAnnV(vi),pe=vPendV(vi),mg=vm.reduce((s,x)=>s+(x.marge||0),0);
-    const fav=vFactAvantV(vi);
-    v.ventes.forEach(x=>{x._fav=fav.includes(x);});
-    const all=v.ventes.filter(x=>vm.includes(x)||an.includes(x)||pe.includes(x)||x._fav);
+    // Les factures du mois de commandes passées avant (ex. commande novembre, facture décembre) restent dans leur mois de commande ;
+    // elles comptent dans la facturation et la marge du mois de facture (bandeau « Facturation du mois »).
+    const fav=[];
+    v.ventes.forEach(x=>{x._fav=false;});
+    const all=v.ventes.filter(x=>vm.includes(x)||an.includes(x)||pe.includes(x));
     const grp=SORTV!=='saisie';
     const ord=all.map((x,i)=>({x,i,k:grp?rkAll(x):0}));
     if(grp)ord.sort((a,b)=>a.k-b.k||a.i-b.i);
