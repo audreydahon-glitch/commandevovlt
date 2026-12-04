@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Suivi VO">
+<meta name="theme-color" content="#1B2D5B">
 <title>Mercedes-Benz Villeneuve-Loubet — Tableau de bord</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -735,6 +740,9 @@ function vCdeV(vi){return S.vendeurs[vi].ventes.filter(x=>!isOff(x)&&inMoisCde(x
 function vAnnV(vi){return S.vendeurs[vi].ventes.filter(x=>isAnn(x)&&inMoisCde(x));}
 // Facturées dans le mois affiché mais commandées un mois précédent (ex. commande octobre, facture décembre)
 function vFactAvantV(vi){return S.vendeurs[vi].ventes.filter(x=>!isOff(x)&&x.facture&&parseInt(x.mois)===S.mois&&parseInt(x.annee)===S.annee&&!inMoisCde(x));}
+// Vendeur : peut modifier sa commande tant qu'elle n'est pas validée par un admin, OU tant qu'Ana n'est pas validé.
+// Une commande validée modifiée par le vendeur repart « à valider ».
+function vendEdit(x){if(isAnn(x))return false;if((x.sv||'valide')!=='valide')return true;return x.myana!=='valide';}
 function vPendV(vi){return S.vendeurs[vi].ventes.filter(x=>!isAnn(x)&&(x.sv||'valide')!=='valide'&&inMoisCde(x));}
 const OPTS=[['fi','FI'],['mad','MAD'],['euro','Eurodata'],['coyote','Coyote'],['bulbee','Bulbee'],['protech','Protech'],['cession','Cession'],['reprise','Reprise'],['depot','Dépôt vente'],['voe','VOE'],['plus120','+120J']];
 function optsTxt(x){return OPTS.filter(([k])=>x[k]).map(([,l])=>l).join(' · ')||'—';}
@@ -911,7 +919,7 @@ function rVentes(){
         if(pend)act+=`<button class="bok" onclick="valider(${vi},${gi})" title="Valider">✓</button><button class="bko" onclick="refuser(${vi},${gi})" title="Refuser">✗</button>`;
         act+=`<button class="bmod" onclick="oEdit(${vi},${gi})">Modifier</button>`;
       } else {
-        act=(pend||ref)?`<button class="bmod" onclick="oEdit(${vi},${gi})">${ref?'Corriger':'Modifier'}</button>`:'<span class="lock">🔒 Validée</span>';
+        act=vendEdit(vt)?`<button class="bmod" onclick="oEdit(${vi},${gi})">${ref?'Corriger':'Modifier'}</button>`:'<span class="lock">🔒 Validée</span>';
       }
       let tr=head+`<tr${cls?` class="${cls}"`:''}><td><span class="dot${vt.facture?'':' p'}"></span>${esc(vt.date)||'—'}</td><td><b>${esc(vt.modele)||'—'}</b></td><td style="font-family:monospace;font-size:10px;color:#999">${esc(vt.immat)||'—'}</td><td>${esc(vt.client)||'—'}</td><td>${margeBadge(vt.marge)}</td><td>${vt.ca>0?'<b>'+Math.round(vt.ca).toLocaleString('fr-FR')+' €</b>':'<span class="sn">—</span>'}</td><td>${my}</td><td>${fa}</td><td>${act}</td></tr>`;
       if(ref&&vt.motif)tr+=`<tr class="mot"><td colspan="9">↳ Motif du refus : ${esc(vt.motif)}</td></tr>`;
@@ -931,6 +939,7 @@ function rmModal(){
   document.getElementById('fmy').value='';document.getElementById('ffa').value='';document.getElementById('fan').value='';
   document.getElementById('eidx').value='';document.getElementById('bdel').style.display='none';
   document.getElementById('fmot').style.display='none';
+  document.getElementById('finfo').textContent='Votre commande sera envoyée à la direction pour validation. Elle ne compte dans les chiffres qu\'une fois validée.';
   document.getElementById('finfo').style.display=isAdm()?'none':'block';
   document.getElementById('bsav').textContent=isAdm()?'Enregistrer':'Envoyer pour validation';
   document.querySelectorAll('.ck input').forEach(cb=>{cb.checked=false;cb.closest('.ck').classList.remove('on');});
@@ -956,7 +965,7 @@ function oAdd(vi){
   document.getElementById('evi').value=vi;document.getElementById('mtit').textContent='Ajouter — '+S.vendeurs[vi].nom;document.getElementById('ov').classList.add('open');}
 function oEdit(vi,idx){
   const vt=S.vendeurs[vi].ventes[idx];if(!vt)return;
-  if(!isAdm()&&(vt.sv||'valide')==='valide'){alert('Commande validée : demandez la modification à la direction.');return;}
+  if(!isAdm()&&!vendEdit(vt)){alert('Commande validée et Ana validé : demandez la modification à la direction.');return;}
   rmModal();
   document.getElementById('evi').value=vi;document.getElementById('eidx').value=idx;
   document.getElementById('mtit').textContent='Modifier — '+S.vendeurs[vi].nom;
@@ -967,7 +976,9 @@ function oEdit(vi,idx){
   document.getElementById('ffa').value=vt.facture?'oui':'';
   sc('xfi',vt.fi);sc('xma',vt.mad);sc('xbu',vt.bulbee);sc('xco',vt.coyote);sc('xpr',vt.protech);
   sc('xeu',vt.euro);sc('xce',vt.cession);sc('xre',vt.reprise);sc('xdv',vt.depot);sc('xvo',vt.voe);sc('xpl',vt.plus120);
-  document.getElementById('bdel').style.display='block';
+  // Suppression : un vendeur ne peut supprimer qu'une commande pas encore validée
+  document.getElementById('bdel').style.display=(isAdm()||(vt.sv||'valide')!=='valide')?'block':'none';
+  if(!isAdm()&&(vt.sv||'valide')==='valide'){const f=document.getElementById('finfo');f.textContent='Commande déjà validée : si vous la modifiez, elle repartira à la direction pour validation et ne comptera plus dans les chiffres tant qu\'elle n\'est pas revalidée.';f.style.display='block';}
   document.getElementById('ov').classList.add('open');
 }
 
@@ -1318,27 +1329,54 @@ function notify(title,body,cls){
   document.getElementById('toasts').appendChild(t);setTimeout(()=>t.remove(),12000);
   // 2) notification système (ordinateur / Android), si autorisée
   try{
+    if(_pushOn)return; // l'appareil reçoit déjà la notification envoyée par Supabase
     if(!('Notification' in window)||Notification.permission!=='granted')return;
     const opt={body,tag:'vo-'+Date.now()};
     if(_swReg)_swReg.showNotification(title,opt);else new Notification(title,opt);
   }catch(e){}
 }
-let _swReg=null;
+let _swReg=null,_pushOn=false;
+// Clé publique des notifications (la clé privée est dans les secrets Supabase, jamais dans ce fichier)
+const VAPID_PUBLIC='BJf6g5Iucz8fPA_EtpWpsomWQKXdZJNUZlEnZreOH3ITtOSxAiKHJc-59Gzf5-WD9lj-14iCwqkGO4rPwik28Xc';
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0));}
 async function initNotif(){
   const b=document.getElementById('bnot');
-  if(!('Notification' in window)){b.style.display='none';return;}
+  // iPhone : les notifications ne marchent que depuis l'icône sur l'écran d'accueil
+  if(!('Notification' in window)||!('serviceWorker' in navigator)){
+    if(isIOS()&&!isStandalone()){b.style.display='';b.classList.remove('on');b.title='Installer pour recevoir les notifications';}
+    else b.style.display='none';
+    return;
+  }
   b.style.display='';
-  b.classList.toggle('on',Notification.permission==='granted');
-  b.title=Notification.permission==='granted'?'Notifications activées':'Activer les notifications';
-  if('serviceWorker' in navigator&&!_swReg){try{_swReg=await navigator.serviceWorker.register('sw.js');}catch(e){_swReg=null;}}
+  if('serviceWorker' in navigator&&!_swReg){try{_swReg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;}catch(e){_swReg=null;}}
+  if(Notification.permission==='granted')await pushSubscribe();
+  b.classList.toggle('on',Notification.permission==='granted'&&_pushOn);
+  b.title=_pushOn?'Notifications activées sur cet appareil':'Activer les notifications';
+}
+// Abonne cet appareil et l'enregistre dans Supabase (table push_subs) pour la personne connectée
+async function pushSubscribe(){
+  try{
+    if(!_swReg||!('PushManager' in window))return false;
+    let sub=await _swReg.pushManager.getSubscription();
+    if(!sub)sub=await _swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUBLIC)});
+    const j=sub.toJSON();
+    const r=await api('/rest/v1/push_subs?on_conflict=endpoint',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},
+      body:JSON.stringify({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,user_id:SESS.user.id})});
+    _pushOn=r.ok;
+    if(!r.ok)console.error('push_subs',r.status,await r.text());
+    return _pushOn;
+  }catch(e){console.error('pushSubscribe',e);_pushOn=false;return false;}
 }
 async function askNotif(){
+  if(isIOS()&&!isStandalone()){alert('Sur iPhone, les notifications ne marchent que depuis l\'icône du tableau :\n\n1. Dans Safari, touchez Partager (carré avec une flèche)\n2. « Sur l\'écran d\'accueil » puis « Ajouter »\n3. Ouvrez le tableau depuis cette icône, connectez-vous et touchez 🔔');return;}
   if(!('Notification' in window)){alert('Ce navigateur ne gère pas les notifications.');return;}
-  if(Notification.permission==='granted'){notify('🔔 Notifications activées','Elles sont déjà actives sur cet appareil.','ok');return;}
-  if(Notification.permission==='denied'){alert('Les notifications sont bloquées pour ce site : autorisez-les dans les réglages du navigateur.');return;}
-  const r=await Notification.requestPermission();
+  if(Notification.permission==='denied'){alert('Les notifications sont bloquées pour ce site : autorisez-les dans les réglages du navigateur ou du téléphone.');return;}
+  if(Notification.permission!=='granted'){const r=await Notification.requestPermission();if(r!=='granted')return;}
   await initNotif();
-  if(r==='granted')notify('🔔 Notifications activées',isAdm()?'Vous serez prévenu à chaque commande à valider.':'Vous serez prévenu quand vos commandes seront validées ou refusées.','ok');
+  if(_pushOn)notify('🔔 Notifications activées',isAdm()?'Vous serez prévenu à chaque commande à valider, même téléphone verrouillé.':'Vous serez prévenu quand vos commandes seront validées ou refusées.','ok');
+  else notify('⚠️ Notifications','Activées dans la page seulement : l\'envoi sur le téléphone n\'est pas encore configuré.','ko');
 }
 
 function render(){rAnnual();rProg();rPend();rCards();rCumul();rVentes();}
