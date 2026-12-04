@@ -740,9 +740,6 @@ function vCdeV(vi){return S.vendeurs[vi].ventes.filter(x=>!isOff(x)&&inMoisCde(x
 function vAnnV(vi){return S.vendeurs[vi].ventes.filter(x=>isAnn(x)&&inMoisCde(x));}
 // Facturées dans le mois affiché mais commandées un mois précédent (ex. commande octobre, facture décembre)
 function vFactAvantV(vi){return S.vendeurs[vi].ventes.filter(x=>!isOff(x)&&x.facture&&parseInt(x.mois)===S.mois&&parseInt(x.annee)===S.annee&&!inMoisCde(x));}
-// Vendeur : peut modifier sa commande tant qu'elle n'est pas validée par un admin, OU tant qu'Ana n'est pas validé.
-// Une commande validée modifiée par le vendeur repart « à valider ».
-function vendEdit(x){if(isAnn(x))return false;if((x.sv||'valide')!=='valide')return true;return x.myana!=='valide';}
 function vPendV(vi){return S.vendeurs[vi].ventes.filter(x=>!isAnn(x)&&(x.sv||'valide')!=='valide'&&inMoisCde(x));}
 const OPTS=[['fi','FI'],['mad','MAD'],['euro','Eurodata'],['coyote','Coyote'],['bulbee','Bulbee'],['protech','Protech'],['cession','Cession'],['reprise','Reprise'],['depot','Dépôt vente'],['voe','VOE'],['plus120','+120J']];
 function optsTxt(x){return OPTS.filter(([k])=>x[k]).map(([,l])=>l).join(' · ')||'—';}
@@ -919,7 +916,7 @@ function rVentes(){
         if(pend)act+=`<button class="bok" onclick="valider(${vi},${gi})" title="Valider">✓</button><button class="bko" onclick="refuser(${vi},${gi})" title="Refuser">✗</button>`;
         act+=`<button class="bmod" onclick="oEdit(${vi},${gi})">Modifier</button>`;
       } else {
-        act=vendEdit(vt)?`<button class="bmod" onclick="oEdit(${vi},${gi})">${ref?'Corriger':'Modifier'}</button>`:'<span class="lock">🔒 Validée</span>';
+        act=(pend||ref)?`<button class="bmod" onclick="oEdit(${vi},${gi})">${ref?'Corriger':'Modifier'}</button>`:'<span class="lock">🔒 Validée</span>';
       }
       let tr=head+`<tr${cls?` class="${cls}"`:''}><td><span class="dot${vt.facture?'':' p'}"></span>${esc(vt.date)||'—'}</td><td><b>${esc(vt.modele)||'—'}</b></td><td style="font-family:monospace;font-size:10px;color:#999">${esc(vt.immat)||'—'}</td><td>${esc(vt.client)||'—'}</td><td>${margeBadge(vt.marge)}</td><td>${vt.ca>0?'<b>'+Math.round(vt.ca).toLocaleString('fr-FR')+' €</b>':'<span class="sn">—</span>'}</td><td>${my}</td><td>${fa}</td><td>${act}</td></tr>`;
       if(ref&&vt.motif)tr+=`<tr class="mot"><td colspan="9">↳ Motif du refus : ${esc(vt.motif)}</td></tr>`;
@@ -939,7 +936,6 @@ function rmModal(){
   document.getElementById('fmy').value='';document.getElementById('ffa').value='';document.getElementById('fan').value='';
   document.getElementById('eidx').value='';document.getElementById('bdel').style.display='none';
   document.getElementById('fmot').style.display='none';
-  document.getElementById('finfo').textContent='Votre commande sera envoyée à la direction pour validation. Elle ne compte dans les chiffres qu\'une fois validée.';
   document.getElementById('finfo').style.display=isAdm()?'none':'block';
   document.getElementById('bsav').textContent=isAdm()?'Enregistrer':'Envoyer pour validation';
   document.querySelectorAll('.ck input').forEach(cb=>{cb.checked=false;cb.closest('.ck').classList.remove('on');});
@@ -965,7 +961,7 @@ function oAdd(vi){
   document.getElementById('evi').value=vi;document.getElementById('mtit').textContent='Ajouter — '+S.vendeurs[vi].nom;document.getElementById('ov').classList.add('open');}
 function oEdit(vi,idx){
   const vt=S.vendeurs[vi].ventes[idx];if(!vt)return;
-  if(!isAdm()&&!vendEdit(vt)){alert('Commande validée et Ana validé : demandez la modification à la direction.');return;}
+  if(!isAdm()&&(vt.sv||'valide')==='valide'){alert('Commande validée : demandez la modification à la direction.');return;}
   rmModal();
   document.getElementById('evi').value=vi;document.getElementById('eidx').value=idx;
   document.getElementById('mtit').textContent='Modifier — '+S.vendeurs[vi].nom;
@@ -976,9 +972,7 @@ function oEdit(vi,idx){
   document.getElementById('ffa').value=vt.facture?'oui':'';
   sc('xfi',vt.fi);sc('xma',vt.mad);sc('xbu',vt.bulbee);sc('xco',vt.coyote);sc('xpr',vt.protech);
   sc('xeu',vt.euro);sc('xce',vt.cession);sc('xre',vt.reprise);sc('xdv',vt.depot);sc('xvo',vt.voe);sc('xpl',vt.plus120);
-  // Suppression : un vendeur ne peut supprimer qu'une commande pas encore validée
-  document.getElementById('bdel').style.display=(isAdm()||(vt.sv||'valide')!=='valide')?'block':'none';
-  if(!isAdm()&&(vt.sv||'valide')==='valide'){const f=document.getElementById('finfo');f.textContent='Commande déjà validée : si vous la modifiez, elle repartira à la direction pour validation et ne comptera plus dans les chiffres tant qu\'elle n\'est pas revalidée.';f.style.display='block';}
+  document.getElementById('bdel').style.display='block';
   document.getElementById('ov').classList.add('open');
 }
 
