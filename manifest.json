@@ -1,6 +1,6 @@
 {
-  "name": "Suivi VO · Villeneuve-Loubet",
-  "short_name": "Suivi VO",
+  "name": "Tableau des commandes VO",
+  "short_name": "Tableau des commandes VO",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
