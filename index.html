@@ -389,7 +389,7 @@ body.vend .adm{display:none!important}
         <div class="fr"><label>Montant financé (€)</label><input type="number" id="fca" placeholder="0"></div>
       </div>
       <div class="f2">
-        <div class="fr"><label>Ana</label><select id="fmy"><option value="">—</option><option value="valide">✓ Validé</option><option value="attente">⏳ Attente</option></select></div>
+        <div class="fr"><label>Ana</label><select id="fmy"><option value="">—</option><option value="valide" class="adm">✓ Validé</option><option value="attente">⏳ Attente</option></select></div>
         <div class="fr adm"><label>Facturé</label><select id="ffa"><option value="">—</option><option value="oui">Oui</option></select></div>
       </div>
       <div class="fr adm"><label>Statut</label><select id="fan"><option value="">Vente en cours</option><option value="annule">❌ Annulée (retirée des compteurs)</option></select></div>
@@ -935,6 +935,8 @@ function chMois(d){S.mois+=d;if(S.mois<0){S.mois=11;S.annee--;}if(S.mois>11){S.m
 
 // ── MODAL ──
 function rmModal(){
+  // Ana « ✓ Validé » : réservé aux administrateurs (un vendeur ne peut pas valider lui-même)
+  const ov=document.querySelector('#fmy option[value="valide"]');if(ov){ov.hidden=!isAdm();ov.disabled=!isAdm();}
   ['fd','fm','fi2','fcl','fmg','fca'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('fmy').value='';document.getElementById('ffa').value='';document.getElementById('fan').value='';
   document.getElementById('eidx').value='';document.getElementById('bdel').style.display='none';
@@ -1004,6 +1006,7 @@ async function savV(){
   if(!obj.modele&&!obj.client){alert('Renseignez au moins le modèle et le client.');return;}
   // Validation : une saisie vendeur (ou sa correction) part toujours « à valider » ;
   // un admin crée directement des commandes validées et ne change pas le statut en modifiant.
+  if(!adm&&obj.myana==='valide')obj.myana=old&&old.myana!=='valide'?(old.myana||''):'';
   if(adm){obj.sv=old?(old.sv||'valide'):'valide';obj.motif=old?(old.motif||''):'';}
   else {obj.sv='a_valider';obj.motif='';}
   if(old){
