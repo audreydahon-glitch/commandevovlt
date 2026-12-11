@@ -139,6 +139,12 @@ body.vend .adm{display:none!important}
 .sn{color:#999}
 .st-p{background:#FEF3C7;color:#B45309;padding:2px 6px;border-radius:5px;font-size:10px;font-weight:600}
 .st-r{background:#FEE2E2;color:#B91C1C;padding:2px 6px;border-radius:5px;font-size:10px;font-weight:600}
+.stkf{display:inline-flex;border:1px solid #E5E5E0;border-radius:8px;overflow:hidden;margin-right:8px}
+.stkf button{border:0;background:#fff;padding:6px 12px;font-size:12px;font-weight:600;color:#666;cursor:pointer;font-family:'Inter',sans-serif}
+.stkf button+button{border-left:1px solid #E5E5E0}
+.stkf button.on{background:#1B2D5B;color:#fff}
+.stkf button[data-v="GEELY"].on{background:#0F766E}
+.stkh{font-size:10px;color:#B45309;width:100%;order:4}
 .stk{display:inline-block;font-size:9px;font-weight:700;padding:1px 6px;border-radius:5px;margin-left:5px;vertical-align:1px;letter-spacing:.03em}
 .stk.mb{background:#E8ECF5;color:#1B2D5B}.stk.gy{background:#E6F4F1;color:#0F766E}
 .lock{font-size:10px;color:#999}
@@ -201,7 +207,9 @@ body.vend .adm{display:none!important}
   .annual-label h3{min-width:0}
   .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;order:3;padding-bottom:2px;-webkit-overflow-scrolling:touch}
   .chip{flex-shrink:0}
-  .anav{width:100%;margin-left:0}
+  .anav{width:100%;margin-left:0;flex-wrap:wrap;row-gap:8px}
+  .anav label.ibtn{display:none!important}
+  .stkf{width:100%;margin-right:0}.stkf button{flex:1;padding:9px 0;font-size:13px}
   .anav .mois-lbl{flex:1}
   .sbar{gap:8px}
   .sbar .sbtn{padding:7px 10px}
@@ -293,9 +301,10 @@ body.vend .adm{display:none!important}
 <div class="page">
   <div class="card annual-bar">
     <div class="annual-label"><h3>Cumul annuel 2026</h3><p>Toutes activités · 2026</p></div>
-    <div class="chips" id="chips"></div>
+    <div class="chips" id="chips"></div><span class="stkh" id="stkh"></span>
     <div class="anav">
       <label class="ibtn adm">⬆ Màj annuel (Classeur 2027)<input type="file" accept=".xlsx,.xls" id="impA" style="display:none"></label>
+      <div class="stkf" id="stkf"><button data-v="" onclick="setStk('')">Tout</button><button data-v="MB" onclick="setStk('MB')">MB</button><button data-v="GEELY" onclick="setStk('GEELY')">Geely</button></div>
       <button class="arr" onclick="chMois(-1)">‹</button>
       <div class="mois-lbl" id="moisLbl"></div>
       <button class="arr" onclick="chMois(1)">›</button>
@@ -540,11 +549,20 @@ function parseCfg(txt){
   }catch(e){}
   return {def:parseInt(txt)||50,m:{},mo:{},ex:{}};
 }
+// ── FILTRE STOCK : '' = tout, 'MB' ou 'GEELY' (mémorisé sur l'appareil) ──
+let STK='';try{STK=localStorage.getItem('vo_stk')||'';}catch(e){}
+const vis=x=>!STK||x.stock===STK;
+function setStk(v){STK=v;try{localStorage.setItem('vo_stk',v);}catch(e){}render();}
+function rStk(){
+  document.querySelectorAll('#stkf button').forEach(b=>b.classList.toggle('on',b.dataset.v===STK));
+  const n=STK?S.vendeurs.flatMap((v,vi)=>visV(vi)?v.ventes:[]).filter(x=>!x.stock&&!isAnn(x)&&inMoisCde(x)).length:0;
+  const h=document.getElementById('stkh');h.textContent=n?n+' sans stock renseigné, non comptée'+(n>1?'s':''):'';
+}
 function margeVend(){
   // Tous les vendeurs du tableau (DANIEL et DIRECTION compris) : toutes les commandes facturées dans le mois
-  return S.vendeurs.flatMap(v=>v.ventes.filter(x=>x.facture===true&&!isOff(x)&&parseInt(x.mois)===S.mois&&parseInt(x.annee)===S.annee)).reduce((s,x)=>s+(x.marge||0),0);
+  return S.vendeurs.flatMap(v=>v.ventes.filter(x=>vis(x)&&x.facture===true&&!isOff(x)&&parseInt(x.mois)===S.mois&&parseInt(x.annee)===S.annee)).reduce((s,x)=>s+(x.marge||0),0);
 }
-function margeAutres(){return S.extra[objKey(S.annee,S.mois)]||0;}
+function margeAutres(){return STK?0:(S.extra[objKey(S.annee,S.mois)]||0);} // Alcopa / Marchand / Cession : pas de stock, seulement en vue « Tout »
 function eur(n){return Math.round(n).toLocaleString('fr-FR')+' €';}
 async function updObjM(){
   S.objM[objKey(S.annee,S.mois)]=parseFloat(document.getElementById('omi').value)||0;
@@ -738,16 +756,16 @@ function isAnn(x){return x.myana==='annule';}
 // Hors compteurs : annulée, ou pas encore validée (à valider / refusée)
 function isOff(x){return isAnn(x)||(x.sv||'valide')!=='valide';}
 function inMoisCde(x){return parseInt(x.moisCde??x.mois)===S.mois&&parseInt(x.anneeCde??x.annee)===S.annee;}
-function vFact(){return S.vendeurs.flatMap(v=>v.ventes.filter(x=>x.facture===true&&!isOff(x)&&parseInt(x.mois)===S.mois&&parseInt(x.annee)===S.annee));}
-function vCde(){return S.vendeurs.flatMap(v=>v.ventes.filter(x=>!isOff(x)&&inMoisCde(x)));}
-function vCdeV(vi){return S.vendeurs[vi].ventes.filter(x=>!isOff(x)&&inMoisCde(x));}
-function vAnnV(vi){return S.vendeurs[vi].ventes.filter(x=>isAnn(x)&&inMoisCde(x));}
+function vFact(){return S.vendeurs.flatMap(v=>v.ventes.filter(x=>vis(x)&&x.facture===true&&!isOff(x)&&parseInt(x.mois)===S.mois&&parseInt(x.annee)===S.annee));}
+function vCde(){return S.vendeurs.flatMap(v=>v.ventes.filter(x=>vis(x)&&!isOff(x)&&inMoisCde(x)));}
+function vCdeV(vi){return S.vendeurs[vi].ventes.filter(x=>vis(x)&&!isOff(x)&&inMoisCde(x));}
+function vAnnV(vi){return S.vendeurs[vi].ventes.filter(x=>vis(x)&&isAnn(x)&&inMoisCde(x));}
 // Facturées dans le mois affiché mais commandées un mois précédent (ex. commande octobre, facture décembre)
 function vFactAvantV(vi){return S.vendeurs[vi].ventes.filter(x=>!isOff(x)&&x.facture&&parseInt(x.mois)===S.mois&&parseInt(x.annee)===S.annee&&!inMoisCde(x));}
 // Vendeur : peut modifier sa commande tant qu'elle n'est pas validée par un admin, OU tant qu'Ana n'est pas validé.
 // Une commande validée modifiée par le vendeur repart « à valider ».
 function vendEdit(x){if(isAnn(x))return false;if((x.sv||'valide')!=='valide')return true;return x.myana!=='valide';}
-function vPendV(vi){return S.vendeurs[vi].ventes.filter(x=>!isAnn(x)&&(x.sv||'valide')!=='valide'&&inMoisCde(x));}
+function vPendV(vi){return S.vendeurs[vi].ventes.filter(x=>vis(x)&&!isAnn(x)&&(x.sv||'valide')!=='valide'&&inMoisCde(x));}
 const OPTS=[['fi','FI'],['mad','MAD'],['euro','Eurodata'],['coyote','Coyote'],['bulbee','Bulbee'],['protech','Protech'],['cession','Cession'],['reprise','Reprise'],['depot','Dépôt vente'],['voe','VOE'],['plus120','+120J']];
 function optsTxt(x){return OPTS.filter(([k])=>x[k]).map(([,l])=>l).join(' · ')||'—';}
 function stkBadge(x){return x.stock?` <span class="stk ${x.stock==='GEELY'?'gy':'mb'}">${x.stock==='GEELY'?'GEELY':'MB'}</span>`:'';}
@@ -755,10 +773,10 @@ function margeBadge(m){return !m?`<span class="mb mbz">0€</span>`:m<0?`<span c
 
 // ── RENDER ──
 function rAnnual(){
-  const t=S.vendeurs.flatMap((v,vi)=>visV(vi)?v.ventes:[]).filter(x=>x.facture&&!isOff(x)&&parseInt(x.annee)===S.annee);
+  const t=S.vendeurs.flatMap((v,vi)=>visV(vi)?v.ventes:[]).filter(x=>vis(x)&&x.facture&&!isOff(x)&&parseInt(x.annee)===S.annee);
   const g=k=>t.filter(x=>x[k]).length;
   document.querySelector('.annual-label h3').textContent=(isAdm()?'Cumul annuel ':'Mon cumul annuel ')+S.annee;
-  document.querySelector('.annual-label p').textContent=(isAdm()?'Toutes activités · ':'Ventes facturées et validées · ')+S.annee;
+  document.querySelector('.annual-label p').textContent=(STK?'Stock '+(STK==='GEELY'?'Geely':'MB')+' · ':(isAdm()?'Toutes activités · ':'Ventes facturées et validées · '))+S.annee;
   document.getElementById('chips').innerHTML=[
     {v:t.length,l:'VENTES',a:true},{v:g('fi'),l:'FI'},{v:g('mad'),l:'MAD'},
     {v:g('coyote'),l:'COYOTE'},{v:g('protech'),l:'PROTECH'},{v:g('bulbee'),l:'BULBEE'},
@@ -805,7 +823,7 @@ function rProg(){
 }
 
 // Bloc « Commandes à valider » (admins) : toutes les saisies vendeurs en attente, tous mois confondus
-function pendAll(){const L=[];S.vendeurs.forEach((v,vi)=>v.ventes.forEach((x,idx)=>{if(!isAnn(x)&&x.sv==='a_valider')L.push({v,vi,idx,x});}));return L;}
+function pendAll(){const L=[];S.vendeurs.forEach((v,vi)=>v.ventes.forEach((x,idx)=>{if(vis(x)&&!isAnn(x)&&x.sv==='a_valider')L.push({v,vi,idx,x});}));return L;}
 function rPend(){
   const el=document.getElementById('pend');
   if(!isAdm()){el.style.display='none';return;}
@@ -1215,13 +1233,13 @@ function setSort(v){SORTV=v;try{localStorage.setItem('vo_sort',v);}catch(e){}rVe
 function buildWA(){
   const mn=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   // WhatsApp : toutes les commandes du mois, validées ET à valider (hors annulées et refusées)
-  const waV=vi=>S.vendeurs[vi].ventes.filter(x=>!isAnn(x)&&(x.sv||'valide')!=='refuse'&&inMoisCde(x));
+  const waV=vi=>S.vendeurs[vi].ventes.filter(x=>vis(x)&&!isAnn(x)&&(x.sv||'valide')!=='refuse'&&inMoisCde(x));
   const cde=S.vendeurs.flatMap((v,vi)=>waV(vi));
   if(!cde.length&&!S.vendeurs.some((v,vi)=>vAnnV(vi).length))return '';
   const n=k=>cde.filter(x=>x[k]).length;
   const pc=k=>cde.length?' '+Math.round(n(k)/cde.length*100)+' %':'';
   const pl=(v,a,b)=>v+' '+(v>1?b:a);
-  let t='Commandes Villeneuve-Loubet '+mn[S.mois]+' '+S.annee+'\n';
+  let t='Commandes '+(STK==='GEELY'?'Geely ':STK==='MB'?'MB ':'')+'Villeneuve-Loubet '+mn[S.mois]+' '+S.annee+'\n';
   t+=pl(cde.length,'commande','commandes')+'\n';
   t+=n('voe')+' VOE\n';
   t+=pl(n('cession'),'cession','cessions')+'\n';
@@ -1254,6 +1272,7 @@ function exportCmd(all){
   const rows=[head];
   S.vendeurs.forEach(v=>v.ventes.forEach(x=>{
     const mc=parseInt(x.moisCde??x.mois),ac=parseInt(x.anneeCde??x.annee);
+    if(!vis(x))return;
     if(!all&&!(mc===S.mois&&ac===S.annee))return;
     rows.push([v.nom,x.date||'',x.modele||'',x.immat||'',x.client||'',Number(x.marge)||0,Number(x.ca)||0,
       x.myana==='valide'?'Validé':x.myana==='attente'?'Attente':'',oui(x.facture),oui(isAnn(x)),
@@ -1412,7 +1431,7 @@ async function askNotif(){
   else notify('⚠️ Notifications','Activées dans la page seulement : l\'envoi sur le téléphone n\'est pas encore configuré.','ko');
 }
 
-function render(){rAnnual();rProg();rPend();rCards();rCumul();rVentes();}
+function render(){rStk();rAnnual();rProg();rPend();rCards();rCumul();rVentes();}
 
 // ── DÉMARRAGE ──
 async function boot(){
