@@ -139,6 +139,8 @@ body.vend .adm{display:none!important}
 .sn{color:#999}
 .st-p{background:#FEF3C7;color:#B45309;padding:2px 6px;border-radius:5px;font-size:10px;font-weight:600}
 .st-r{background:#FEE2E2;color:#B91C1C;padding:2px 6px;border-radius:5px;font-size:10px;font-weight:600}
+.stk{display:inline-block;font-size:9px;font-weight:700;padding:1px 6px;border-radius:5px;margin-left:5px;vertical-align:1px;letter-spacing:.03em}
+.stk.mb{background:#E8ECF5;color:#1B2D5B}.stk.gy{background:#E6F4F1;color:#0F766E}
 .lock{font-size:10px;color:#999}
 .bmod{background:#F8F8F6;border:1px solid #E5E5E0;padding:3px 9px;border-radius:6px;font-size:11px;cursor:pointer;font-family:'Inter',sans-serif}
 .bmod:hover{background:#1B2D5B;color:#fff;border-color:#1B2D5B}
@@ -279,7 +281,7 @@ body.vend .adm{display:none!important}
 <nav class="nav">
   <div class="nav-logo">MB</div>
   <div class="nav-title">Tableau des commandes VO</div>
-  <div class="nav-tab active">MB Villeneuve-Loubet</div>
+  <div class="nav-tab active">MB VLT / Geely VLT</div>
   <div class="nav-user">
     <span id="who"></span>
     <button class="ibtn" id="bnot" onclick="askNotif()" title="Activer les notifications" style="display:none">🔔</button>
@@ -388,6 +390,7 @@ body.vend .adm{display:none!important}
         <div class="fr"><label>Marge (€)</label><input type="number" id="fmg" placeholder="0"></div>
         <div class="fr"><label>Montant financé (€)</label><input type="number" id="fca" placeholder="0"></div>
       </div>
+      <div class="fr"><label>Stock *</label><select id="fst"><option value="">— Choisir MB ou Geely —</option><option value="MB">Stock MB</option><option value="GEELY">Stock Geely</option></select></div>
       <div class="f2">
         <div class="fr"><label>Ana</label><select id="fmy"><option value="">—</option><option value="valide" class="adm">✓ Validé</option><option value="attente">⏳ Attente</option></select></div>
         <div class="fr adm"><label>Facturé</label><select id="ffa"><option value="">—</option><option value="oui">Oui</option></select></div>
@@ -548,8 +551,9 @@ async function updObjM(){
   rProg();await saveAll();
 }
 // Dépôt vente : mémorisé dans la colonne texte « myana » sous la forme 'valide+dv'
-function serMy(vt){return (vt.myana||'')+(vt.depot?'+dv':'');}
-function parseMy(t){const p=String(t||'').split('+');return {myana:p[0]||'',depot:p.slice(1).includes('dv')};}
+// Stock (MB ou GEELY) mémorisé lui aussi dans la colonne « myana » : 'attente+dv+gy' (aucune colonne à ajouter)
+function serMy(vt){return (vt.myana||'')+(vt.depot?'+dv':'')+(vt.stock==='GEELY'?'+gy':vt.stock==='MB'?'+mb':'');}
+function parseMy(t){const p=String(t||'').split('+'),q=p.slice(1);return {myana:p[0]||'',depot:q.includes('dv'),stock:q.includes('gy')?'GEELY':q.includes('mb')?'MB':''};}
 function rowOf(v,vt){
   return {
     vendeur:v.nom,date:vt.date||'',modele:vt.modele||'',immat:vt.immat||'',
@@ -607,7 +611,7 @@ function applyRows(rows){
       const b=k=>r[k]===true||r[k]==='true';
       const vt={
         date:r.date||'',modele:r.modele||'',immat:r.immat||'',client:r.client||'',
-        marge:parseFloat(r.marge)||0,myana:parseMy(r.myana).myana,depot:parseMy(r.myana).depot,facture:b('facture'),
+        marge:parseFloat(r.marge)||0,myana:parseMy(r.myana).myana,depot:parseMy(r.myana).depot,stock:parseMy(r.myana).stock,facture:b('facture'),
         fi:b('fi'),mad:b('mad'),bulbee:b('bulbee'),coyote:b('coyote'),protech:b('protech'),euro:b('euro'),cession:b('cession'),
         reprise:b('reprise'),voe:b('voe'),plus120:b('plus120'),ca:parseFloat(r.ca)||0,
         mois:parseInt(r.mois)||0,annee:parseInt(r.annee)||2026,
@@ -746,6 +750,7 @@ function vendEdit(x){if(isAnn(x))return false;if((x.sv||'valide')!=='valide')ret
 function vPendV(vi){return S.vendeurs[vi].ventes.filter(x=>!isAnn(x)&&(x.sv||'valide')!=='valide'&&inMoisCde(x));}
 const OPTS=[['fi','FI'],['mad','MAD'],['euro','Eurodata'],['coyote','Coyote'],['bulbee','Bulbee'],['protech','Protech'],['cession','Cession'],['reprise','Reprise'],['depot','Dépôt vente'],['voe','VOE'],['plus120','+120J']];
 function optsTxt(x){return OPTS.filter(([k])=>x[k]).map(([,l])=>l).join(' · ')||'—';}
+function stkBadge(x){return x.stock?` <span class="stk ${x.stock==='GEELY'?'gy':'mb'}">${x.stock==='GEELY'?'GEELY':'MB'}</span>`:'';}
 function margeBadge(m){return !m?`<span class="mb mbz">0€</span>`:m<0?`<span class="mb mbn">${fE(m)}</span>`:`<span class="mb mbp">${fE(m)}</span>`;}
 
 // ── RENDER ──
@@ -810,7 +815,7 @@ function rPend(){
   el.style.display='';
   const rows=L.map(({v,vi,idx,x})=>`<tr>
     <td><div style="display:flex;align-items:center;gap:7px"><div class="av" style="background:${v.c};width:24px;height:24px;font-size:9px">${esc(v.i)}</div><b>${esc(v.nom)}</b></div></td>
-    <td>${esc(x.date)||'—'}</td><td><b>${esc(x.modele)||'—'}</b></td>
+    <td>${esc(x.date)||'—'}</td><td><b>${esc(x.modele)||'—'}</b>${stkBadge(x)}</td>
     <td style="font-family:monospace;font-size:10px;color:#999">${esc(x.immat)||'—'}</td>
     <td>${esc(x.client)||'—'}</td><td>${margeBadge(x.marge)}</td>
     <td>${x.ca>0?Math.round(x.ca).toLocaleString('fr-FR')+' €':'<span class="sn">—</span>'}</td>
@@ -921,7 +926,7 @@ function rVentes(){
       } else {
         act=vendEdit(vt)?`<button class="bmod" onclick="oEdit(${vi},${gi})">${ref?'Corriger':'Modifier'}</button>`:'<span class="lock">🔒 Validée</span>';
       }
-      let tr=head+`<tr${cls?` class="${cls}"`:''}><td><span class="dot${vt.facture?'':' p'}"></span>${esc(vt.date)||'—'}</td><td><b>${esc(vt.modele)||'—'}</b></td><td style="font-family:monospace;font-size:10px;color:#999">${esc(vt.immat)||'—'}</td><td>${esc(vt.client)||'—'}</td><td>${margeBadge(vt.marge)}</td><td>${vt.ca>0?'<b>'+Math.round(vt.ca).toLocaleString('fr-FR')+' €</b>':'<span class="sn">—</span>'}</td><td>${my}</td><td>${fa}</td><td>${act}</td></tr>`;
+      let tr=head+`<tr${cls?` class="${cls}"`:''}><td><span class="dot${vt.facture?'':' p'}"></span>${esc(vt.date)||'—'}</td><td><b>${esc(vt.modele)||'—'}</b>${stkBadge(vt)}</td><td style="font-family:monospace;font-size:10px;color:#999">${esc(vt.immat)||'—'}</td><td>${esc(vt.client)||'—'}</td><td>${margeBadge(vt.marge)}</td><td>${vt.ca>0?'<b>'+Math.round(vt.ca).toLocaleString('fr-FR')+' €</b>':'<span class="sn">—</span>'}</td><td>${my}</td><td>${fa}</td><td>${act}</td></tr>`;
       if(ref&&vt.motif)tr+=`<tr class="mot"><td colspan="9">↳ Motif du refus : ${esc(vt.motif)}</td></tr>`;
       return tr;
     }).join('');
@@ -938,7 +943,7 @@ function rmModal(){
   // Ana « ✓ Validé » : réservé aux administrateurs (un vendeur ne peut pas valider lui-même)
   const ov=document.querySelector('#fmy option[value="valide"]');if(ov){ov.hidden=!isAdm();ov.disabled=!isAdm();}
   ['fd','fm','fi2','fcl','fmg','fca'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('fmy').value='';document.getElementById('ffa').value='';document.getElementById('fan').value='';
+  document.getElementById('fmy').value='';document.getElementById('ffa').value='';document.getElementById('fst').value='';document.getElementById('fst').style.borderColor='';document.getElementById('fan').value='';
   document.getElementById('eidx').value='';document.getElementById('bdel').style.display='none';
   document.getElementById('fmot').style.display='none';
   document.getElementById('finfo').textContent='Votre commande sera envoyée à la direction pour validation. Elle ne compte dans les chiffres qu\'une fois validée.';
@@ -977,7 +982,7 @@ function oEdit(vi,idx){
   document.getElementById('fmg').value=vt.marge||'';document.getElementById('fca').value=vt.ca||'';document.getElementById('fmy').value=vt.myana==='annule'?'':(vt.myana||'');document.getElementById('fan').value=vt.myana==='annule'?'annule':'';
   document.getElementById('ffa').value=vt.facture?'oui':'';
   sc('xfi',vt.fi);sc('xma',vt.mad);sc('xbu',vt.bulbee);sc('xco',vt.coyote);sc('xpr',vt.protech);
-  sc('xeu',vt.euro);sc('xce',vt.cession);sc('xre',vt.reprise);sc('xdv',vt.depot);sc('xvo',vt.voe);sc('xpl',vt.plus120);
+  document.getElementById('fst').value=vt.stock||'';sc('xeu',vt.euro);sc('xce',vt.cession);sc('xre',vt.reprise);sc('xdv',vt.depot);sc('xvo',vt.voe);sc('xpl',vt.plus120);
   // Suppression : un vendeur ne peut supprimer qu'une commande pas encore validée
   document.getElementById('bdel').style.display=(isAdm()||(vt.sv||'valide')!=='valide')?'block':'none';
   if(!isAdm()&&(vt.sv||'valide')==='valide'){const f=document.getElementById('finfo');f.textContent='Commande déjà validée : si vous la modifiez, elle repartira à la direction pour validation et ne comptera plus dans les chiffres tant qu\'elle n\'est pas revalidée.';f.style.display='block';}
@@ -999,11 +1004,12 @@ async function savV(){
     fi:document.getElementById('xfi').checked,mad:document.getElementById('xma').checked,
     bulbee:document.getElementById('xbu').checked,coyote:document.getElementById('xco').checked,
     protech:document.getElementById('xpr').checked,euro:document.getElementById('xeu').checked,
-    cession:document.getElementById('xce').checked,reprise:document.getElementById('xre').checked,depot:document.getElementById('xdv').checked,
+    cession:document.getElementById('xce').checked,reprise:document.getElementById('xre').checked,depot:document.getElementById('xdv').checked,stock:document.getElementById('fst').value,
     voe:document.getElementById('xvo').checked,plus120:document.getElementById('xpl').checked,
     ca:parseFloat(document.getElementById('fca').value)||0,mois:S.mois,annee:S.annee,moisCde:S.mois,anneeCde:S.annee,
   };
   if(!obj.modele&&!obj.client){alert('Renseignez au moins le modèle et le client.');return;}
+  if(!obj.stock&&obj.myana!=='annule'){const f=document.getElementById('fst');f.style.borderColor='#C0392B';f.focus();alert('Choisissez le stock : MB ou Geely.');return;}
   // Validation : une saisie vendeur (ou sa correction) part toujours « à valider » ;
   // un admin crée directement des commandes validées et ne change pas le statut en modifiant.
   if(!adm&&obj.myana==='valide')obj.myana=old&&old.myana!=='valide'?(old.myana||''):'';
@@ -1063,6 +1069,7 @@ function importXL(file, moisCible){
       const iV=ci('VENDEUR'),iF=ci('DATE DE FACTURE'),iM=ci('MARGE REELLE'),iMo=ci('MODELE');
       const iIm=ci('IMMAT'),iCl=ci('CLIENT'),iG=ci('CESSION'),iAd=ci('FRAIS ADMIN');
       const iCo=ci('COYOTE'),iFI=ci('FI '),iAN=ci('ANNULATION'),iCA=ci('CA FIN');
+      const iEnt=hdr.findIndex(h=>h&&/^ENTIT[ÉE]$/.test(String(h).trim().toUpperCase()));
       const iEu=ci('EURODATACAR'),iBu=ci('BULB'),iPr=ci('PROTECH'),iLo=ci('LOA'),iRe=ci('REPRISE'),iJ=ci('NBRE JOUR');
       // Export du Classeur VO 2027 : le financement est réparti en CRÉDIT / LOA / LLD et le montant s'appelle « CA FI HT »
       const exact=n=>hdr.findIndex(h=>h&&String(h).trim().toUpperCase()===n);
@@ -1140,6 +1147,7 @@ function importXL(file, moisCible){
             fi:isFI(r),mad:r[iAd]==1,bulbee:r[iBu]==1,coyote:r[iCo]==1,protech:r[iPr]==1,euro:r[iEu]==1,
             cession:String(r[iG]||'').toUpperCase().includes('OUI'),reprise:r[iRe]==1,voe:false, // VOE (VO électrique) : pas dans l'Excel, se coche dans la commande
             plus120:nj>=120,ca,mois,annee,moisCde,anneeCde,sv:'valide',motif:'',
+            stock:iEnt>=0?(String(r[iEnt]||'').trim().toUpperCase()==='GEELY'?'GEELY':String(r[iEnt]||'').trim()?'MB':''):'',
           };
           const kIm=imKey(immat);
           if(kIm)vues.add(kIm+'|'+annee+'-'+mois+'|'+vnomOk);
@@ -1150,7 +1158,7 @@ function importXL(file, moisCible){
           if(ex){
             // Commande déjà saisie dans le suivi : l'import n'apporte que la facture (mois de facture) et la marge.
             // Tout le reste (FI, options, montant financé, Ana, VOE…) reste tel que saisi par le vendeur.
-            Object.assign(ex,{facture:true,mois:nouv.mois,annee:nouv.annee,marge:nouv.marge,sv:'valide',motif:''});
+            Object.assign(ex,{facture:true,mois:nouv.mois,annee:nouv.annee,marge:nouv.marge,sv:'valide',motif:'',stock:ex.stock||nouv.stock});
             const ow=ownerOf(ex);
             if(ow&&ow!==vend){ow.ventes.splice(ow.ventes.indexOf(ex),1);vend.ventes.push(ex);}
             nbMaj++;
@@ -1242,20 +1250,20 @@ async function shareWA(){
 function exportCmd(all){
   const mn=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   const oui=b=>b?'Oui':'';
-  const head=['Vendeur','Date','Modèle','Immat','Client','Marge (€)','Montant financé (€)','Ana','Facturé','Annulée','Validation','Motif refus','FI','MAD','Eurodatacar','Coyote','Bulbee','Protech','Cession','Reprise','Dépôt vente','VOE','+120 j','Mois de commande','Mois de facture'];
+  const head=['Vendeur','Date','Modèle','Immat','Client','Marge (€)','Montant financé (€)','Ana','Facturé','Annulée','Validation','Motif refus','Stock','FI','MAD','Eurodatacar','Coyote','Bulbee','Protech','Cession','Reprise','Dépôt vente','VOE','+120 j','Mois de commande','Mois de facture'];
   const rows=[head];
   S.vendeurs.forEach(v=>v.ventes.forEach(x=>{
     const mc=parseInt(x.moisCde??x.mois),ac=parseInt(x.anneeCde??x.annee);
     if(!all&&!(mc===S.mois&&ac===S.annee))return;
     rows.push([v.nom,x.date||'',x.modele||'',x.immat||'',x.client||'',Number(x.marge)||0,Number(x.ca)||0,
       x.myana==='valide'?'Validé':x.myana==='attente'?'Attente':'',oui(x.facture),oui(isAnn(x)),
-      x.sv==='a_valider'?'À valider':x.sv==='refuse'?'Refusée':'Validée',x.motif||'',
+      x.sv==='a_valider'?'À valider':x.sv==='refuse'?'Refusée':'Validée',x.motif||'',x.stock==='GEELY'?'Geely':x.stock==='MB'?'MB':'',
       oui(x.fi),oui(x.mad),oui(x.euro),oui(x.coyote),oui(x.bulbee),oui(x.protech),oui(x.cession),oui(x.reprise),oui(x.depot),oui(x.voe),oui(x.plus120),
       (mn[mc]||'')+' '+ac,x.facture?(mn[parseInt(x.mois)]||'')+' '+parseInt(x.annee):'']);
   }));
   if(rows.length===1){alert('Aucune commande à exporter pour cette période.');return;}
   const ws=XLSX.utils.aoa_to_sheet(rows);
-  const w=[10,12,16,12,22,11,13,10,8,8,10,20,5,6,11,8,8,8,8,8,11,5,7,17,16];
+  const w=[10,12,16,12,22,11,13,10,8,8,10,20,7,5,6,11,8,8,8,8,8,11,5,7,17,16];
   ws['!cols']=w.map(n=>({wch:n}));
   const wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,ws,all?'Toutes les commandes':'Commandes du mois');
