@@ -1,6 +1,6 @@
 {
-  "name": "Tableau des commandes VO",
-  "short_name": "Tableau des commandes VO",
+  "name": "Tableau des commandes Villeneuve",
+  "short_name": "Tableau des commandes Villeneuve",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
