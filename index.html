@@ -194,6 +194,42 @@ body.vend .adm{display:none!important}
 #bnot.on{background:#E8F5EE;border-color:#BFE3CD;color:#2D7A4F}
 .wabtn{text-transform:none;letter-spacing:0;font-size:11px;background:#25D366;color:#fff;border-color:#25D366}
 .wabtn:hover{background:#1DA851;border-color:#1DA851}
+/* ── ONGLET VN GEELY ── */
+.nav-tab{cursor:pointer}
+.nav-tab[hidden]{display:none!important}
+.nav-tab .ts{display:none}
+.nav-tab.ghost{color:#999}
+.lv{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600}.lv.ok{background:#E3F4EA;color:#1E7A46}.lv.soon{background:#FDEBD3;color:#B9690F}.lv.late{background:#FBE0DD;color:#B3281C}
+.liv-grid{display:flex;flex-wrap:wrap;gap:8px}.liv{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #E5E5E0;border-left:4px solid #2D7A4F;border-radius:10px;padding:8px 12px;min-width:190px;font-size:11px;color:#333}
+.liv.soon{border-left-color:#E67E22}.liv.late{border-left-color:#C0392B}.liv .lvd{font-size:15px;font-weight:700;color:#1B2D5B;min-width:44px}.liv small{color:#888;font-size:10px}
+.vliv{padding:7px 14px;font-size:10px;color:#777;border-top:1px solid #E5E5E0;background:#FAFAF8}.vliv.late{color:#C0392B}.vliv.soon{color:#B9690F}.vliv.ok{color:#1E7A46}
+.mrows{padding:12px 14px;display:flex;flex-direction:column;gap:9px}.mrow{display:grid;grid-template-columns:78px 1fr 26px;align-items:center;gap:8px}.mn{font-weight:600;color:#444;font-size:10px;letter-spacing:.04em}.mbar{height:8px;background:#F0F0EC;border-radius:4px;overflow:hidden}.mbar i{display:block;height:100%;border-radius:4px}.mrow b{text-align:right;font-size:13px}
+.gtbl{width:100%;min-width:900px;border-collapse:collapse;table-layout:fixed}
+.gtbl th:nth-child(1){width:9%}.gtbl th:nth-child(2){width:16%}.gtbl th:nth-child(3){width:11%}.gtbl th:nth-child(4){width:15%}.gtbl th:nth-child(5){width:9%}.gtbl th:nth-child(6){width:10%}.gtbl th:nth-child(7){width:9%}.gtbl th:nth-child(8){width:7%}.gtbl th:nth-child(9){width:11%}.gtbl th:nth-child(10){width:110px}
+.gtbl td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:9px 14px;border-bottom:1px solid #E5E5E0;font-size:12px;vertical-align:middle}
+.gtbl th{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#999;padding:8px 14px;text-align:left;background:#F8F8F6;border-bottom:1px solid #E5E5E0}
+.gtbl tr:last-child td{border-bottom:none}.gtbl tr:hover td{background:#FAFAF8}
+.gtbl tr.rann td{background:#F6F6F3;color:#AAA}
+.gtbl tr.rann td:not(:nth-child(7)):not(:nth-child(10)){text-decoration:line-through;opacity:.65}
+#pGY .sbar>div:last-child{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.sbtn.wa{background:#25D366;color:#fff}
+@media(max-width:640px){
+  .nav .nav-tab:not([hidden]){display:flex!important;padding:0 8px;margin-left:2px;font-size:12px}
+  .nav-tab .tl{display:none}.nav-tab .ts{display:inline}
+  #who{display:none}
+  #pGY .sbar{flex-direction:column;align-items:stretch;gap:10px}
+  #pGY .sbar>div:last-child{justify-content:center}
+  .liv{min-width:100%}
+  .gtbl{min-width:0;table-layout:auto}.gtbl thead{display:none}
+  .gtbl,.gtbl tbody{display:block;width:100%}
+  .gtbl tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px 14px;border-bottom:1px solid #E5E5E0}
+  .gtbl td{display:block;border:none!important;padding:0!important;white-space:normal!important;overflow:visible!important;font-size:13px!important;background:transparent!important}
+  .gtbl td::before{content:attr(data-l);display:block;font-size:9px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+  .gtbl td:nth-child(2){grid-column:1/-1;font-size:15px!important}.gtbl td:nth-child(2)::before{display:none}
+  .gtbl td:nth-child(10){grid-column:1/-1}.gtbl td:nth-child(10)::before{display:none}
+  .gtbl td:nth-child(10) .bmod{width:100%;padding:9px;font-size:13px}
+}
+
 /* ── TÉLÉPHONE ── */
 @media(max-width:640px){
   body{font-size:13px}
@@ -289,7 +325,8 @@ body.vend .adm{display:none!important}
 <nav class="nav">
   <div class="nav-logo">MB</div>
   <div class="nav-title">Tableau des commandes VO</div>
-  <div class="nav-tab active">MB VLT / Geely VLT</div>
+  <div class="nav-tab active" id="tabVO" onclick="setOng('vo')"><span class="tl">VO · MB VLT / Geely VLT</span><span class="ts">VO</span></div>
+  <div class="nav-tab" id="tabGY" onclick="setOng('gy')" hidden>VN Geely</div>
   <div class="nav-user">
     <span id="who"></span>
     <button class="ibtn" id="bnot" onclick="askNotif()" title="Activer les notifications" style="display:none">🔔</button>
@@ -380,6 +417,74 @@ body.vend .adm{display:none!important}
   </div>
   <div id="vsecs"></div>
 </div>
+<!-- ════ ONGLET VN GEELY ════ -->
+<div class="page" id="pGY" style="display:none">
+  <div class="card sbar">
+    <div><h4>Commandes VN Geely</h4><p id="gsst">Chargement…</p></div>
+    <div>
+      <button class="arr" onclick="gChMois(-1)">‹</button>
+      <div class="mois-lbl" id="gmoisLbl"></div>
+      <button class="arr" onclick="gChMois(1)">›</button>
+      <button class="sbtn wa" onclick="gShareWA()">💬 WhatsApp</button>
+      <button class="sbtn save" onclick="gExportCsv()">⬇ Exporter Excel</button>
+      <button class="sbtn adm" style="background:#F2F2F0;border:1px solid #E5E5E0" onclick="gMigrer()" id="gmig">⤵ Reprendre l'ancien tableau Geely</button>
+    </div>
+  </div>
+  <div class="stitle">Vendeurs</div>
+  <div class="vgrid" id="gvgrid"></div>
+  <div class="stitle">Cumul mensuel — Geely</div>
+  <div class="cgrid" id="gcgrid"></div>
+  <div class="stitle">Livraisons estimées</div>
+  <div class="liv-grid" id="glivgrid"></div>
+  <div class="stitle">Commandes du mois par vendeur</div>
+  <div id="gvsecs"></div>
+</div>
+<div class="ov" id="gov" onclick="if(event.target===this)gCov()">
+  <div class="modal">
+    <div class="mhd"><h3 id="gmtit">Ajouter</h3><button class="mx" onclick="gCov()">✕</button></div>
+    <div class="mbd">
+      <input type="hidden" id="gevi"><input type="hidden" id="geidx">
+      <div class="f2">
+        <div class="fr"><label>Date</label><input type="text" id="gfd" placeholder="JJ/MM/AAAA"></div>
+        <div class="fr"><label>Modèle</label><select id="gfm"><option>E2</option><option>E5</option><option>STARRAY</option><option>MONJARO</option></select></div>
+      </div>
+      <div class="f2">
+        <div class="fr"><label>Immat / VIN</label><input type="text" id="gfi2" placeholder="GN-338-HJ" autocapitalize="characters" autocomplete="off"></div>
+        <div class="fr"><label>Client</label><input type="text" id="gfcl" placeholder="Nom client"></div>
+      </div>
+      <div class="f2">
+        <div class="fr"><label>Marge (€)</label><input type="number" id="gfmg" placeholder="0"></div>
+        <div class="fr"><label>Montant financé (€)</label><input type="number" id="gfca" placeholder="0"></div>
+      </div>
+      <div class="f2">
+        <div class="fr"><label>Ana</label><select id="gfmy"><option value="">—</option><option value="valide">✓ Validé</option><option value="attente">⏳ Attente</option></select></div>
+        <div class="fr"><label>Facturé</label><select id="gffa"><option value="">—</option><option value="oui">Oui</option></select></div>
+      </div>
+      <div class="f2">
+        <div class="fr"><label>Type</label><select id="gftp"><option value="VN">VN</option><option value="VD">VD</option><option value="VK">VK</option></select></div>
+        <div class="fr"><label>Origine</label><select id="gfor"><option value="STOCK">STOCK</option><option value="APPRO">APPRO</option></select></div>
+      </div>
+      <div class="f2"><div class="fr"><label>Livraison estimée</label><input type="date" id="gfliv"></div><div class="fr"><label>Statut</label><select id="gfan"><option value="">Commande en cours</option><option value="livre">✅ Livrée</option><option value="annule">❌ Annulée (retirée des compteurs)</option></select></div></div>
+      <div class="fr"><label>Options</label>
+        <div class="ckg">
+          <label class="ck"><input type="checkbox" id="gxfi"> FI</label>
+          <label class="ck"><input type="checkbox" id="gxma"> MAD</label>
+          <label class="ck"><input type="checkbox" id="gxbu"> Bulbee</label>
+          <label class="ck"><input type="checkbox" id="gxco"> Coyote</label>
+          <label class="ck"><input type="checkbox" id="gxpr"> Protech</label>
+          <label class="ck"><input type="checkbox" id="gxeu"> Eurodatacar</label>
+          <label class="ck"><input type="checkbox" id="gxre"> Reprise</label>
+        </div>
+      </div>
+    </div>
+    <div class="mft">
+      <button class="btn btnd" id="gbdel" onclick="gDelV()" style="display:none;margin-right:auto">Supprimer</button>
+      <button class="btn btns" onclick="gCov()">Annuler</button>
+      <button class="btn btnp" onclick="gSavV()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
 <div class="ov" id="ov" onclick="cif(event)">
   <div class="modal">
     <div class="mhd"><h3 id="mtit">Ajouter</h3><button class="mx" onclick="cov()">✕</button></div>
@@ -1431,6 +1536,186 @@ async function askNotif(){
   else notify('⚠️ Notifications','Activées dans la page seulement : l\'envoi sur le téléphone n\'est pas encore configuré.','ko');
 }
 
+// ════════════════════════════════════════════════════════════════════
+//  ONGLET VN GEELY (ancien tableau Geely intégré)
+//  Données : table « commande_vn » du même projet Supabase, accès protégé :
+//  administrateurs + rôle « geely » (ex. Alan). Les vendeurs VO n'y ont pas accès, et le rôle geely ne voit pas le VO.
+// ════════════════════════════════════════════════════════════════════
+const GVD=[{nom:'FLORENT',i:'FL',c:'#1B2D5B'},{nom:'SAMUEL',i:'SA',c:'#2D7A4F'},{nom:'ALAN',i:'AL',c:'#C0392B'}];
+const GT='/rest/v1/commande_vn';
+const GCOLS=['vendeur','date','modele','immat','client','marge','ca','myana','facture','annule','livre','date_livraison','type','origine','fi','mad','bulbee','coyote','protech','euro','reprise','mois','annee','ts'];
+const G={mois:_now.getMonth(),annee:_now.getFullYear(),v:GVD.map(v=>({...v,ventes:[]})),orders:[],loaded:false};
+const canGeely=()=>isAdm()||(!!ME&&ME.role==='geely');
+const canVO=()=>!!ME&&ME.role!=='geely';
+const $g=id=>document.getElementById(id);
+const geur=n=>Math.round(n||0).toLocaleString('fr-FR')+' €';
+async function gsb(q,opt={}){const r=await api(GT+q,opt);if(!r.ok)throw new Error(r.status+' '+await r.text());const t=await r.text();return t?JSON.parse(t):null;}
+const gAnn=x=>x.annule===true;
+const gInM=x=>x.mois===G.mois&&x.annee===G.annee;
+const gCdeV=vi=>G.v[vi].ventes.filter(x=>!gAnn(x)&&gInM(x));
+const gAnnV=vi=>G.v[vi].ventes.filter(x=>gAnn(x)&&gInM(x));
+const gAll=()=>G.v.flatMap((v,i)=>gCdeV(i));
+const gOrd=()=>G.v.map((_,i)=>i).sort((a,b)=>G.v[a].nom.localeCompare(G.v[b].nom,'fr'));
+function gChMois(d){G.mois+=d;if(G.mois<0){G.mois=11;G.annee--;}if(G.mois>11){G.mois=0;G.annee++;}gRender();}
+function gCards(){
+  $g('gvgrid').innerHTML=gOrd().map(i=>{const v=G.v[i];
+    const vm=gCdeV(i),mg=vm.reduce((s,x)=>s+(x.marge||0),0),g=k=>vm.filter(x=>x[k]).length,gt=k=>vm.filter(x=>(x.type||'VN')===k).length;
+    const ca=vm.filter(x=>x.fi).reduce((s,x)=>s+(x.ca||0),0);
+    const t=(val,l,cls='')=>`<div class="vs"><div class="vsv ${cls}">${val}</div><div class="vsl">${l}</div></div>`;
+    return`<div class="vc"><div class="vch"><div class="av" style="background:${v.c}">${v.i}</div><div><div class="vname">${esc(v.nom)}</div><div class="vmarge">${geur(mg)} marge</div></div></div>
+    <div class="vsg">${t(vm.length,'COMMANDES',vm.length?'pos':'')}${t(g('fi'),'FI')}${t(ca>0?geur(ca):'—','DÉCAISS. FI','sm')}${t(g('mad'),'MAD')}${t(g('coyote'),'COYOTE')}${t(g('protech'),'PROTECH')}${t(g('bulbee'),'BULBEE')}${t(g('euro'),'EURODATA')}${t(g('reprise'),'REPRISES')}${t(gt('VN'),'VN')}${t(gt('VD'),'VD')}${t(gt('VK'),'VK')}</div>${gNextLiv(i)}</div>`;
+  }).join('');
+}
+function gCumul(){
+  const vm=gAll(),g=k=>vm.filter(x=>x[k]).length,gt=k=>vm.filter(x=>(x.type||'VN')===k).length,go=k=>vm.filter(x=>(x.origine||'STOCK')===k).length,ca=vm.filter(x=>x.fi).reduce((s,x)=>s+(x.ca||0),0);
+  const ip=k=>(vm.length?Math.round(g(k)/vm.length*100)+' %':'—');
+  const it=[{v:vm.length,l:'COMMANDES'},{v:vm.filter(x=>x.myana==='valide').length,l:'ANA OK'},
+    {v:g('fi'),l:'FI',sub:ip('fi'),col:'#059669'},{v:ca>0?geur(ca):'—',l:'DÉCAISS. FI',sm:1},{v:g('mad'),l:'MAD',sub:ip('mad'),col:'#0891B2'},
+    {v:g('coyote'),l:'COYOTE',sub:ip('coyote'),col:'#D97706'},{v:g('protech'),l:'PROTECH'},{v:g('bulbee'),l:'BULBEE',sub:ip('bulbee'),col:'#0369A1'},{v:g('euro'),l:'EURODATACAR',sub:ip('euro'),col:'#B45309'},{v:g('reprise'),l:'REPRISES'},{v:gt('VN'),l:'VN'},{v:gt('VD'),l:'VD'},{v:gt('VK'),l:'VK'},{v:go('STOCK'),l:'STOCK'},{v:go('APPRO'),l:'APPRO'}];
+  $g('gcgrid').innerHTML=it.map((x,k)=>`<div class="cs c${k}"><div class="csv" style="${x.sm?'font-size:12px':''}">${x.v}</div><div class="csl">${x.l}</div><div class="css"${x.col?` style="color:${x.col};font-weight:700;font-size:11px"`:''}>${x.sub||'ce mois'}</div></div>`).join('');
+}
+function gVentes(){
+  $g('gvsecs').innerHTML=gOrd().map(vi=>{const v=G.v[vi];
+    const vm=gCdeV(vi),an=gAnnV(vi),mg=vm.reduce((s,x)=>s+(x.marge||0),0);
+    const all=v.ventes.filter(x=>gInM(x));
+    const rows=all.map(vt=>{
+      const gi=v.ventes.indexOf(vt),ann=gAnn(vt);
+      const mb=!vt.marge?'<span class="mb mbz">0€</span>':vt.marge<0?`<span class="mb mbn">${geur(vt.marge)}</span>`:`<span class="mb mbp">${geur(vt.marge)}</span>`;
+      const my=ann?'<span class="sx">❌ Annulée</span>':vt.myana==='valide'?'<span class="sv">✓ Validé</span>':vt.myana==='attente'?'<span class="sa">⏳ Attente</span>':'<span class="sn">—</span>';
+      return`<tr${ann?' class="rann"':''}><td><span class="dot${vt.facture?'':' p'}"></span>${esc(vt.date)||'—'}</td><td><b>${esc(vt.modele)||'—'}</b> <span class="sv" style="font-size:9px">${esc(vt.type||'VN')}</span> <span class="sa" style="font-size:9px">${esc(vt.origine||'STOCK')}</span></td><td style="font-family:monospace;font-size:10px;color:#999">${esc(vt.immat)||'—'}</td><td>${esc(vt.client)||'—'}</td><td>${mb}</td><td>${vt.ca>0?'<b>'+geur(vt.ca)+'</b>':'<span class="sn">—</span>'}</td><td>${my}</td><td>${vt.facture?'<span class="sv">Oui</span>':'<span class="sn">—</span>'}</td><td>${gLivCell(vt)}</td><td><button class="bmod" onclick="gOEdit(${vi},${gi})">Modifier</button></td></tr>`;
+    }).join('');
+    const nA=an.length?`<span style="color:#B91C1C">${an.length} annulée${an.length>1?'s':''}</span>`:'';
+    return`<div class="vsec"><div class="vsh"><div class="av" style="background:${v.c};width:28px;height:28px;font-size:10px">${v.i}</div><b style="font-size:13px">${esc(v.nom)}</b><div class="vshst">${nA}<span>${geur(mg)}</span><span>${vm.length} véh.</span></div><button class="badd" onclick="gOAdd(${vi})">+ Ajouter</button></div>${all.length?`<table class="gtbl"><thead><tr><th>DATE</th><th>MODÈLE</th><th>IMMAT</th><th>CLIENT</th><th>MARGE</th><th>FINANCÉ</th><th>ANA</th><th>FACTURÉ</th><th>LIVRAISON</th><th></th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="emsg">Aucune commande ce mois</div>'}</div>`;
+  }).join('');
+  document.querySelectorAll('.gtbl').forEach(t=>{const h=[...t.querySelectorAll('th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.setAttribute('data-l',h[i]||'')));});
+}
+const GCK={gxfi:'fi',gxma:'mad',gxbu:'bulbee',gxco:'coyote',gxpr:'protech',gxeu:'euro',gxre:'reprise'};
+function gSetModele(v){const s=$g('gfm');[...s.options].forEach(o=>{if(o.dataset.x)o.remove();});if(v&&![...s.options].some(o=>o.value===v)){const o=new Option(v,v);o.dataset.x=1;s.add(o);}s.value=v||s.options[0].value;}
+function gFill(vt){
+  $g('gfd').value=vt.date||'';gSetModele(vt.modele);$g('gfliv').value=vt.date_livraison||'';$g('gfi2').value=vt.immat||'';$g('gfcl').value=vt.client||'';
+  $g('gfmg').value=vt.marge||'';$g('gfca').value=vt.ca||'';$g('gfmy').value=vt.myana||'';$g('gffa').value=vt.facture?'oui':'';$g('gfan').value=vt.annule?'annule':vt.livre?'livre':'';$g('gftp').value=vt.type||'VN';$g('gfor').value=vt.origine||'STOCK';
+  for(const id in GCK){const el=$g(id);el.checked=!!vt[GCK[id]];el.closest('.ck').classList.toggle('on',el.checked);}
+}
+function gOAdd(vi){$g('gevi').value=vi;$g('geidx').value='';gFill({});$g('gfd').value=new Date().toLocaleDateString('fr-FR');$g('gmtit').textContent='Ajouter — '+G.v[vi].nom;$g('gbdel').style.display='none';$g('gov').classList.add('open');}
+function gOEdit(vi,idx){$g('gevi').value=vi;$g('geidx').value=idx;gFill(G.v[vi].ventes[idx]);$g('gmtit').textContent='Modifier — '+G.v[vi].nom;$g('gbdel').style.display='';$g('gov').classList.add('open');}
+function gCov(){$g('gov').classList.remove('open');}
+function gRow(o){const r={};GCOLS.forEach(k=>{if(o[k]!==undefined)r[k]=o[k];});return r;}
+async function gSavV(){
+  const vi=+$g('gevi').value,idx=$g('geidx').value;
+  const o={date:$g('gfd').value.trim(),modele:$g('gfm').value.trim(),immat:fmtImmat($g('gfi2').value.trim()),client:$g('gfcl').value.trim(),
+    marge:parseFloat($g('gfmg').value)||0,ca:parseFloat($g('gfca').value)||0,myana:$g('gfmy').value,facture:$g('gffa').value==='oui',annule:$g('gfan').value==='annule',livre:$g('gfan').value==='livre',date_livraison:$g('gfliv').value||null,type:$g('gftp').value,origine:$g('gfor').value,vendeur:G.v[vi].nom,mois:G.mois,annee:G.annee,ts:Date.now()};
+  for(const id in GCK)o[GCK[id]]=$g(id).checked;
+  try{
+    if(idx!==''){const old=G.v[vi].ventes[+idx];o.mois=old.mois;o.annee=old.annee;o.ts=old.ts||o.ts;
+      await gsb('?id=eq.'+old.id,{method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify(gRow(o))});}
+    else await gsb('',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify(gRow(o))});
+    gCov();await gRefresh();
+  }catch(e){alert('Enregistrement impossible : '+(e.message||e));}
+}
+async function gDelV(){
+  const vi=+$g('gevi').value,idx=+$g('geidx').value;if(!confirm('Supprimer cette commande ?'))return;
+  try{await gsb('?id=eq.'+G.v[vi].ventes[idx].id,{method:'DELETE'});gCov();await gRefresh();}catch(e){alert('Suppression impossible : '+(e.message||e));}
+}
+async function gRefresh(){
+  try{
+    const rows=await gsb('?select=*&order=id');
+    G.orders=rows||[];
+    G.v.forEach(v=>v.ventes=[]);
+    G.orders.slice().sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(o=>{
+      let v=G.v.find(x=>x.nom===o.vendeur);
+      if(!v&&o.vendeur){v={nom:o.vendeur,i:ini(o.vendeur),c:'#64748B',ventes:[]};G.v.push(v);}
+      if(v)v.ventes.push({...o,marge:parseFloat(o.marge)||0,ca:parseFloat(o.ca)||0,mois:parseInt(o.mois),annee:parseInt(o.annee)});
+    });
+    G.loaded=true;gRender();
+    $g('gsst').textContent='Synchronisé à '+new Date().toLocaleTimeString('fr-FR')+' · '+G.orders.length+' commande'+(G.orders.length>1?'s':'');
+  }catch(e){$g('gsst').textContent='⚠️ Connexion impossible : '+e.message;}
+}
+const gFmtD=d=>d?d.split('-').reverse().slice(0,2).join('/'):'';
+const gDiff=d=>Math.round((new Date(d+'T00:00:00')-new Date(new Date().toDateString()))/864e5);
+function gLivState(vt){if(vt.livre)return{c:'ok',t:'Livrée'};if(vt.facture)return{c:'ok',t:'Facturée'};const n=gDiff(vt.date_livraison);if(n<0)return{c:'late',t:'Retard '+(-n)+' j'};if(n===0)return{c:'soon',t:'Aujourd’hui'};if(n<=7)return{c:'soon',t:'Dans '+n+' j'};return{c:'ok',t:'Dans '+n+' j'};}
+function gLivCell(vt){if(!vt.date_livraison)return'<span class="sn">—</span>';const s=gLivState(vt);return`<span class="lv ${s.c}" title="${s.t}">${gFmtD(vt.date_livraison)}</span> <small style="color:#999;font-size:10px">${s.t}</small>`;}
+const gLivList=vi=>G.v.flatMap((v,i)=>(vi==null||vi===i)?v.ventes.map(x=>({...x,_v:v})):[]).filter(x=>x.date_livraison&&!gAnn(x)&&!x.livre&&!x.facture).sort((a,b)=>a.date_livraison.localeCompare(b.date_livraison));
+function gNextLiv(i){const l=gLivList(i);if(!l.length)return'<div class="vliv">📅 Aucune livraison prévue</div>';const x=l[0],s=gLivState(x);return`<div class="vliv ${s.c}">📅 Prochaine livraison : <b>${gFmtD(x.date_livraison)}</b> · ${esc(x.modele)||'—'} · ${s.t}</div>`;}
+function gLiv(){const l=gLivList().slice(0,16);$g('glivgrid').innerHTML=l.length?l.map(x=>{const s=gLivState(x);return`<div class="liv ${s.c}"><div class="lvd">${gFmtD(x.date_livraison)}</div><div><b>${esc(x.modele)||'—'}</b> · ${esc(x.client)||'—'}<br><small>${esc(x._v.nom)} · ${s.t}</small></div></div>`;}).join(''):'<div class="emsg" style="padding:14px">Aucune livraison estimée à venir</div>';}
+const GMODELES=['E2','E5','STARRAY','MONJARO'],GMCOL=['#1B2D5B','#2D7A4F','#C0392B','#E67E22','#999'];
+function gMod(){
+  const vm=gAll(),cnt={};GMODELES.forEach(m=>cnt[m]=0);let autres=0;
+  vm.forEach(x=>{const m=String(x.modele||'').trim().toUpperCase();if(m in cnt)cnt[m]++;else autres++;});
+  const rows=GMODELES.map((m,k)=>[m,cnt[m],GMCOL[k]]);if(autres)rows.push(['AUTRES',autres,GMCOL[4]]);
+  const max=Math.max(1,...rows.map(r=>r[1]));
+  $g('gvgrid').insertAdjacentHTML('beforeend',`<div class="vc"><div class="vch"><div class="av" style="background:#6B4FA0">📊</div><div><div style="font-weight:700;font-size:13px">MODÈLES VENDUS</div><div class="vmarge">${MNOMS[G.mois]} · ${vm.length} commande${vm.length>1?'s':''}</div></div></div><div class="mrows">${rows.map(r=>`<div class="mrow"><span class="mn">${r[0]}</span><div class="mbar"><i style="width:${Math.round(r[1]/max*100)}%;background:${r[2]}"></i></div><b>${r[1]}</b></div>`).join('')}</div></div>`);
+}
+// Message WhatsApp Geely (même présentation que le VO)
+function gBuildWA(){
+  const mn=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  const vm=gAll(),n=vm.length,c=k=>vm.filter(x=>x[k]).length;
+  const pc=k=>n?' '+Math.round(c(k)/n*100)+' %':'';
+  const pl=(v,a,b)=>v+' '+(v>1?b:a);
+  let t='Commandes Geely Villeneuve-Loubet '+mn[G.mois]+' '+G.annee+'\n';
+  t+=pl(n,'commande','commandes')+'\n';
+  t+=vm.filter(x=>(x.origine||'STOCK')==='STOCK').length+' stock\n';
+  t+=vm.filter(x=>(x.type||'VN')==='VD').length+' VD\n';
+  t+=vm.filter(x=>(x.type||'VN')==='VK').length+' VK\n';
+  t+=c('fi')+' FI'+pc('fi')+'\n';
+  t+=c('mad')+' MAD'+pc('mad')+'\n';
+  t+=c('euro')+' Eurodatacar'+pc('euro')+'\n';
+  t+=c('coyote')+' Coyote'+pc('coyote')+'\n';
+  t+=c('bulbee')+' Bulbee'+pc('bulbee')+'\n';
+  t+=c('protech')+' Protech'+pc('protech')+'\n';
+  t+=pl(c('reprise'),'reprise','reprises')+pc('reprise')+'\n';
+  t+='\nMerci à tous\n';
+  return t;
+}
+async function gShareWA(){
+  const txt=gBuildWA();
+  if(navigator.share){try{await navigator.share({text:txt});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(txt);}catch(e){}
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+}
+function gExportCsv(){
+  const cols=['vendeur','date','modele','immat','client','type','origine','marge','ca','myana','date_livraison','livre','facture','annule','fi','mad','bulbee','coyote','protech','euro','reprise','mois','annee'];
+  const q=v=>{v=v===true?'Oui':v===false?'':v==null?'':String(v);return '"'+v.replace(/"/g,'""')+'"';};
+  const csv='﻿'+cols.join(';')+'\n'+G.orders.map(r=>cols.map(c=>q(c==='mois'&&r.mois!=null?MNOMS[r.mois]:r[c])).join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Geely_VN_commandes_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();
+}
+// Reprise unique des commandes de l'ancien tableau Geely (autre projet Supabase, en lecture seulement : il n'est pas modifié)
+async function gMigrer(){
+  if(!isAdm())return;
+  if(!confirm('Copier ici les commandes de l\'ancien tableau Geely ?\nL\'ancien tableau n\'est pas modifié. Les commandes déjà reprises ne sont pas copiées deux fois.'))return;
+  try{
+    const r=await fetch('https://hafvirtqdccehjqljnlo.supabase.co/rest/v1/Commande%20VN?select=*&order=id',{headers:{apikey:'sb_publishable_YrmSWYjCqkpP4gZE3OPQXA_NHGK7anj'}});
+    if(!r.ok)throw new Error('ancien tableau illisible ('+r.status+')');
+    const rows=await r.json();
+    const key=x=>[x.ts,String(x.immat||'').toUpperCase(),x.vendeur].join('|');
+    const have=new Set(G.orders.map(key));
+    const add=rows.filter(x=>!have.has(key(x))).map(gRow);
+    if(!add.length){alert('Rien à reprendre : les '+rows.length+' commandes de l\'ancien tableau sont déjà ici.');return;}
+    for(let i=0;i<add.length;i+=100)await gsb('',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify(add.slice(i,i+100))});
+    await gRefresh();
+    alert('✅ '+add.length+' commande'+(add.length>1?'s':'')+' reprise'+(add.length>1?'s':'')+' de l\'ancien tableau Geely.');
+  }catch(e){alert('Reprise impossible : '+e.message);}
+}
+function gRender(){$g('gmoisLbl').textContent=MNOMS[G.mois]+' '+G.annee;gCards();gMod();gCumul();gLiv();gVentes();}
+document.querySelectorAll('#gov .ck input').forEach(cb=>cb.addEventListener('change',()=>cb.closest('.ck').classList.toggle('on',cb.checked)));
+setInterval(()=>{if(ONG==='gy'&&!document.hidden&&!$g('gov').classList.contains('open')&&canGeely())gRefresh();},10000);
+
+// ── Choix de l'onglet : Commandes VO / VN Geely ──
+let ONG='vo';try{ONG=localStorage.getItem('vo_ong')||'vo';}catch(e){}
+function setOng(o){
+  if(o==='gy'&&!canGeely())o='vo';
+  if(o==='vo'&&!canVO())o='gy';
+  ONG=o;try{localStorage.setItem('vo_ong',o);}catch(e){}
+  document.querySelector('.page:not(#pGY)').style.display=o==='vo'?'':'none';
+  $g('pGY').style.display=o==='gy'?'':'none';
+  $g('tabVO').classList.toggle('active',o==='vo');$g('tabGY').classList.toggle('active',o==='gy');
+  if(o==='gy'&&!G.loaded)gRefresh();
+}
+function initOng(){
+  $g('tabVO').hidden=!canVO();
+  $g('tabGY').hidden=!canGeely();
+  setOng(ME.role==='geely'?'gy':ONG);
+}
+
 function render(){rStk();rAnnual();rProg();rPend();rCards();rCumul();rVentes();}
 
 // ── DÉMARRAGE ──
@@ -1438,12 +1723,13 @@ async function boot(){
   let me=null;
   try{me=await loadMe();}catch(e){showLogin('Connexion impossible : '+e.message);return;}
   if(!me){saveSess(null);showLogin('Ce compte n\'est rattaché à aucun profil : demandez à un administrateur.');return;}
-  if(me.role!=='admin'&&!me.vendeur){saveSess(null);showLogin('Profil vendeur incomplet (nom de vendeur manquant).');return;}
+  if(me.role==='vendeur'&&!me.vendeur){saveSess(null);showLogin('Profil vendeur incomplet (nom de vendeur manquant).');return;}
   ME=me;
   document.body.classList.toggle('vend',!isAdm());
   let oo=false;try{oo=localStorage.getItem('vo_obj')==='1';}catch(e){}setObjOpen(oo);
-  document.getElementById('who').innerHTML='<b>'+esc(ME.nom||ME.email)+'</b> · '+(isAdm()?'Administrateur':'Vendeur '+esc(ME.vendeur));
+  document.getElementById('who').innerHTML='<b>'+esc(ME.nom||ME.email)+'</b> · '+(isAdm()?'Administrateur':ME.role==='geely'?'Geely':'Vendeur '+esc(ME.vendeur));
   hideLogin();
+  initOng();
   const st = await sbLoad();
   document.getElementById('sst').textContent = st==='error'
     ? '⚠️ Connexion impossible — rechargez la page (rien n\'est enregistré)'
