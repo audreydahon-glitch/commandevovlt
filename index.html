@@ -97,7 +97,7 @@ body.vend .adm{display:none!important}
 .cs::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
 .cs.c0::before{background:#1B2D5B}.cs.c1::before{background:#7C3AED}.cs.c2::before{background:#0891B2}
 .cs.c3::before{background:#059669}.cs.c4::before{background:#DC2626}.cs.c5::before{background:#D97706}
-.cs.c6::before{background:#9333EA}.cs.c7::before{background:#0369A1}.cs.c8::before{background:#B45309}.cs.c9::before{background:#374151}.cs.c10::before{background:#065F46}.cs.c11::before{background:#16A34A}.cs.c12::before{background:#DB2777}.cs.c14::before{background:#6366F1}.cs.c15::before{background:#0EA5E9}
+.cs.c6::before{background:#9333EA}.cs.c7::before{background:#0369A1}.cs.c8::before{background:#B45309}.cs.c9::before{background:#374151}.cs.c10::before{background:#065F46}.cs.c11::before{background:#16A34A}.cs.c12::before{background:#DB2777}.cs.c13::before{background:#0F766E}.cs.c14::before{background:#6366F1}.cs.c15::before{background:#0EA5E9}
 .csv{font-size:18px;font-weight:700}
 .csl{font-size:7px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#999;margin-top:2px}
 .css{font-size:8px;color:#999;margin-top:1px}
@@ -427,7 +427,6 @@ body.vend .adm{display:none!important}
       <button class="arr" onclick="gChMois(1)">›</button>
       <button class="sbtn wa" onclick="gShareWA()">💬 WhatsApp</button>
       <button class="sbtn save" onclick="gExportCsv()">⬇ Exporter Excel</button>
-      <button class="sbtn adm" style="background:#F2F2F0;border:1px solid #E5E5E0" onclick="gMigrer()" id="gmig">⤵ Reprendre l'ancien tableau Geely</button>
     </div>
   </div>
   <div class="stitle">Vendeurs</div>
@@ -474,6 +473,7 @@ body.vend .adm{display:none!important}
           <label class="ck"><input type="checkbox" id="gxpr"> Protech</label>
           <label class="ck"><input type="checkbox" id="gxeu"> Eurodatacar</label>
           <label class="ck"><input type="checkbox" id="gxre"> Reprise</label>
+          <label class="ck"><input type="checkbox" id="gxve"> VE (électrique)</label>
         </div>
       </div>
     </div>
@@ -1543,7 +1543,7 @@ async function askNotif(){
 // ════════════════════════════════════════════════════════════════════
 const GVD=[{nom:'FLORENT',i:'FL',c:'#1B2D5B'},{nom:'SAMUEL',i:'SA',c:'#2D7A4F'},{nom:'ALAN',i:'AL',c:'#C0392B'}];
 const GT='/rest/v1/commande_vn';
-const GCOLS=['vendeur','date','modele','immat','client','marge','ca','myana','facture','annule','livre','date_livraison','type','origine','fi','mad','bulbee','coyote','protech','euro','reprise','mois','annee','ts'];
+const GCOLS=['vendeur','date','modele','immat','client','marge','ca','myana','facture','annule','livre','date_livraison','type','origine','fi','mad','bulbee','coyote','protech','euro','reprise','ve','mois','annee','ts'];
 const G={mois:_now.getMonth(),annee:_now.getFullYear(),v:GVD.map(v=>({...v,ventes:[]})),orders:[],loaded:false};
 const canGeely=()=>isAdm()||(!!ME&&ME.role==='geely');
 const canVO=()=>!!ME&&ME.role!=='geely';
@@ -1571,7 +1571,7 @@ function gCumul(){
   const ip=k=>(vm.length?Math.round(g(k)/vm.length*100)+' %':'—');
   const it=[{v:vm.length,l:'COMMANDES'},{v:vm.filter(x=>x.myana==='valide').length,l:'ANA OK'},
     {v:g('fi'),l:'FI',sub:ip('fi'),col:'#059669'},{v:ca>0?geur(ca):'—',l:'DÉCAISS. FI',sm:1},{v:g('mad'),l:'MAD',sub:ip('mad'),col:'#0891B2'},
-    {v:g('coyote'),l:'COYOTE',sub:ip('coyote'),col:'#D97706'},{v:g('protech'),l:'PROTECH'},{v:g('bulbee'),l:'BULBEE',sub:ip('bulbee'),col:'#0369A1'},{v:g('euro'),l:'EURODATACAR',sub:ip('euro'),col:'#B45309'},{v:g('reprise'),l:'REPRISES'},{v:gt('VN'),l:'VN'},{v:gt('VD'),l:'VD'},{v:gt('VK'),l:'VK'},{v:go('STOCK'),l:'STOCK'},{v:go('APPRO'),l:'APPRO'}];
+    {v:g('coyote'),l:'COYOTE',sub:ip('coyote'),col:'#D97706'},{v:g('protech'),l:'PROTECH'},{v:g('bulbee'),l:'BULBEE',sub:ip('bulbee'),col:'#0369A1'},{v:g('euro'),l:'EURODATACAR',sub:ip('euro'),col:'#B45309'},{v:g('reprise'),l:'REPRISES'},{v:gt('VN'),l:'VN'},{v:gt('VD'),l:'VD'},{v:gt('VK'),l:'VK'},{v:g('ve'),l:'VE',sub:ip('ve'),col:'#0F766E'},{v:go('STOCK'),l:'STOCK'},{v:go('APPRO'),l:'APPRO'}];
   $g('gcgrid').innerHTML=it.map((x,k)=>`<div class="cs c${k}"><div class="csv" style="${x.sm?'font-size:12px':''}">${x.v}</div><div class="csl">${x.l}</div><div class="css"${x.col?` style="color:${x.col};font-weight:700;font-size:11px"`:''}>${x.sub||'ce mois'}</div></div>`).join('');
 }
 function gVentes(){
@@ -1589,7 +1589,7 @@ function gVentes(){
   }).join('');
   document.querySelectorAll('.gtbl').forEach(t=>{const h=[...t.querySelectorAll('th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.setAttribute('data-l',h[i]||'')));});
 }
-const GCK={gxfi:'fi',gxma:'mad',gxbu:'bulbee',gxco:'coyote',gxpr:'protech',gxeu:'euro',gxre:'reprise'};
+const GCK={gxfi:'fi',gxma:'mad',gxbu:'bulbee',gxco:'coyote',gxpr:'protech',gxeu:'euro',gxre:'reprise',gxve:'ve'};
 function gSetModele(v){const s=$g('gfm');[...s.options].forEach(o=>{if(o.dataset.x)o.remove();});if(v&&![...s.options].some(o=>o.value===v)){const o=new Option(v,v);o.dataset.x=1;s.add(o);}s.value=v||s.options[0].value;}
 function gFill(vt){
   $g('gfd').value=vt.date||'';gSetModele(vt.modele);$g('gfliv').value=vt.date_livraison||'';$g('gfi2').value=vt.immat||'';$g('gfcl').value=vt.client||'';
@@ -1656,6 +1656,7 @@ function gBuildWA(){
   t+=vm.filter(x=>(x.origine||'STOCK')==='STOCK').length+' stock\n';
   t+=vm.filter(x=>(x.type||'VN')==='VD').length+' VD\n';
   t+=vm.filter(x=>(x.type||'VN')==='VK').length+' VK\n';
+  t+=c('ve')+' VE'+pc('ve')+'\n';
   t+=c('fi')+' FI'+pc('fi')+'\n';
   t+=c('mad')+' MAD'+pc('mad')+'\n';
   t+=c('euro')+' Eurodatacar'+pc('euro')+'\n';
@@ -1673,27 +1674,10 @@ async function gShareWA(){
   window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
 }
 function gExportCsv(){
-  const cols=['vendeur','date','modele','immat','client','type','origine','marge','ca','myana','date_livraison','livre','facture','annule','fi','mad','bulbee','coyote','protech','euro','reprise','mois','annee'];
+  const cols=['vendeur','date','modele','immat','client','type','origine','ve','marge','ca','myana','date_livraison','livre','facture','annule','fi','mad','bulbee','coyote','protech','euro','reprise','mois','annee'];
   const q=v=>{v=v===true?'Oui':v===false?'':v==null?'':String(v);return '"'+v.replace(/"/g,'""')+'"';};
   const csv='﻿'+cols.join(';')+'\n'+G.orders.map(r=>cols.map(c=>q(c==='mois'&&r.mois!=null?MNOMS[r.mois]:r[c])).join(';')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Geely_VN_commandes_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();
-}
-// Reprise unique des commandes de l'ancien tableau Geely (autre projet Supabase, en lecture seulement : il n'est pas modifié)
-async function gMigrer(){
-  if(!isAdm())return;
-  if(!confirm('Copier ici les commandes de l\'ancien tableau Geely ?\nL\'ancien tableau n\'est pas modifié. Les commandes déjà reprises ne sont pas copiées deux fois.'))return;
-  try{
-    const r=await fetch('https://hafvirtqdccehjqljnlo.supabase.co/rest/v1/Commande%20VN?select=*&order=id',{headers:{apikey:'sb_publishable_YrmSWYjCqkpP4gZE3OPQXA_NHGK7anj'}});
-    if(!r.ok)throw new Error('ancien tableau illisible ('+r.status+')');
-    const rows=await r.json();
-    const key=x=>[x.ts,String(x.immat||'').toUpperCase(),x.vendeur].join('|');
-    const have=new Set(G.orders.map(key));
-    const add=rows.filter(x=>!have.has(key(x))).map(gRow);
-    if(!add.length){alert('Rien à reprendre : les '+rows.length+' commandes de l\'ancien tableau sont déjà ici.');return;}
-    for(let i=0;i<add.length;i+=100)await gsb('',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify(add.slice(i,i+100))});
-    await gRefresh();
-    alert('✅ '+add.length+' commande'+(add.length>1?'s':'')+' reprise'+(add.length>1?'s':'')+' de l\'ancien tableau Geely.');
-  }catch(e){alert('Reprise impossible : '+e.message);}
 }
 function gRender(){$g('gmoisLbl').textContent=MNOMS[G.mois]+' '+G.annee;gCards();gMod();gCumul();gLiv();gVentes();}
 document.querySelectorAll('#gov .ck input').forEach(cb=>cb.addEventListener('change',()=>cb.closest('.ck').classList.toggle('on',cb.checked)));
