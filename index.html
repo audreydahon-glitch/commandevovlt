@@ -79,7 +79,6 @@ body.vend .adm{display:none!important}
 .ditem{text-align:center}
 .dval{font-size:18px;font-weight:700;color:#1B2D5B}
 .dlbl2{font-size:8px;text-transform:uppercase;letter-spacing:.05em;color:#999;margin-top:1px}
-.stog{cursor:pointer;user-select:none}.stog:hover{color:#555}.stog .tog{font-size:11px;color:#777}
 .stitle{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#999;margin-bottom:10px;margin-top:18px;display:flex;align-items:center;gap:8px}
 .stitle::after{content:'';flex:1;height:1px;background:#E5E5E0}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
@@ -100,7 +99,6 @@ body.vend .adm{display:none!important}
 .cs.c3::before{background:#059669}.cs.c4::before{background:#DC2626}.cs.c5::before{background:#D97706}
 .cs.c6::before{background:#9333EA}.cs.c7::before{background:#0369A1}.cs.c8::before{background:#B45309}.cs.c9::before{background:#374151}.cs.c10::before{background:#065F46}.cs.c11::before{background:#16A34A}.cs.c12::before{background:#DB2777}.cs.c13::before{background:#0F766E}.cs.c14::before{background:#6366F1}.cs.c15::before{background:#0EA5E9}
 .csv{font-size:18px;font-weight:700}
-#voatt{grid-template-columns:repeat(3,1fr)!important;gap:12px}#voatt .cs{padding:16px 14px}#voatt .csv{font-size:34px}#voatt .csl{font-size:11px;margin-top:4px}#voatt .css{font-size:14px;margin-top:4px}
 .csl{font-size:7px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#999;margin-top:2px}
 .css{font-size:8px;color:#999;margin-top:1px}
 .vsec{margin-bottom:10px;background:#fff;border:1px solid #E5E5E0;border-radius:12px;overflow-x:auto;overflow-y:hidden}
@@ -131,6 +129,7 @@ body.vend .adm{display:none!important}
 .pwrap{overflow-x:auto}
 .pend{border-color:#F5D9A8;background:#FFFDF8;padding:0;overflow:hidden}
 .phd{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #F5E6C8;font-size:13px}
+.pctl{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}.pctl select{padding:5px 8px}
 .pcount{background:#D97706;color:#fff;font-size:11px;font-weight:700;padding:1px 8px;border-radius:20px}
 .dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:5px;background:#059669}
 .dot.p{background:#D97706}
@@ -404,8 +403,6 @@ body.vend .adm{display:none!important}
   <div class="vgrid" id="vgrid"></div>
   <div class="stitle adm">Cumul mensuel</div>
   <div class="cgrid adm" id="cgrid"></div>
-  <div class="stitle stog adm" onclick="voAttToggle()" title="Afficher / masquer">En attente <span id="voattn"></span><span class="tog" id="voattarr">▸</span></div>
-  <div class="cgrid adm" id="voatt" style="display:none"></div>
   <div class="stitle">
     <span id="tVentes">Ventes du mois par vendeur</span>
     <button class="ibtn adm wabtn" onclick="shareWA()">💬 WhatsApp</button>
@@ -437,8 +434,8 @@ body.vend .adm{display:none!important}
   <div class="vgrid" id="gvgrid"></div>
   <div class="stitle">Cumul mensuel — Geely</div>
   <div class="cgrid" id="gcgrid"></div>
-  <div class="stitle stog" id="glivtit" onclick="gLivToggle()" title="Afficher / masquer">Livraisons estimées <span id="glivn"></span><span class="tog" id="glivarr">▸</span></div>
-  <div class="liv-grid" id="glivgrid" style="display:none"></div>
+  <div class="stitle">Livraisons estimées</div>
+  <div class="liv-grid" id="glivgrid"></div>
   <div class="stitle">Commandes du mois par vendeur</div>
   <div id="gvsecs"></div>
 </div>
@@ -933,12 +930,23 @@ function rProg(){
 
 // Bloc « Commandes à valider » (admins) : toutes les saisies vendeurs en attente, tous mois confondus
 function pendAll(){const L=[];S.vendeurs.forEach((v,vi)=>v.ventes.forEach((x,idx)=>{if(vis(x)&&!isAnn(x)&&x.sv==='a_valider')L.push({v,vi,idx,x});}));return L;}
+// Tri / filtre du bloc « Commandes à valider » (mémorisés sur l'appareil)
+let PSORT='date_desc',PVEND='';try{PSORT=localStorage.getItem('vo_psort')||'date_desc';PVEND=localStorage.getItem('vo_pvend')||'';}catch(e){}
+function setPend(k,v){if(k==='s')PSORT=v;else PVEND=v;try{localStorage.setItem('vo_psort',PSORT);localStorage.setItem('vo_pvend',PVEND);}catch(e){}rPend();}
+// Clé de date : « JJ/MM/AAAA » → AAAAMMJJ ; sinon mois/année de commande puis ordre de saisie
+function dKey(x){const m=String(x.date||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+  if(m){const y=m[3].length===2?'20'+m[3]:m[3];return +(y+m[2].padStart(2,'0')+m[1].padStart(2,'0'))*1e6+(x._id||0);}
+  return ((parseInt(x.anneeCde||x.annee)||0)*10000+((parseInt(x.moisCde??x.mois)||0)+1)*100)*1e6+(x._id||0);}
 function rPend(){
   const el=document.getElementById('pend');
   if(!isAdm()){el.style.display='none';return;}
-  const L=pendAll();
-  document.title=(L.length?'('+L.length+') ':'')+BASE_TITLE;
-  if(!L.length){el.style.display='none';el.innerHTML='';return;}
+  const ALL=pendAll();
+  const vends=[...new Set(ALL.map(o=>o.v.nom))].sort((a,b)=>a.localeCompare(b,'fr'));
+  if(PVEND&&!vends.includes(PVEND))PVEND='';
+  const L=ALL.filter(o=>!PVEND||o.v.nom===PVEND);
+  L.sort((a,b)=>PSORT==='vendeur'?(a.v.nom.localeCompare(b.v.nom,'fr')||dKey(b.x)-dKey(a.x)):PSORT==='date_asc'?dKey(a.x)-dKey(b.x):dKey(b.x)-dKey(a.x));
+  document.title=(ALL.length?'('+ALL.length+') ':'')+BASE_TITLE;
+  if(!ALL.length){el.style.display='none';el.innerHTML='';return;}
   el.style.display='';
   const rows=L.map(({v,vi,idx,x})=>`<tr>
     <td><div style="display:flex;align-items:center;gap:7px"><div class="av" style="background:${v.c};width:24px;height:24px;font-size:9px">${esc(v.i)}</div><b>${esc(v.nom)}</b></div></td>
@@ -950,9 +958,12 @@ function rPend(){
     <td style="font-size:11px;color:#666">${MNOMS[parseInt(x.moisCde??x.mois)]||''} ${x.anneeCde||x.annee}</td>
     <td><button class="bok" onclick="valider(${vi},${idx})">✓ Valider</button><button class="bko" onclick="refuser(${vi},${idx})">✗ Refuser</button><button class="bmod" onclick="oEdit(${vi},${idx})">Voir</button></td>
   </tr>`).join('');
-  el.innerHTML=`<div class="phd"><b>🕓 Commandes à valider</b><span class="pcount">${L.length}</span>
+  const so=(v,l)=>`<option value="${v}"${PSORT===v?' selected':''}>${l}</option>`;
+  el.innerHTML=`<div class="phd"><b>🕓 Commandes à valider</b><span class="pcount">${ALL.length}</span>
     <span style="font-size:10px;color:#999">Saisies par les vendeurs — elles ne comptent dans aucun chiffre tant qu'elles ne sont pas validées</span>
-    ${L.length>1?'<button class="bok" style="margin-left:auto" onclick="validerTout()">✓ Tout valider</button>':''}</div>
+    <span class="pctl"><select class="ibtn" onchange="setPend('s',this.value)">${so('date_desc','Date : plus récentes d\'abord')}${so('date_asc','Date : plus anciennes d\'abord')}${so('vendeur','Par vendeur')}</select>
+    <select class="ibtn" onchange="setPend('v',this.value)"><option value="">Tous les vendeurs</option>${vends.map(n=>`<option${PVEND===n?' selected':''}>${esc(n)}</option>`).join('')}</select></span>
+    ${L.length>1?`<button class="bok" onclick="validerTout()">✓ Tout valider${PVEND?' ('+esc(PVEND)+')':''}</button>`:''}</div>
     <div class="pwrap"><table class="ptbl"><thead><tr><th>Vendeur</th><th>Date</th><th>Modèle</th><th>Immat</th><th>Client</th><th>Marge</th><th>Financé</th><th>Options</th><th>Mois cde</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 async function valider(vi,idx){
@@ -966,7 +977,7 @@ async function refuser(vi,idx){
   x.sv='refuse';x.motif=m.trim()||'Refusée';render();await saveAll();
 }
 async function validerTout(){
-  const L=pendAll();if(!L.length)return;
+  const L=pendAll().filter(o=>!PVEND||o.v.nom===PVEND);if(!L.length)return;
   if(!confirm('Valider les '+L.length+' commandes en attente ?'))return;
   L.forEach(({x})=>{x.sv='valide';x.motif='';});render();await saveAll();
 }
@@ -996,32 +1007,7 @@ function rCards(){
   }).join('');
 }
 
-// Bloc repliable « En attente » : factures, marges (Ana) et décaissements FI
-function voAttToggle(){const g=document.getElementById('voatt'),o=g.style.display==='none';g.style.display=o?'':'none';document.getElementById('voattarr').textContent=o?'▾':'▸';}
-function rAttente(){
-  const el=document.getElementById('voatt');if(!el)return;if(!isAdm()){el.innerHTML='';return;}
-  const all=S.vendeurs.flatMap((v,vi)=>v.ventes.map((x,gi)=>({x,v,vi,gi})).filter(o=>vis(o.x)&&!isOff(o.x)));
-  const L={fact:all.filter(o=>!o.x.facture),ana:all.filter(o=>o.x.myana==='attente'),fi:all.filter(o=>o.x.fi&&(o.x.ca||0)>0&&!o.x.facture)}   // décaissements en attente : FI coché + montant financé, pas encore facturées;
-  const nf=L.fact.map(o=>o.x), ma=L.ana.map(o=>o.x), fi=L.fi.map(o=>o.x);
-  // date (JJ/MM/AAAA) → tri chronologique, la plus ancienne en premier
-  const dk=d=>{const m=String(d||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);return m?(m[3].length===2?'20'+m[3]:m[3])+m[2].padStart(2,'0')+m[1].padStart(2,'0'):'99999999';};
-  // tri du détail : clic sur un titre (date de commande, vendeur, client) ; 2e clic = ordre inverse
-  const so=S.attSort||{k:'date',d:1};
-  const key={date:o=>dk(o.x.date),vend:o=>String(o.v.nom||''),client:o=>String(o.x.client||'').toUpperCase()};
-  const th=(k,l)=>`<th style="padding:4px 8px;cursor:pointer;user-select:none;${so.k===k?'color:#0D9488':''}" onclick="event.stopPropagation();S.attSort={k:'${k}',d:(S.attSort||{k:'date',d:1}).k==='${k}'?-(S.attSort||{d:1}).d:1};rAttente()">${l} ${so.k===k?(so.d>0?'▲':'▼'):''}</th>`;
-  const det=k=>{const l=[...L[k]].sort((a,b)=>(key[so.k](a).localeCompare(key[so.k](b),'fr')||dk(a.x.date).localeCompare(dk(b.x.date)))*(so.k==='date'?so.d:1)*(so.k==='date'?1:so.d));
-    return `<div style="grid-column:1/-1;background:#fff;border:1px solid #E5E5E0;border-radius:10px;padding:10px 12px;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="text-align:left;color:#999;font-size:10px;text-transform:uppercase;letter-spacing:.06em">${th('date','Date de commande')}${th('vend','Vendeur')}${th('client','Client')}<th></th></tr>`
-      +(l.length?l.map(o=>`<tr style="border-top:1px solid #F0F0EC"><td style="padding:6px 8px">${esc(o.x.date)||'—'}</td><td style="padding:6px 8px"><b>${esc(o.v.nom)}</b></td><td style="padding:6px 8px">${esc(o.x.client)||'—'}</td><td style="padding:6px 8px;text-align:right"><button class="bmod" onclick="oEdit(${o.vi},${o.gi})">Ouvrir</button></td></tr>`).join(''):'<tr><td colspan="4" style="padding:8px">Aucune</td></tr>')+'</table></div>';};
-  const e=v=>Math.round(v).toLocaleString('fr-FR')+' €';
-  document.getElementById('voattn').textContent='('+nf.length+' factures · '+ma.length+' marges · '+fi.length+' décaissements)';
-  el.innerHTML=[
-    {k:11,d:'fact',v:nf.length,l:'FACTURES EN ATTENTE',sub:e(nf.reduce((s,x)=>s+(x.marge||0),0))+' de marge'},
-    {k:4,d:'fi',v:fi.length,l:'DÉCAISSEMENTS EN ATTENTE',sub:e(fi.reduce((s,x)=>s+(x.ca||0),0))},
-    {k:1,d:'ana',v:ma.length,l:'MARGES EN ATTENTE (ANA)',sub:e(ma.reduce((s,x)=>s+(x.marge||0),0))},
-  ].map(it=>`<div class="cs c${it.k}" style="cursor:pointer;${S.attOpen===it.d?'outline:2px solid #0D9488;':''}" onclick="S.attOpen=S.attOpen==='${it.d}'?null:'${it.d}';rAttente()" title="Cliquer pour voir le détail"><div class="csv">${it.v}</div><div class="csl">${it.l} ${S.attOpen===it.d?'▾':'▸'}</div><div class="css" style="color:#0D9488;font-weight:700">${it.sub}</div></div>`).join('')+(S.attOpen?det(S.attOpen):'');
-}
 function rCumul(){
-  rAttente();
   if(!isAdm()){document.getElementById('cgrid').innerHTML='';return;}
   const vm=vCde(),g=k=>vm.filter(x=>x[k]).length;
   const ip=n=>vm.length?Math.round(n/vm.length*100)+' %':'—';
@@ -1665,8 +1651,7 @@ function gLivState(vt){if(vt.livre)return{c:'ok',t:'Livrée'};if(vt.facture)retu
 function gLivCell(vt){if(!vt.date_livraison)return'<span class="sn">—</span>';const s=gLivState(vt);return`<span class="lv ${s.c}" title="${s.t}">${gFmtD(vt.date_livraison)}</span> <small style="color:#999;font-size:10px">${s.t}</small>`;}
 const gLivList=vi=>G.v.flatMap((v,i)=>(vi==null||vi===i)?v.ventes.map(x=>({...x,_v:v})):[]).filter(x=>x.date_livraison&&!gAnn(x)&&!x.livre&&!x.facture).sort((a,b)=>a.date_livraison.localeCompare(b.date_livraison));
 function gNextLiv(i){const l=gLivList(i);if(!l.length)return'<div class="vliv">📅 Aucune livraison prévue</div>';const x=l[0],s=gLivState(x);return`<div class="vliv ${s.c}">📅 Prochaine livraison : <b>${gFmtD(x.date_livraison)}</b> · ${esc(x.modele)||'—'} · ${s.t}</div>`;}
-function gLivToggle(){const g=$g('glivgrid'),o=g.style.display==='none';g.style.display=o?'':'none';$g('glivarr').textContent=o?'▾':'▸';}
-function gLiv(){const all=gLivList(),l=all.slice(0,16);$g('glivn').textContent='('+all.length+')';$g('glivgrid').innerHTML=l.length?l.map(x=>{const s=gLivState(x);return`<div class="liv ${s.c}"><div class="lvd">${gFmtD(x.date_livraison)}</div><div><b>${esc(x.modele)||'—'}</b> · ${esc(x.client)||'—'}<br><small>${esc(x._v.nom)} · ${s.t}</small></div></div>`;}).join(''):'<div class="emsg" style="padding:14px">Aucune livraison estimée à venir</div>';}
+function gLiv(){const l=gLivList().slice(0,16);$g('glivgrid').innerHTML=l.length?l.map(x=>{const s=gLivState(x);return`<div class="liv ${s.c}"><div class="lvd">${gFmtD(x.date_livraison)}</div><div><b>${esc(x.modele)||'—'}</b> · ${esc(x.client)||'—'}<br><small>${esc(x._v.nom)} · ${s.t}</small></div></div>`;}).join(''):'<div class="emsg" style="padding:14px">Aucune livraison estimée à venir</div>';}
 const GMODELES=['E2','E5','STARRAY','MONJARO'],GMCOL=['#1B2D5B','#2D7A4F','#C0392B','#E67E22','#999'];
 function gMod(){
   const vm=gAll(),cnt={};GMODELES.forEach(m=>cnt[m]=0);let autres=0;
