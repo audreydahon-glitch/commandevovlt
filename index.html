@@ -1382,7 +1382,7 @@ function buildWA(){
   const n=k=>cde.filter(x=>x[k]).length;
   const pc=k=>cde.length?' '+Math.round(n(k)/cde.length*100)+' %':'';
   const pl=(v,a,b)=>v+' '+(v>1?b:a);
-  let t='Commandes '+(STK==='GEELY'?'Geely ':STK==='MB'?'MB ':'')+'Villeneuve-Loubet '+mn[S.mois]+' '+S.annee+'\n';
+  let t='Commandes VO '+(STK==='GEELY'?'Geely ':STK==='MB'?'MB ':'')+'Villeneuve '+mn[S.mois]+' '+S.annee+'\n';
   t+=pl(cde.length,'commande','commandes')+'\n';
   t+=n('voe')+' VOE\n';
   t+=pl(n('cession'),'cession','cessions')+'\n';
