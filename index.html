@@ -999,15 +999,22 @@ function rCards(){
 function voAttToggle(){const g=document.getElementById('voatt'),o=g.style.display==='none';g.style.display=o?'':'none';document.getElementById('voattarr').textContent=o?'▾':'▸';}
 function rAttente(){
   const el=document.getElementById('voatt');if(!el)return;if(!isAdm()){el.innerHTML='';return;}
-  const all=S.vendeurs.flatMap(v=>v.ventes.filter(x=>vis(x)&&!isOff(x)));
-  const nf=all.filter(x=>!x.facture), ma=all.filter(x=>x.myana==='attente'), fi=vCde().filter(x=>x.fi);
+  const all=S.vendeurs.flatMap((v,vi)=>v.ventes.map((x,gi)=>({x,v,vi,gi})).filter(o=>vis(o.x)&&!isOff(o.x)));
+  const fiS=new Set(vCde().filter(x=>x.fi));
+  const L={fact:all.filter(o=>!o.x.facture),ana:all.filter(o=>o.x.myana==='attente'),fi:all.filter(o=>fiS.has(o.x))};
+  const nf=L.fact.map(o=>o.x), ma=L.ana.map(o=>o.x), fi=L.fi.map(o=>o.x);
+  // date (JJ/MM/AAAA) → tri chronologique, la plus ancienne en premier
+  const dk=d=>{const m=String(d||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);return m?(m[3].length===2?'20'+m[3]:m[3])+m[2].padStart(2,'0')+m[1].padStart(2,'0'):'99999999';};
+  const det=k=>{const l=[...L[k]].sort((a,b)=>dk(a.x.date).localeCompare(dk(b.x.date)));
+    return `<div style="grid-column:1/-1;background:#fff;border:1px solid #E5E5E0;border-radius:10px;padding:10px 12px;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="text-align:left;color:#999;font-size:10px;text-transform:uppercase;letter-spacing:.06em"><th style="padding:4px 8px">Date de commande</th><th style="padding:4px 8px">Vendeur</th><th style="padding:4px 8px">Client</th><th></th></tr>`
+      +(l.length?l.map(o=>`<tr style="border-top:1px solid #F0F0EC"><td style="padding:6px 8px">${esc(o.x.date)||'—'}</td><td style="padding:6px 8px"><b>${esc(o.v.nom)}</b></td><td style="padding:6px 8px">${esc(o.x.client)||'—'}</td><td style="padding:6px 8px;text-align:right"><button class="bmod" onclick="oEdit(${o.vi},${o.gi})">Ouvrir</button></td></tr>`).join(''):'<tr><td colspan="4" style="padding:8px">Aucune</td></tr>')+'</table></div>';};
   const e=v=>Math.round(v).toLocaleString('fr-FR')+' €';
   document.getElementById('voattn').textContent='('+nf.length+' factures · '+ma.length+' marges · '+fi.length+' décaissements)';
   el.innerHTML=[
-    {k:11,v:nf.length,l:'FACTURES EN ATTENTE',sub:e(nf.reduce((s,x)=>s+(x.marge||0),0))+' de marge'},
-    {k:1,v:ma.length,l:'MARGES EN ATTENTE (ANA)',sub:e(ma.reduce((s,x)=>s+(x.marge||0),0))},
-    {k:4,v:fi.length,l:'DÉCAISSEMENTS FI DU MOIS',sub:e(fi.reduce((s,x)=>s+(x.ca||0),0))},
-  ].map(it=>`<div class="cs c${it.k}"><div class="csv">${it.v}</div><div class="csl">${it.l}</div><div class="css" style="color:#0D9488;font-weight:700">${it.sub}</div></div>`).join('');
+    {k:11,d:'fact',v:nf.length,l:'FACTURES EN ATTENTE',sub:e(nf.reduce((s,x)=>s+(x.marge||0),0))+' de marge'},
+    {k:1,d:'ana',v:ma.length,l:'MARGES EN ATTENTE (ANA)',sub:e(ma.reduce((s,x)=>s+(x.marge||0),0))},
+    {k:4,d:'fi',v:fi.length,l:'DÉCAISSEMENTS FI DU MOIS',sub:e(fi.reduce((s,x)=>s+(x.ca||0),0))},
+  ].map(it=>`<div class="cs c${it.k}" style="cursor:pointer;${S.attOpen===it.d?'outline:2px solid #0D9488;':''}" onclick="S.attOpen=S.attOpen==='${it.d}'?null:'${it.d}';rAttente()" title="Cliquer pour voir le détail"><div class="csv">${it.v}</div><div class="csl">${it.l} ${S.attOpen===it.d?'▾':'▸'}</div><div class="css" style="color:#0D9488;font-weight:700">${it.sub}</div></div>`).join('')+(S.attOpen?det(S.attOpen):'');
 }
 function rCumul(){
   rAttente();
