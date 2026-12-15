@@ -410,6 +410,7 @@ body.vend .adm{display:none!important}
     <button class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px" onclick="dedupe()">🧹 Doublons</button>
     <button class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px" onclick="exportCmd(false)">⬇ Exporter le mois</button>
     <button class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px" onclick="exportCmd(true)">⬇ Exporter tout</button>
+    <select id="vendsel" class="ibtn adm" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px;padding:5px 8px" onchange="setVF(this.value)" title="Afficher un seul vendeur"></select>
     <select id="sortsel" class="ibtn" style="text-transform:none;letter-spacing:0;font-size:10px;margin-left:6px;padding:5px 8px" onchange="setSort(this.value)" title="Classement des commandes dans chaque vendeur">
       <option value="attente">Classer : Ana en attente d'abord</option>
       <option value="facture">Classer : à facturer d'abord</option>
@@ -962,7 +963,7 @@ function rPend(){
   el.innerHTML=`<div class="phd"><b>🕓 Commandes à valider</b><span class="pcount">${ALL.length}</span>
     <span style="font-size:10px;color:#999">Saisies par les vendeurs — elles ne comptent dans aucun chiffre tant qu'elles ne sont pas validées</span>
     <span class="pctl"><select class="ibtn" onchange="setPend('s',this.value)">${so('date_desc','Date : plus récentes d\'abord')}${so('date_asc','Date : plus anciennes d\'abord')}${so('vendeur','Par vendeur')}</select>
-    <select class="ibtn" onchange="setPend('v',this.value)"><option value="">Tous les vendeurs</option>${vends.map(n=>`<option${PVEND===n?' selected':''}>${esc(n)}</option>`).join('')}</select></span>
+    <select class="ibtn" onchange="setPend('v',this.value)"><option value="">Tous les vendeurs</option>${vends.map(n=>`<option value="${esc(n)}"${PVEND===n?' selected':''}>${esc(n)}</option>`).join('')}</select></span>
     ${L.length>1?`<button class="bok" onclick="validerTout()">✓ Tout valider${PVEND?' ('+esc(PVEND)+')':''}</button>`:''}</div>
     <div class="pwrap"><table class="ptbl"><thead><tr><th>Vendeur</th><th>Date</th><th>Modèle</th><th>Immat</th><th>Client</th><th>Marge</th><th>Financé</th><th>Options</th><th>Mois cde</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
@@ -985,7 +986,7 @@ async function validerTout(){
 function rCards(){
   document.getElementById('tCards').textContent=isAdm()?'Vendeurs':'Mes chiffres du mois (commandes validées)';
   document.getElementById('vgrid').innerHTML=S.vendeurs.map((v,i)=>{
-    if(!showV(i))return '';
+    if(!showV(i)||!vfOk(i))return '';
     const vm=vCdeV(i),mg=vm.reduce((s,x)=>s+(x.marge||0),0),nb=vm.length,g=k=>vm.filter(x=>x[k]).length;
     const ca=vm.filter(x=>x.fi).reduce((s,x)=>s+(x.ca||0),0);
     const np=vPendV(i).filter(x=>x.sv==='a_valider').length;
@@ -1035,10 +1036,13 @@ function rkAll(x){if(x._fav)return 99;if(!isAnn(x)&&x.sv==='a_valider')return -2
 function labK(k){if(k===99)return '🧾 Facturées en '+MNOMS[S.mois].toLowerCase()+' · commandées avant';if(k===-2)return '🕓 À valider';if(k===-1)return '✗ Refusées — à corriger';return LABV()[k];}
 function rVentes(){
   const se=document.getElementById('sortsel');if(se)se.value=SORTV;
+  const vs=document.getElementById('vendsel');
+  if(vs){const ns=S.vendeurs.map((v,i)=>i).filter(i=>showV(i)).map(i=>S.vendeurs[i].nom);if(VF&&!ns.includes(VF))VF='';
+    vs.innerHTML='<option value="">Tous les vendeurs</option>'+ns.map(n=>`<option value="${esc(n)}"${n===VF?' selected':''}>${esc(n)}</option>`).join('');}
   const adm=isAdm();
   document.getElementById('tVentes').textContent=adm?'Ventes du mois par vendeur':'Mes commandes du mois';
   document.getElementById('vsecs').innerHTML=S.vendeurs.map((v,vi)=>{
-    if(!showV(vi))return '';
+    if(!showV(vi)||!vfOk(vi))return '';
     const vm=vCdeV(vi),an=vAnnV(vi),pe=vPendV(vi),mg=vm.reduce((s,x)=>s+(x.marge||0),0);
     // Les factures du mois de commandes passées avant (ex. commande novembre, facture décembre) restent dans leur mois de commande ;
     // elles comptent dans la facturation et la marge du mois de facture (bandeau « Facturation du mois »).
@@ -1339,6 +1343,10 @@ document.getElementById('impM').addEventListener('change',e=>{if(e.target.files[
 document.getElementById('impA').addEventListener('change',e=>{if(e.target.files[0])importXL(e.target.files[0],null);e.target.value='';});
 
 // Classement des commandes dans le détail de chaque vendeur (mémorisé sur cet appareil)
+// Filtre « un seul vendeur » pour les cartes et les tableaux (admins), mémorisé sur l'appareil
+let VF='';try{VF=localStorage.getItem('vo_vf')||'';}catch(e){}
+function setVF(v){VF=v;try{localStorage.setItem('vo_vf',v);}catch(e){}rCards();rVentes();}
+const vfOk=vi=>!VF||S.vendeurs[vi].nom===VF;
 let SORTV='attente';
 try{SORTV=localStorage.getItem('vo_sort')||'attente';}catch(e){}
 function rankV(x){
