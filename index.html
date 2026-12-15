@@ -1012,8 +1012,8 @@ function rAttente(){
   document.getElementById('voattn').textContent='('+nf.length+' factures · '+ma.length+' marges · '+fi.length+' décaissements)';
   el.innerHTML=[
     {k:11,d:'fact',v:nf.length,l:'FACTURES EN ATTENTE',sub:e(nf.reduce((s,x)=>s+(x.marge||0),0))+' de marge'},
-    {k:1,d:'ana',v:ma.length,l:'MARGES EN ATTENTE (ANA)',sub:e(ma.reduce((s,x)=>s+(x.marge||0),0))},
     {k:4,d:'fi',v:fi.length,l:'DÉCAISSEMENTS EN ATTENTE',sub:e(fi.reduce((s,x)=>s+(x.ca||0),0))},
+    {k:1,d:'ana',v:ma.length,l:'MARGES EN ATTENTE (ANA)',sub:e(ma.reduce((s,x)=>s+(x.marge||0),0))},
   ].map(it=>`<div class="cs c${it.k}" style="cursor:pointer;${S.attOpen===it.d?'outline:2px solid #0D9488;':''}" onclick="S.attOpen=S.attOpen==='${it.d}'?null:'${it.d}';rAttente()" title="Cliquer pour voir le détail"><div class="csv">${it.v}</div><div class="csl">${it.l} ${S.attOpen===it.d?'▾':'▸'}</div><div class="css" style="color:#0D9488;font-weight:700">${it.sub}</div></div>`).join('')+(S.attOpen?det(S.attOpen):'');
 }
 function rCumul(){
