@@ -79,6 +79,7 @@ body.vend .adm{display:none!important}
 .ditem{text-align:center}
 .dval{font-size:18px;font-weight:700;color:#1B2D5B}
 .dlbl2{font-size:8px;text-transform:uppercase;letter-spacing:.05em;color:#999;margin-top:1px}
+.stog{cursor:pointer;user-select:none}.stog:hover{color:#555}.stog .tog{font-size:11px;color:#777}
 .stitle{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#999;margin-bottom:10px;margin-top:18px;display:flex;align-items:center;gap:8px}
 .stitle::after{content:'';flex:1;height:1px;background:#E5E5E0}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
@@ -402,6 +403,8 @@ body.vend .adm{display:none!important}
   <div class="vgrid" id="vgrid"></div>
   <div class="stitle adm">Cumul mensuel</div>
   <div class="cgrid adm" id="cgrid"></div>
+  <div class="stitle stog adm" onclick="voAttToggle()" title="Afficher / masquer">En attente <span id="voattn"></span><span class="tog" id="voattarr">▸</span></div>
+  <div class="cgrid adm" id="voatt" style="display:none"></div>
   <div class="stitle">
     <span id="tVentes">Ventes du mois par vendeur</span>
     <button class="ibtn adm wabtn" onclick="shareWA()">💬 WhatsApp</button>
@@ -433,8 +436,8 @@ body.vend .adm{display:none!important}
   <div class="vgrid" id="gvgrid"></div>
   <div class="stitle">Cumul mensuel — Geely</div>
   <div class="cgrid" id="gcgrid"></div>
-  <div class="stitle">Livraisons estimées</div>
-  <div class="liv-grid" id="glivgrid"></div>
+  <div class="stitle stog" id="glivtit" onclick="gLivToggle()" title="Afficher / masquer">Livraisons estimées <span id="glivn"></span><span class="tog" id="glivarr">▸</span></div>
+  <div class="liv-grid" id="glivgrid" style="display:none"></div>
   <div class="stitle">Commandes du mois par vendeur</div>
   <div id="gvsecs"></div>
 </div>
@@ -992,7 +995,22 @@ function rCards(){
   }).join('');
 }
 
+// Bloc repliable « En attente » : factures, marges (Ana) et décaissements FI
+function voAttToggle(){const g=document.getElementById('voatt'),o=g.style.display==='none';g.style.display=o?'':'none';document.getElementById('voattarr').textContent=o?'▾':'▸';}
+function rAttente(){
+  const el=document.getElementById('voatt');if(!el)return;if(!isAdm()){el.innerHTML='';return;}
+  const all=S.vendeurs.flatMap(v=>v.ventes.filter(x=>vis(x)&&!isOff(x)));
+  const nf=all.filter(x=>!x.facture), ma=all.filter(x=>x.myana==='attente'), fi=vCde().filter(x=>x.fi);
+  const e=v=>Math.round(v).toLocaleString('fr-FR')+' €';
+  document.getElementById('voattn').textContent='('+nf.length+' factures · '+ma.length+' marges · '+fi.length+' décaissements)';
+  el.innerHTML=[
+    {k:11,v:nf.length,l:'FACTURES EN ATTENTE',sub:e(nf.reduce((s,x)=>s+(x.marge||0),0))+' de marge'},
+    {k:1,v:ma.length,l:'MARGES EN ATTENTE (ANA)',sub:e(ma.reduce((s,x)=>s+(x.marge||0),0))},
+    {k:4,v:fi.length,l:'DÉCAISSEMENTS FI DU MOIS',sub:e(fi.reduce((s,x)=>s+(x.ca||0),0))},
+  ].map(it=>`<div class="cs c${it.k}"><div class="csv">${it.v}</div><div class="csl">${it.l}</div><div class="css" style="color:#0D9488;font-weight:700">${it.sub}</div></div>`).join('');
+}
 function rCumul(){
+  rAttente();
   if(!isAdm()){document.getElementById('cgrid').innerHTML='';return;}
   const vm=vCde(),g=k=>vm.filter(x=>x[k]).length;
   const ip=n=>vm.length?Math.round(n/vm.length*100)+' %':'—';
@@ -1636,7 +1654,8 @@ function gLivState(vt){if(vt.livre)return{c:'ok',t:'Livrée'};if(vt.facture)retu
 function gLivCell(vt){if(!vt.date_livraison)return'<span class="sn">—</span>';const s=gLivState(vt);return`<span class="lv ${s.c}" title="${s.t}">${gFmtD(vt.date_livraison)}</span> <small style="color:#999;font-size:10px">${s.t}</small>`;}
 const gLivList=vi=>G.v.flatMap((v,i)=>(vi==null||vi===i)?v.ventes.map(x=>({...x,_v:v})):[]).filter(x=>x.date_livraison&&!gAnn(x)&&!x.livre&&!x.facture).sort((a,b)=>a.date_livraison.localeCompare(b.date_livraison));
 function gNextLiv(i){const l=gLivList(i);if(!l.length)return'<div class="vliv">📅 Aucune livraison prévue</div>';const x=l[0],s=gLivState(x);return`<div class="vliv ${s.c}">📅 Prochaine livraison : <b>${gFmtD(x.date_livraison)}</b> · ${esc(x.modele)||'—'} · ${s.t}</div>`;}
-function gLiv(){const l=gLivList().slice(0,16);$g('glivgrid').innerHTML=l.length?l.map(x=>{const s=gLivState(x);return`<div class="liv ${s.c}"><div class="lvd">${gFmtD(x.date_livraison)}</div><div><b>${esc(x.modele)||'—'}</b> · ${esc(x.client)||'—'}<br><small>${esc(x._v.nom)} · ${s.t}</small></div></div>`;}).join(''):'<div class="emsg" style="padding:14px">Aucune livraison estimée à venir</div>';}
+function gLivToggle(){const g=$g('glivgrid'),o=g.style.display==='none';g.style.display=o?'':'none';$g('glivarr').textContent=o?'▾':'▸';}
+function gLiv(){const all=gLivList(),l=all.slice(0,16);$g('glivn').textContent='('+all.length+')';$g('glivgrid').innerHTML=l.length?l.map(x=>{const s=gLivState(x);return`<div class="liv ${s.c}"><div class="lvd">${gFmtD(x.date_livraison)}</div><div><b>${esc(x.modele)||'—'}</b> · ${esc(x.client)||'—'}<br><small>${esc(x._v.nom)} · ${s.t}</small></div></div>`;}).join(''):'<div class="emsg" style="padding:14px">Aucune livraison estimée à venir</div>';}
 const GMODELES=['E2','E5','STARRAY','MONJARO'],GMCOL=['#1B2D5B','#2D7A4F','#C0392B','#E67E22','#999'];
 function gMod(){
   const vm=gAll(),cnt={};GMODELES.forEach(m=>cnt[m]=0);let autres=0;
