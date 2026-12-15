@@ -1005,8 +1005,12 @@ function rAttente(){
   const nf=L.fact.map(o=>o.x), ma=L.ana.map(o=>o.x), fi=L.fi.map(o=>o.x);
   // date (JJ/MM/AAAA) → tri chronologique, la plus ancienne en premier
   const dk=d=>{const m=String(d||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);return m?(m[3].length===2?'20'+m[3]:m[3])+m[2].padStart(2,'0')+m[1].padStart(2,'0'):'99999999';};
-  const det=k=>{const l=[...L[k]].sort((a,b)=>dk(a.x.date).localeCompare(dk(b.x.date)));
-    return `<div style="grid-column:1/-1;background:#fff;border:1px solid #E5E5E0;border-radius:10px;padding:10px 12px;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="text-align:left;color:#999;font-size:10px;text-transform:uppercase;letter-spacing:.06em"><th style="padding:4px 8px">Date de commande</th><th style="padding:4px 8px">Vendeur</th><th style="padding:4px 8px">Client</th><th></th></tr>`
+  // tri du détail : clic sur un titre (date de commande, vendeur, client) ; 2e clic = ordre inverse
+  const so=S.attSort||{k:'date',d:1};
+  const key={date:o=>dk(o.x.date),vend:o=>String(o.v.nom||''),client:o=>String(o.x.client||'').toUpperCase()};
+  const th=(k,l)=>`<th style="padding:4px 8px;cursor:pointer;user-select:none;${so.k===k?'color:#0D9488':''}" onclick="event.stopPropagation();S.attSort={k:'${k}',d:(S.attSort||{k:'date',d:1}).k==='${k}'?-(S.attSort||{d:1}).d:1};rAttente()">${l} ${so.k===k?(so.d>0?'▲':'▼'):''}</th>`;
+  const det=k=>{const l=[...L[k]].sort((a,b)=>(key[so.k](a).localeCompare(key[so.k](b),'fr')||dk(a.x.date).localeCompare(dk(b.x.date)))*(so.k==='date'?so.d:1)*(so.k==='date'?1:so.d));
+    return `<div style="grid-column:1/-1;background:#fff;border:1px solid #E5E5E0;border-radius:10px;padding:10px 12px;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="text-align:left;color:#999;font-size:10px;text-transform:uppercase;letter-spacing:.06em">${th('date','Date de commande')}${th('vend','Vendeur')}${th('client','Client')}<th></th></tr>`
       +(l.length?l.map(o=>`<tr style="border-top:1px solid #F0F0EC"><td style="padding:6px 8px">${esc(o.x.date)||'—'}</td><td style="padding:6px 8px"><b>${esc(o.v.nom)}</b></td><td style="padding:6px 8px">${esc(o.x.client)||'—'}</td><td style="padding:6px 8px;text-align:right"><button class="bmod" onclick="oEdit(${o.vi},${o.gi})">Ouvrir</button></td></tr>`).join(''):'<tr><td colspan="4" style="padding:8px">Aucune</td></tr>')+'</table></div>';};
   const e=v=>Math.round(v).toLocaleString('fr-FR')+' €';
   document.getElementById('voattn').textContent='('+nf.length+' factures · '+ma.length+' marges · '+fi.length+' décaissements)';
