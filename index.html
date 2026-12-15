@@ -1009,8 +1009,17 @@ function rAttente(){
   const so=S.attSort||{k:'date',d:1};
   const key={date:o=>dk(o.x.date),vend:o=>String(o.v.nom||''),client:o=>String(o.x.client||'').toUpperCase()};
   const th=(k,l)=>`<th style="padding:4px 8px;cursor:pointer;user-select:none;${so.k===k?'color:#0D9488':''}" onclick="event.stopPropagation();S.attSort={k:'${k}',d:(S.attSort||{k:'date',d:1}).k==='${k}'?-(S.attSort||{d:1}).d:1};rAttente()">${l} ${so.k===k?(so.d>0?'▲':'▼'):''}</th>`;
-  const det=k=>{const l=[...L[k]].sort((a,b)=>(key[so.k](a).localeCompare(key[so.k](b),'fr')||dk(a.x.date).localeCompare(dk(b.x.date)))*(so.k==='date'?so.d:1)*(so.k==='date'?1:so.d));
-    return `<div style="grid-column:1/-1;background:#fff;border:1px solid #E5E5E0;border-radius:10px;padding:10px 12px;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="text-align:left;color:#999;font-size:10px;text-transform:uppercase;letter-spacing:.06em">${th('date','Date de commande')}${th('vend','Vendeur')}${th('client','Client')}<th></th></tr>`
+  // filtres du détail : vendeur + recherche libre (client, date, modèle, immat)
+  const F=S.attF||{v:'',q:''}, q=F.q.trim().toUpperCase();
+  const keep=o=>(!F.v||o.v.nom===F.v)&&(!q||[o.x.client,o.x.date,o.x.modele,o.x.immat,o.v.nom].some(t=>String(t||'').toUpperCase().includes(q)));
+  const det=k=>{const vends=[...new Set(L[k].map(o=>o.v.nom))].sort();const l=[...L[k]].filter(keep).sort((a,b)=>(key[so.k](a).localeCompare(key[so.k](b),'fr')||dk(a.x.date).localeCompare(dk(b.x.date)))*(so.k==='date'?so.d:1)*(so.k==='date'?1:so.d));
+    return `<div style="grid-column:1/-1;background:#fff;border:1px solid #E5E5E0;border-radius:10px;padding:10px 12px;overflow:auto" onclick="event.stopPropagation()">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+        <select onchange="S.attF={...(S.attF||{v:'',q:''}),v:this.value};rAttente()" style="padding:6px 8px;border:1px solid #E5E5E0;border-radius:8px;font-size:12px"><option value="">Tous les vendeurs</option>${vends.map(n=>`<option ${n===F.v?'selected':''}>${esc(n)}</option>`).join('')}</select>
+        <input id="attq" value="${esc(F.q)}" placeholder="Rechercher : client, date, modèle, immat…" oninput="S.attF={...(S.attF||{v:'',q:''}),q:this.value};rAttente();const i=document.getElementById('attq');i.focus();i.setSelectionRange(i.value.length,i.value.length)" style="flex:1;min-width:180px;padding:6px 10px;border:1px solid #E5E5E0;border-radius:8px;font-size:12px">
+        <span style="font-size:12px;color:#777">${l.length} / ${L[k].length}</span>
+        ${F.v||F.q?`<button class="bmod" onclick="S.attF={v:'',q:''};rAttente()">Effacer</button>`:''}
+      </div><table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="text-align:left;color:#999;font-size:10px;text-transform:uppercase;letter-spacing:.06em">${th('date','Date de commande')}${th('vend','Vendeur')}${th('client','Client')}<th></th></tr>`
       +(l.length?l.map(o=>`<tr style="border-top:1px solid #F0F0EC"><td style="padding:6px 8px">${esc(o.x.date)||'—'}</td><td style="padding:6px 8px"><b>${esc(o.v.nom)}</b></td><td style="padding:6px 8px">${esc(o.x.client)||'—'}</td><td style="padding:6px 8px;text-align:right"><button class="bmod" onclick="oEdit(${o.vi},${o.gi})">Ouvrir</button></td></tr>`).join(''):'<tr><td colspan="4" style="padding:8px">Aucune</td></tr>')+'</table></div>';};
   const e=v=>Math.round(v).toLocaleString('fr-FR')+' €';
   document.getElementById('voattn').textContent='('+nf.length+' factures · '+ma.length+' marges · '+fi.length+' décaissements)';
