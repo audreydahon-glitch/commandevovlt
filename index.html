@@ -1145,7 +1145,7 @@ function oEdit(vi,idx){
   sc('xfi',vt.fi);sc('xma',vt.mad);sc('xbu',vt.bulbee);sc('xco',vt.coyote);sc('xpr',vt.protech);
   document.getElementById('fst').value=vt.stock||'';sc('xeu',vt.euro);sc('xce',vt.cession);sc('xre',vt.reprise);sc('xdv',vt.depot);sc('xvo',vt.voe);sc('xpl',vt.plus120);
   // Suppression : un vendeur ne peut supprimer qu'une commande pas encore validée
-  document.getElementById('bdel').style.display=(isAdm()||(vt.sv||'valide')!=='valide')?'block':'none';
+  document.getElementById('bdel').style.display=isAdm()?'block':'none';   // suppression réservée aux administrateurs
   if(!isAdm()&&(vt.sv||'valide')==='valide'){const f=document.getElementById('finfo');f.textContent='Commande déjà validée : si vous la modifiez, elle repartira à la direction pour validation et ne comptera plus dans les chiffres tant qu\'elle n\'est pas revalidée.';f.style.display='block';}
   document.getElementById('ov').classList.add('open');
 }
@@ -1191,7 +1191,7 @@ async function delV(){
   const vi=parseInt(document.getElementById('evi').value);
   const idx=parseInt(document.getElementById('eidx').value);
   const vt=S.vendeurs[vi].ventes[idx];
-  if(!isAdm()&&vt&&(vt.sv||'valide')==='valide'){alert('Commande validée : suppression réservée à la direction.');return;}
+  if(!isAdm()){alert('Suppression réservée à la direction.');return;}
   const gone=S.vendeurs[vi].ventes.splice(idx,1)[0];if(gone&&gone._id!=null)_del.push(gone._id);cov();render();
   await saveAll();
 }
