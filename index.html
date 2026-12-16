@@ -1022,11 +1022,11 @@ function rAttente(){
       </div><table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="text-align:left;color:#999;font-size:10px;text-transform:uppercase;letter-spacing:.06em">${th('date','Date de commande')}${th('vend','Vendeur')}${th('client','Client')}<th></th></tr>`
       +(l.length?l.map(o=>`<tr style="border-top:1px solid #F0F0EC"><td style="padding:6px 8px">${esc(o.x.date)||'—'}</td><td style="padding:6px 8px"><b>${esc(o.v.nom)}</b></td><td style="padding:6px 8px">${esc(o.x.client)||'—'}</td><td style="padding:6px 8px;text-align:right"><button class="bmod" onclick="oEdit(${o.vi},${o.gi})">Ouvrir</button></td></tr>`).join(''):'<tr><td colspan="4" style="padding:8px">Aucune</td></tr>')+'</table></div>';};
   const e=v=>Math.round(v).toLocaleString('fr-FR')+' €';
-  document.getElementById('voattn').textContent='('+nf.length+' factures · '+ma.length+' marges · '+fi.length+' décaissements)';
+  document.getElementById('voattn').textContent='('+nf.length+' factures · '+fi.length+' décaissements · '+ma.length+' Ana en attente)';
   el.innerHTML=[
     {k:11,d:'fact',v:nf.length,l:'FACTURES EN ATTENTE',sub:e(nf.reduce((s,x)=>s+(x.marge||0),0))+' de marge'},
     {k:4,d:'fi',v:fi.length,l:'DÉCAISSEMENTS EN ATTENTE',sub:e(fi.reduce((s,x)=>s+(x.ca||0),0))},
-    {k:1,d:'ana',v:ma.length,l:'MARGES EN ATTENTE (ANA)',sub:e(ma.reduce((s,x)=>s+(x.marge||0),0))},
+    {k:1,d:'ana',v:ma.length,l:'ANA EN ATTENTE',sub:''},
   ].map(it=>`<div class="cs c${it.k}" style="cursor:pointer;${S.attOpen===it.d?'outline:2px solid #0D9488;':''}" onclick="S.attOpen=S.attOpen==='${it.d}'?null:'${it.d}';rAttente()" title="Cliquer pour voir le détail"><div class="csv">${it.v}</div><div class="csl">${it.l} ${S.attOpen===it.d?'▾':'▸'}</div><div class="css" style="color:#0D9488;font-weight:700">${it.sub}</div></div>`).join('')+(S.attOpen?det(S.attOpen):'');
 }
 function rCumul(){
