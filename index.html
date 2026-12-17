@@ -522,7 +522,8 @@ body.vend .adm{display:none!important}
           <label class="ck"><input type="checkbox" id="xco"> Coyote</label>
           <label class="ck"><input type="checkbox" id="xpr"> Protech</label>
           <label class="ck"><input type="checkbox" id="xeu"> Eurodatacar</label>
-          <label class="ck"><input type="checkbox" id="xce"> Cession</label>
+          <label class="ck"><input type="checkbox" id="xce"> Cession -60 j</label>
+          <label class="ck"><input type="checkbox" id="xcp"> Cession +60 j</label>
           <label class="ck"><input type="checkbox" id="xre"> Reprise</label>
           <label class="ck"><input type="checkbox" id="xdv"> Dépôt vente</label>
           <label class="ck"><input type="checkbox" id="xvo"> VOE</label>
@@ -679,8 +680,8 @@ async function updObjM(){
 }
 // Dépôt vente : mémorisé dans la colonne texte « myana » sous la forme 'valide+dv'
 // Stock (MB ou GEELY) mémorisé lui aussi dans la colonne « myana » : 'attente+dv+gy' (aucune colonne à ajouter)
-function serMy(vt){return (vt.myana||'')+(vt.depot?'+dv':'')+(vt.stock==='GEELY'?'+gy':vt.stock==='MB'?'+mb':'');}
-function parseMy(t){const p=String(t||'').split('+'),q=p.slice(1);return {myana:p[0]||'',depot:q.includes('dv'),stock:q.includes('gy')?'GEELY':q.includes('mb')?'MB':''};}
+function serMy(vt){return (vt.myana||'')+(vt.depot?'+dv':'')+(vt.cession&&vt.cesPlus?'+cp':'')+(vt.stock==='GEELY'?'+gy':vt.stock==='MB'?'+mb':'');}
+function parseMy(t){const p=String(t||'').split('+'),q=p.slice(1);return {myana:p[0]||'',depot:q.includes('dv'),cesPlus:q.includes('cp'),stock:q.includes('gy')?'GEELY':q.includes('mb')?'MB':''};}
 function rowOf(v,vt){
   return {
     vendeur:v.nom,date:vt.date||'',modele:vt.modele||'',immat:vt.immat||'',
@@ -738,7 +739,7 @@ function applyRows(rows){
       const b=k=>r[k]===true||r[k]==='true';
       const vt={
         date:r.date||'',modele:r.modele||'',immat:r.immat||'',client:r.client||'',
-        marge:parseFloat(r.marge)||0,myana:parseMy(r.myana).myana,depot:parseMy(r.myana).depot,stock:parseMy(r.myana).stock,facture:b('facture'),
+        marge:parseFloat(r.marge)||0,myana:parseMy(r.myana).myana,depot:parseMy(r.myana).depot,cesPlus:parseMy(r.myana).cesPlus,stock:parseMy(r.myana).stock,facture:b('facture'),
         fi:b('fi'),mad:b('mad'),bulbee:b('bulbee'),coyote:b('coyote'),protech:b('protech'),euro:b('euro'),cession:b('cession'),
         reprise:b('reprise'),voe:b('voe'),plus120:b('plus120'),ca:parseFloat(r.ca)||0,
         mois:parseInt(r.mois)||0,annee:parseInt(r.annee)||2026,
@@ -1143,7 +1144,7 @@ function oEdit(vi,idx){
   document.getElementById('fmg').value=vt.marge||'';document.getElementById('fca').value=vt.ca||'';document.getElementById('fmy').value=vt.myana==='annule'?'':(vt.myana||'');document.getElementById('fan').value=vt.myana==='annule'?'annule':'';
   document.getElementById('ffa').value=vt.facture?'oui':'';
   sc('xfi',vt.fi);sc('xma',vt.mad);sc('xbu',vt.bulbee);sc('xco',vt.coyote);sc('xpr',vt.protech);
-  document.getElementById('fst').value=vt.stock||'';sc('xeu',vt.euro);sc('xce',vt.cession);sc('xre',vt.reprise);sc('xdv',vt.depot);sc('xvo',vt.voe);sc('xpl',vt.plus120);
+  document.getElementById('fst').value=vt.stock||'';sc('xeu',vt.euro);sc('xce',vt.cession&&!vt.cesPlus);sc('xcp',vt.cession&&vt.cesPlus);sc('xre',vt.reprise);sc('xdv',vt.depot);sc('xvo',vt.voe);sc('xpl',vt.plus120);
   // Suppression : un vendeur ne peut supprimer qu'une commande pas encore validée
   document.getElementById('bdel').style.display=isAdm()?'block':'none';   // suppression réservée aux administrateurs
   if(!isAdm()&&(vt.sv||'valide')==='valide'){const f=document.getElementById('finfo');f.textContent='Commande déjà validée : si vous la modifiez, elle repartira à la direction pour validation et ne comptera plus dans les chiffres tant qu\'elle n\'est pas revalidée.';f.style.display='block';}
@@ -1165,7 +1166,7 @@ async function savV(){
     fi:document.getElementById('xfi').checked,mad:document.getElementById('xma').checked,
     bulbee:document.getElementById('xbu').checked,coyote:document.getElementById('xco').checked,
     protech:document.getElementById('xpr').checked,euro:document.getElementById('xeu').checked,
-    cession:document.getElementById('xce').checked,reprise:document.getElementById('xre').checked,depot:document.getElementById('xdv').checked,stock:document.getElementById('fst').value,
+    cession:document.getElementById('xce').checked||document.getElementById('xcp').checked,cesPlus:document.getElementById('xcp').checked,reprise:document.getElementById('xre').checked,depot:document.getElementById('xdv').checked,stock:document.getElementById('fst').value,
     voe:document.getElementById('xvo').checked,plus120:document.getElementById('xpl').checked,
     ca:parseFloat(document.getElementById('fca').value)||0,mois:S.mois,annee:S.annee,moisCde:S.mois,anneeCde:S.annee,
   };
@@ -1199,6 +1200,8 @@ async function delV(){
 function cov(){document.getElementById('ov').classList.remove('open');}
 function cif(e){if(e.target.id==='ov')cov();}
 document.querySelectorAll('.ck input').forEach(cb=>cb.addEventListener('change',()=>cb.closest('.ck').classList.toggle('on',cb.checked)));
+// Cession -60 j / +60 j : une seule des deux
+[['xce','xcp'],['xcp','xce']].forEach(([a,b])=>document.getElementById(a).addEventListener('change',e=>{if(e.target.checked)sc(b,false);}));
 
 // ── IMPORT EXCEL (admins) ──
 function xlYM(df){
@@ -1420,7 +1423,7 @@ function exportCmd(all){
     rows.push([v.nom,x.date||'',x.modele||'',x.immat||'',x.client||'',Number(x.marge)||0,Number(x.ca)||0,
       x.myana==='valide'?'Validé':x.myana==='attente'?'Attente':'',oui(x.facture),oui(isAnn(x)),
       x.sv==='a_valider'?'À valider':x.sv==='refuse'?'Refusée':'Validée',x.motif||'',x.stock==='GEELY'?'Geely':x.stock==='MB'?'MB':'',
-      oui(x.fi),oui(x.mad),oui(x.euro),oui(x.coyote),oui(x.bulbee),oui(x.protech),oui(x.cession),oui(x.reprise),oui(x.depot),oui(x.voe),oui(x.plus120),
+      oui(x.fi),oui(x.mad),oui(x.euro),oui(x.coyote),oui(x.bulbee),oui(x.protech),x.cession?(x.cesPlus?'+60 j':'-60 j'):'',oui(x.reprise),oui(x.depot),oui(x.voe),oui(x.plus120),
       (mn[mc]||'')+' '+ac,x.facture?(mn[parseInt(x.mois)]||'')+' '+parseInt(x.annee):'']);
   }));
   if(rows.length===1){alert('Aucune commande à exporter pour cette période.');return;}
