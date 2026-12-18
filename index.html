@@ -1171,6 +1171,7 @@ async function savV(){
     ca:parseFloat(document.getElementById('fca').value)||0,mois:S.mois,annee:S.annee,moisCde:S.mois,anneeCde:S.annee,
   };
   if(!obj.modele&&!obj.client){alert('Renseignez au moins le modèle et le client.');return;}
+  if(obj.fi&&!(obj.ca>0)&&obj.myana!=='annule'){const f=document.getElementById('fca');f.style.borderColor='#C0392B';f.focus();alert('FI coché : le montant financé est obligatoire.');return;}
   if(!obj.stock&&obj.myana!=='annule'){const f=document.getElementById('fst');f.style.borderColor='#C0392B';f.focus();alert('Choisissez le stock : MB ou Geely.');return;}
   // Validation : une saisie vendeur (ou sa correction) part toujours « à valider » ;
   // un admin crée directement des commandes validées et ne change pas le statut en modifiant.
@@ -1200,6 +1201,7 @@ async function delV(){
 function cov(){document.getElementById('ov').classList.remove('open');}
 function cif(e){if(e.target.id==='ov')cov();}
 document.querySelectorAll('.ck input').forEach(cb=>cb.addEventListener('change',()=>cb.closest('.ck').classList.toggle('on',cb.checked)));
+['fca','gfca'].forEach(id=>document.getElementById(id).addEventListener('input',e=>e.target.style.borderColor=''));
 // Cession -60 j / +60 j : une seule des deux
 [['xce','xcp'],['xcp','xce']].forEach(([a,b])=>document.getElementById(a).addEventListener('change',e=>{if(e.target.checked)sc(b,false);}));
 
@@ -1646,6 +1648,7 @@ async function gSavV(){
   const o={date:$g('gfd').value.trim(),modele:$g('gfm').value.trim(),immat:fmtImmat($g('gfi2').value.trim()),client:$g('gfcl').value.trim(),
     marge:parseFloat($g('gfmg').value)||0,ca:parseFloat($g('gfca').value)||0,myana:$g('gfmy').value,facture:$g('gffa').value==='oui',annule:$g('gfan').value==='annule',livre:$g('gfan').value==='livre',date_livraison:$g('gfliv').value||null,type:$g('gftp').value,origine:$g('gfor').value,vendeur:G.v[vi].nom,mois:G.mois,annee:G.annee,ts:Date.now()};
   for(const id in GCK)o[GCK[id]]=$g(id).checked;
+  if(o.fi&&!(o.ca>0)&&!o.annule){const f=$g('gfca');f.style.borderColor='#C0392B';f.focus();alert('FI coché : le montant financé est obligatoire.');return;}
   try{
     if(idx!==''){const old=G.v[vi].ventes[+idx];o.mois=old.mois;o.annee=old.annee;o.ts=old.ts||o.ts;
       await gsb('?id=eq.'+old.id,{method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify(gRow(o))});}
