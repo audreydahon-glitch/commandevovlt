@@ -1771,10 +1771,10 @@ function vkRender(){
   const seg=(k,opts)=>`<div class="stkf">${opts.map(([v,l])=>`<button class="${VK[k]===v?'on':''}" onclick="vkF('${k}','${esc(v)}')">${esc(l)}</button>`).join('')}</div>`;
   const ed=canGeely();
   // Obligations constantes par site (grille VN / DEMO / COURTOISIE par modèle)
-  const imm=enParc.filter(r=>(r.immat||'').trim());
+  const imm=VK.rows.filter(r=>(r.immat||'').trim());
   const obv=k=>VK.obj[k]!=null?VK.obj[k]:VKOBDEF[k];
   const inp=(s,k)=>ed?`<input class="vkob" data-s="${s}" data-t="${k}" value="${obv(k)??''}" placeholder="—" onclick="event.stopPropagation()" onchange="vkObj(this)">`:`<b>${obv(k)??'—'}</b>`;
-  const cnt=(n,o)=>{const c=o==null||o===''?'':n<o?'neg':'pos';return `<span class="vkcnt ${c}">${n} en parc${c==='neg'?` (−${o-n})`:''}</span>`;};
+  const cnt=(n,o)=>{const c=o==null||o===''?'':n<o?'neg':'pos';return `<span class="vkcnt ${c}">${n} immat.${c==='neg'?` (−${o-n})`:''}</span>`;};
   const oblig=VKSITES.filter(s=>!VK.site||VK.site===s).map(s=>{
     const site=imm.filter(r=>r.concession===s);
     const vn=VKOBMODS.map(m=>`<td>${inp(s,'VN|'+m)}</td>`).join('');
@@ -1783,7 +1783,7 @@ function vkRender(){
     const court=`<td colspan="${VKOBMODS.length}">${inp(s,'COURT|AMB')} + ${inp(s,'COURT|FLEET')} <small style="color:#888">(ambassadeurs + fleet)</small>${cnt(nk,(oa||0)+(of||0))}</td>`;
     return `<div class="vkob-c"><div class="vkob-h">${s} · obligation constante</div><table class="vkobt vkgrid"><tr><th></th>${VKOBMODS.map(m=>`<th>${m}${m==='MONJARO'?'*':''}</th>`).join('')}</tr>
       <tr><td class="vkrl">VN</td>${vn}</tr><tr><td class="vkrl">DEMO</td>${demo}</tr><tr><td class="vkrl">COURTOISIE</td>${court}</tr></table></div>`;}).join('')
-    +`<div class="note" style="font-size:10px;color:#999;width:100%">*à partir de sa date de commercialisation. « En parc » = véhicules immatriculés et non vendus · DEMO = type VD (hors VD GSR2) · COURTOISIE = type VK · VN : obligation seule (non suivie ici).</div>`;
+    +`<div class="note" style="font-size:10px;color:#999;width:100%">*à partir de sa date de commercialisation. Comptage = véhicules immatriculés, vendus compris · DEMO = type VD (hors VD GSR2) · COURTOISIE = type VK · VN : obligation seule (non suivie ici).</div>`;
   const rows=L.map(r=>`<tr style="background:${vkCol(r)}" class="${r.vendu?'vkv':''}" onclick="vkEdit(${r.id})"><td>${esc(r.concession||'')}</td><td>${esc(r.trimestre||'')}</td><td>${esc(r.type||'')}</td><td>${esc(r.modele||'')}</td><td>${esc(r.couleur||'')}</td><td>${esc(r.interieur||'')}</td><td style="font-family:monospace">${esc(r.chassis||'')}</td><td style="font-family:monospace">${esc(r.immat||'')}</td><td>${vkFD(r.mec)}</td><td>${vkVenteCell(r)}</td><td>${r.vendu&&!/vendu/i.test(r.conducteur||'')?'VENDU ':''}${esc(r.conducteur||'')}</td></tr>`).join('');
   box.innerHTML=`<div class="card" style="padding:0">${head}<div class="vkin">
     <div class="vkhd">${seg('site',[['','Tous sites'],...VKSITES.map(s=>[s,s])])}${seg('tri',[['','Tous trim.'],...tris.map(t=>[t,t])])}
