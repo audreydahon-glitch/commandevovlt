@@ -140,14 +140,24 @@ body.vend .adm{display:none!important}
 .sn{color:#999}
 .st-p{background:#FEF3C7;color:#B45309;padding:2px 6px;border-radius:5px;font-size:10px;font-weight:600}
 .st-r{background:#FEE2E2;color:#B91C1C;padding:2px 6px;border-radius:5px;font-size:10px;font-weight:600}
-.vkhd{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.vktbl{width:100%;min-width:1000px;border-collapse:collapse}
-.vktbl th{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#999;padding:8px 12px;text-align:left;background:#F8F8F6;border-bottom:1px solid #E5E5E0}
-.vktbl td{padding:8px 12px;border-bottom:1px solid #EEEEEA;font-size:12px;white-space:nowrap}
-.vktbl tr:last-child td{border-bottom:none}.vktbl tr:hover td{background:#FAFAF8}
-.vktbl tr.vkv td{color:#AAA}
-.vkt{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px}
-.vkt.vd{background:#E8ECF5;color:#1B2D5B}.vkt.vk{background:#FEF3C7;color:#B45309}.vkt.gsr{background:#E6F4F1;color:#0F766E}
+.vkbar{display:flex;align-items:center;gap:10px;padding:12px 18px;cursor:pointer;user-select:none;flex-wrap:wrap}
+.vkbar:hover{background:#FAFAF8}.vkbar b{font-size:13px}
+.vkin{padding:4px 18px 16px;border-top:1px solid #EEEEEA}
+.vkhd{display:flex;align-items:center;gap:8px;margin:12px 0;flex-wrap:wrap}
+.vkobw{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.vkob-c{border:1px solid #E5E5E0;border-radius:10px;padding:10px 12px;min-width:300px;background:#fff}
+.vkob-h{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#666;margin-bottom:6px}
+.vkobt{border-collapse:collapse;width:100%}.vkobt th{font-size:9px;color:#999;text-transform:uppercase;text-align:left;padding:3px 6px}
+.vkobt td{padding:4px 6px;font-size:12px;border-top:1px solid #F0F0EC}.vkobt td.neg{color:#C0392B;font-weight:700}.vkobt td.pos{color:#2D7A4F;font-weight:700}
+.vkob{width:56px;padding:3px 6px;border:1.5px solid #E5E5E0;border-radius:6px;font-family:'Inter',sans-serif;font-size:12px;text-align:center}
+.vksw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.1)}
+.vklg{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:#666;margin-bottom:8px}.vklg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-2px;border:1px solid rgba(0,0,0,.12)}
+.vkw{overflow-x:auto;border:1px solid #000}
+.vktbl{width:100%;min-width:1100px;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif}
+.vktbl th{background:#000;color:#fff;font-size:11px;font-weight:700;padding:7px 8px;text-align:center;border:1px solid #333}
+.vktbl td{padding:5px 8px;font-size:12px;border:1px solid rgba(0,0,0,.18);text-align:center;white-space:nowrap}
+.vktbl tbody tr{cursor:pointer}.vktbl tbody tr:hover td{filter:brightness(.95);outline:1px solid rgba(0,0,0,.25)}
+.vktbl tr.vkv td{color:#777;font-style:italic}
 .stkf{display:inline-flex;border:1px solid #E5E5E0;border-radius:8px;overflow:hidden;margin-right:8px}
 .stkf button{border:0;background:#fff;padding:6px 12px;font-size:12px;font-weight:600;color:#666;cursor:pointer;font-family:'Inter',sans-serif}
 .stkf button+button{border-left:1px solid #E5E5E0}
@@ -449,8 +459,7 @@ body.vend .adm{display:none!important}
   <div class="liv-grid" id="glivgrid"></div>
   <div class="stitle">Commandes du mois par vendeur</div>
   <div id="gvsecs"></div>
-  <div class="stitle">Parc VD / VK — véhicules mis à la route</div>
-  <div id="vkbox"><div class="emsg">Chargement…</div></div>
+  <div id="vkbox" style="margin-top:18px"><div class="emsg">Chargement…</div></div>
 </div>
 <div class="ov" id="gov" onclick="if(event.target===this)gCov()">
   <div class="modal">
@@ -1714,43 +1723,109 @@ function gExportCsv(){
   const csv='﻿'+cols.join(';')+'\n'+G.orders.map(r=>cols.map(c=>q(c==='mois'&&r.mois!=null?MNOMS[r.mois]:r[c])).join(';')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Geely_VN_commandes_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();
 }
-// ── PARC VD / VK GEELY (import du fichier « VD Mis à la Route ») ──
-const VT='/rest/v1/geely_vdvk';
-const VK={rows:[],site:'',loaded:false};
-try{VK.site=localStorage.getItem('vo_vksite')||'';}catch(e){}
+// ── PARC VD / VK GEELY ──
+// Même présentation que le fichier « VD Mis à la Route » : lignes colorées par site et par type,
+// obligations constantes par site, filtres site / trimestre / modèle, ajout et modification des véhicules.
+const VT='/rest/v1/geely_vdvk',VO2='/rest/v1/geely_vdvk_obj';
+const VKTYPES=['VD','VK','VD GSR2'];
+const VKSITES=['Le Cannet','VL'];
+// Couleurs du fichier : verts pour Le Cannet, bleus pour VL
+const VKCOL={'Le Cannet':{VK:'#C6E0B4',VD:'#E2EFDA','VD GSR2':'#A9D08E'},'VL':{VK:'#BDD7EE',VD:'#DDEBF7','VD GSR2':'#8EA9DB'}};
+const vkCol=r=>((VKCOL[r.concession]||{})[(r.type||'').toUpperCase()])||'#fff';
+const VK={rows:[],obj:{},site:'',tri:'',mod:'',open:false,loaded:false};
+try{const o=JSON.parse(localStorage.getItem('vo_vkf')||'{}');Object.assign(VK,{site:o.site||'',tri:o.tri||'',mod:o.mod||'',open:!!o.open});}catch(e){}
+function vkSave(){try{localStorage.setItem('vo_vkf',JSON.stringify({site:VK.site,tri:VK.tri,mod:VK.mod,open:VK.open}));}catch(e){}}
+function vkF(k,v){VK[k]=v;vkSave();vkRender();}
+function vkToggle(){VK.open=!VK.open;vkSave();vkRender();}
 async function vkLoad(){
-  try{const r=await api(VT+'?select=*&order=ordre');if(!r.ok)throw new Error(r.status+' '+await r.text());VK.rows=await r.json();VK.loaded=true;}
-  catch(e){VK.rows=[];VK.err=e.message;}
+  try{
+    const r=await api(VT+'?select=*&order=ordre');if(!r.ok)throw new Error(r.status+' '+await r.text());VK.rows=await r.json();
+    const o=await api(VO2+'?select=*');VK.obj={};if(o.ok)(await o.json()).forEach(x=>VK.obj[x.site+'|'+x.type]=x.nb);
+    VK.loaded=true;VK.err='';
+  }catch(e){VK.rows=[];VK.err=e.message;}
   vkRender();
 }
-function vkSite(v){VK.site=v;try{localStorage.setItem('vo_vksite',v);}catch(e){}vkRender();}
 const vkAge=d=>d?Math.floor((new Date(new Date().toDateString())-new Date(d+'T00:00:00'))/864e5):null;
-const vkFD=d=>d?d.split('-').reverse().join('/'):'—';
-// Date de vente possible = MEC + 3 mois + 1 jour (fin de mois respectée : 30/11 → 28 ou 29/02 → +1 j)
+const vkFD=d=>d?d.split('-').reverse().join('/'):'';
+// Date de vente possible = MEC + 3 mois + 1 jour (fin de mois respectée)
 function vkVente(mec){if(!mec)return null;const [y,m,d]=mec.split('-').map(Number);
   const last=new Date(y,m-1+3+1,0).getDate(),t=new Date(y,m-1+3,Math.min(d,last));t.setDate(t.getDate()+1);
   return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
-function vkVenteCell(r){const v=vkVente(r.mec);if(!v)return '—';if(r.vendu)return `<span class="sn">${vkFD(v)}</span>`;
-  const n=-vkAge(v);return n<=0?`<span class="sv">${vkFD(v)} · vendable</span>`:`${vkFD(v)} <small style="color:#B45309">dans ${n} j</small>`;}
+function vkVenteCell(r){const v=vkVente(r.mec);if(!v)return '';if(r.vendu)return vkFD(v);
+  const n=-vkAge(v);return n<=0?`<b style="color:#1E7A46">${vkFD(v)} ✓</b>`:`${vkFD(v)} <small style="color:#B45309">(${n} j)</small>`;}
+const vkRank=t=>({'VK':0,'VD':1,'VD GSR2':2})[(t||'').toUpperCase()]??3;
 function vkRender(){
   const box=$g('vkbox');if(!box)return;
-  if(VK.err&&!VK.rows.length){box.innerHTML=`<div class="emsg">Parc VD / VK indisponible : ${esc(VK.err)}<br>(le script SQL « 10_SQL_parc_vd_vk_geely » a-t-il été lancé ?)</div>`;return;}
-  const sites=[...new Set(VK.rows.map(r=>r.concession).filter(Boolean))];
-  if(VK.site&&!sites.includes(VK.site))VK.site='';
-  const L=VK.rows.filter(r=>!VK.site||r.concession===VK.site);
-  const ep=L.filter(r=>!r.vendu),vd=L.filter(r=>r.vendu);
-  const nt=t=>ep.filter(r=>(r.type||'').toUpperCase()===t).length;
-  const nv=ep.filter(r=>{const v=vkVente(r.mec);return v&&vkAge(v)>=0;}).length;
-  const ages=ep.map(r=>vkAge(r.mec)).filter(a=>a!=null),am=ages.length?Math.round(ages.reduce((a,b)=>a+b,0)/ages.length):null;
-  const tile=(v,l,k,sub)=>`<div class="cs c${k}"><div class="csv">${v}</div><div class="csl">${l}</div><div class="css">${sub||''}</div></div>`;
-  const seg=`<div class="stkf">${[['','Tout'],...sites.map(s=>[s,s])].map(([v,l])=>`<button class="${VK.site===v?'on':''}" onclick="vkSite('${esc(v)}')">${esc(l)}</button>`).join('')}</div>`;
-  const ord=[...L].sort((a,b)=>(a.vendu?1:0)-(b.vendu?1:0)||String(a.mec||'9').localeCompare(String(b.mec||'9')));
-  const tb=t=>{const u=(t||'').toUpperCase();return `<span class="vkt ${u==='VK'?'vk':u.includes('GSR')?'gsr':'vd'}">${esc(t||'—')}</span>`;};
-  const rows=ord.map(r=>{const a=vkAge(r.mec);return `<tr class="${r.vendu?'vkv':''}"><td>${esc(r.concession||'')}</td><td>${esc(r.trimestre||'')}</td><td>${tb(r.type)}</td><td><b>${esc(r.modele||'—')}</b></td><td>${esc(r.couleur||'')}${r.interieur?' <span class="sn">/ '+esc(r.interieur)+'</span>':''}</td><td style="font-family:monospace;font-size:11px">${esc(r.immat||'—')}</td><td style="font-family:monospace;font-size:10px;color:#999" title="${esc(r.chassis||'')}">${esc(String(r.chassis||'').slice(-8))||'—'}</td><td>${vkFD(r.mec)}</td><td>${vkVenteCell(r)}</td><td>${a==null?'—':a<0?'à venir':a+' j'}</td><td>${r.vendu?'<span class="sv">Vendu</span> ':''}${esc(r.conducteur||'')}</td></tr>`;}).join('');
-  box.innerHTML=`<div class="vkhd">${seg}${canGeely()?`<label class="ibtn" style="margin-left:auto">⬆ Importer le fichier VD / VK<input type="file" accept=".ods,.xlsx,.xls" style="display:none" onchange="vkImport(this)"></label>`:''}</div>
-    <div class="cgrid" style="margin-bottom:10px">${tile(L.length,'TOTAL',0)}${tile(ep.length,'EN PARC',3,'non vendus')}${tile(nv,'VENDABLES',11,'en parc, MEC + 3 mois')}${tile(vd.length,'VENDUS',4)}${tile(nt('VD'),'VD',7,'en parc')}${tile(nt('VK'),'VK',5,'en parc')}${tile(nt('VD GSR2'),'VD GSR2',6,'en parc')}${tile(am==null?'—':am+' j','ÂGE MOYEN',9,'en parc, depuis MEC')}</div>
-    ${L.length?`<div class="vsec"><table class="vktbl"><thead><tr><th>Site</th><th>Trim.</th><th>Type</th><th>Modèle</th><th>Couleur / int.</th><th>Immat</th><th>Châssis</th><th>MEC</th><th>Vente possible</th><th>Âge</th><th>Conducteur / statut</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="emsg">Aucun véhicule : importez le fichier « VD Mis à la Route ».</div>'}
-    ${VK.rows.length?`<div class="note" style="font-size:10px;color:#999;margin-top:4px">Dernier import : ${new Date(VK.rows[0].imported_at).toLocaleString('fr-FR')}</div>`:''}`;
+  if(VK.err&&!VK.rows.length){box.innerHTML=`<div class="emsg">Parc VD / VK indisponible : ${esc(VK.err)}<br>(les scripts SQL du parc VD / VK ont-ils été lancés ?)</div>`;return;}
+  const enParc=VK.rows.filter(r=>!r.vendu);
+  const head=`<div class="vkbar" onclick="vkToggle()"><b>🚗 Parc VD / VK</b><span class="objsum"><span><b>${enParc.length}</b> en parc</span>${VKSITES.map(s=>`<span>${s} <b>${enParc.filter(r=>r.concession===s).length}</b></span>`).join('')}</span><span class="objchev">${VK.open?'Masquer ▴':'Afficher ▾'}</span></div>`;
+  if(!VK.open){box.innerHTML=`<div class="card" style="padding:0">${head}</div>`;return;}
+  const tris=[...new Set(VK.rows.map(r=>r.trimestre).filter(Boolean))].sort();
+  const mods=[...new Set(VK.rows.map(r=>r.modele).filter(Boolean))].sort();
+  const L=VK.rows.filter(r=>(!VK.site||r.concession===VK.site)&&(!VK.tri||r.trimestre===VK.tri)&&(!VK.mod||r.modele===VK.mod))
+    .sort((a,b)=>VKSITES.indexOf(a.concession)-VKSITES.indexOf(b.concession)||vkRank(a.type)-vkRank(b.type)||String(a.mec||'9').localeCompare(String(b.mec||'9')));
+  const seg=(k,opts)=>`<div class="stkf">${opts.map(([v,l])=>`<button class="${VK[k]===v?'on':''}" onclick="vkF('${k}','${esc(v)}')">${esc(l)}</button>`).join('')}</div>`;
+  const ed=canGeely();
+  // Obligations constantes par site
+  const oblig=VKSITES.filter(s=>!VK.site||VK.site===s).map(s=>{
+    const rowsT=VKTYPES.map(t=>{const n=enParc.filter(r=>r.concession===s&&(r.type||'').toUpperCase()===t).length,o=VK.obj[s+'|'+t];
+      const ec=o==null||o===''?null:n-o;
+      return `<tr><td><span class="vksw" style="background:${VKCOL[s][t]}"></span>${t==='VK'?'VK Ambassadeur':t}</td><td>${ed?`<input class="vkob" data-s="${s}" data-t="${t}" value="${o??''}" placeholder="—" onclick="event.stopPropagation()" onchange="vkObj(this)">`:(o??'—')}</td><td><b>${n}</b></td><td class="${ec==null?'':ec<0?'neg':'pos'}">${ec==null?'—':(ec>0?'+':'')+ec}</td></tr>`;}).join('');
+    return `<div class="vkob-c"><div class="vkob-h">${s} · obligation constante</div><table class="vkobt"><tr><th>Type</th><th>Obligation</th><th>En parc</th><th>Écart</th></tr>${rowsT}</table></div>`;}).join('');
+  const rows=L.map(r=>`<tr style="background:${vkCol(r)}" class="${r.vendu?'vkv':''}" onclick="vkEdit(${r.id})"><td>${esc(r.concession||'')}</td><td>${esc(r.trimestre||'')}</td><td>${esc(r.type||'')}</td><td>${esc(r.modele||'')}</td><td>${esc(r.couleur||'')}</td><td>${esc(r.interieur||'')}</td><td style="font-family:monospace">${esc(r.chassis||'')}</td><td style="font-family:monospace">${esc(r.immat||'')}</td><td>${vkFD(r.mec)}</td><td>${vkVenteCell(r)}</td><td>${r.vendu&&!/vendu/i.test(r.conducteur||'')?'VENDU ':''}${esc(r.conducteur||'')}</td></tr>`).join('');
+  box.innerHTML=`<div class="card" style="padding:0">${head}<div class="vkin">
+    <div class="vkhd">${seg('site',[['','Tous sites'],...VKSITES.map(s=>[s,s])])}${seg('tri',[['','Tous trim.'],...tris.map(t=>[t,t])])}
+      <select class="ibtn" onchange="vkF('mod',this.value)"><option value="">Tous modèles</option>${mods.map(m=>`<option value="${esc(m)}"${VK.mod===m?' selected':''}>${esc(m)}</option>`).join('')}</select>
+      ${ed?`<button class="badd" style="margin-left:auto" onclick="vkEdit(null)">+ Ajouter un véhicule</button><label class="ibtn">⬆ Importer le fichier<input type="file" accept=".ods,.xlsx,.xls" style="display:none" onchange="vkImport(this)"></label>`:''}</div>
+    <div class="vkobw">${oblig}</div>
+    <div class="vklg">${VKSITES.map(s=>VKTYPES.map(t=>`<span><i style="background:${VKCOL[s][t]}"></i>${s} · ${t==='VK'?'VK Ambassadeur':t}</span>`).join('')).join('')}</div>
+    ${L.length?`<div class="vkw"><table class="vktbl"><thead><tr><th>Concession</th><th>Trimestre</th><th>Type</th><th>Modèle</th><th>Couleur</th><th>Intérieur</th><th>Châssis</th><th>Immatriculation</th><th>MEC</th><th>Vente possible</th><th>Conducteur</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="emsg">Aucun véhicule pour ce filtre.</div>'}
+    <div class="note" style="font-size:10px;color:#999;margin-top:6px">${L.length} véhicule${L.length>1?'s':''} affiché${L.length>1?'s':''}${ed?' · cliquer sur une ligne pour la modifier':''}. Vente possible = MEC + 3 mois + 1 jour.</div></div></div>`;
+}
+async function vkObj(inp){
+  const nb=inp.value.trim()===''?null:parseInt(inp.value)||0;
+  try{
+    const r=nb==null?await api(VO2+`?site=eq.${encodeURIComponent(inp.dataset.s)}&type=eq.${encodeURIComponent(inp.dataset.t)}`,{method:'DELETE'})
+      :await api(VO2+'?on_conflict=site,type',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({site:inp.dataset.s,type:inp.dataset.t,nb})});
+    if(!r.ok)throw new Error(r.status);
+    if(nb==null)delete VK.obj[inp.dataset.s+'|'+inp.dataset.t];else VK.obj[inp.dataset.s+'|'+inp.dataset.t]=nb;vkRender();
+  }catch(e){alert('Enregistrement impossible : '+e.message);}
+}
+// Fiche véhicule (ajout / modification / suppression)
+function vkEdit(id){
+  if(!canGeely())return;
+  const r=id==null?{concession:VK.site||'VL',trimestre:VK.tri||'',type:'VD'}:VK.rows.find(x=>x.id===id);if(!r)return;
+  const opt=(arr,v)=>arr.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
+  const d=document.createElement('div');d.className='ov open';d.id='vkov';
+  d.innerHTML=`<div class="modal"><div class="mhd"><h3>${id==null?'Ajouter un véhicule':'Modifier — '+esc(r.immat||r.modele||'véhicule')}</h3><button class="mx" onclick="document.getElementById('vkov').remove()">✕</button></div>
+    <div class="mbd">
+      <div class="f2"><div class="fr"><label>Concession</label><select id="vk_site">${opt(VKSITES,r.concession)}</select></div><div class="fr"><label>Trimestre</label><input id="vk_tri" value="${esc(r.trimestre||'')}" placeholder="T1"></div></div>
+      <div class="f2"><div class="fr"><label>Type</label><select id="vk_type">${opt(VKTYPES,(r.type||'').toUpperCase())}</select></div><div class="fr"><label>Modèle</label><input id="vk_mod" value="${esc(r.modele||'')}" list="vkml" placeholder="STARRAY"><datalist id="vkml">${['E2','E5','STARRAY','MONJARO','EX5'].map(m=>`<option value="${m}">`).join('')}</datalist></div></div>
+      <div class="f2"><div class="fr"><label>Couleur</label><input id="vk_coul" value="${esc(r.couleur||'')}"></div><div class="fr"><label>Intérieur</label><input id="vk_int" value="${esc(r.interieur||'')}"></div></div>
+      <div class="f2"><div class="fr"><label>Châssis</label><input id="vk_ch" value="${esc(r.chassis||'')}" autocapitalize="characters"></div><div class="fr"><label>Immatriculation</label><input id="vk_im" value="${esc(r.immat||'')}" oninput="this.value=fmtImmat(this.value)" autocapitalize="characters"></div></div>
+      <div class="f2"><div class="fr"><label>MEC</label><input id="vk_mec" type="date" value="${r.mec||''}"></div><div class="fr"><label>Conducteur</label><input id="vk_cond" value="${esc(r.conducteur||'')}" placeholder="VD, Ambassadeur…"></div></div>
+      <div class="fr"><label class="ck" style="display:inline-flex;text-transform:none"><input type="checkbox" id="vk_vendu" ${r.vendu?'checked':''}> Vendu</label></div>
+    </div>
+    <div class="mft">${id!=null?`<button class="btn btnd" style="margin-right:auto" onclick="vkDel(${id})">Supprimer</button>`:''}<button class="btn btns" onclick="document.getElementById('vkov').remove()">Annuler</button><button class="btn btnp" onclick="vkSaveV(${id==null?'null':id})">Enregistrer</button></div></div>`;
+  d.addEventListener('click',e=>{if(e.target===d)d.remove();});
+  document.body.appendChild(d);
+}
+async function vkSaveV(id){
+  const v=k=>document.getElementById(k).value.trim();
+  const o={concession:v('vk_site'),trimestre:v('vk_tri').toUpperCase(),type:v('vk_type'),modele:v('vk_mod').toUpperCase(),couleur:v('vk_coul'),interieur:v('vk_int'),
+    chassis:v('vk_ch').toUpperCase(),immat:fmtImmat(v('vk_im')),mec:v('vk_mec')||null,conducteur:v('vk_cond'),vendu:document.getElementById('vk_vendu').checked};
+  if(!o.modele&&!o.chassis&&!o.immat){alert('Renseignez au moins le modèle, le châssis ou l\'immat.');return;}
+  try{
+    const r=id==null?await api(VT,{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({...o,ordre:VK.rows.length})})
+      :await api(VT+'?id=eq.'+id,{method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify(o)});
+    if(!r.ok)throw new Error(r.status+' '+await r.text());
+    document.getElementById('vkov').remove();await vkLoad();
+  }catch(e){alert('Enregistrement impossible : '+e.message);}
+}
+async function vkDel(id){
+  if(!confirm('Supprimer ce véhicule du parc ?'))return;
+  try{const r=await api(VT+'?id=eq.'+id,{method:'DELETE'});if(!r.ok)throw new Error(r.status);document.getElementById('vkov').remove();await vkLoad();}
+  catch(e){alert('Suppression impossible : '+e.message);}
 }
 // Import : lit le fichier (onglet 1), ligne de titres avec « Concession » et « Chassis », puis remplace tout le parc
 async function vkImport(inp){
@@ -1770,11 +1845,11 @@ async function vkImport(inp){
     for(let i=hi+1;i<a.length;i++){const r=a[i]||[];const site=S2(r[c.site]);if(!site)continue;
       if(!S2(r[c.mod])&&!S2(r[c.ch])&&!S2(r[c.im]))continue;
       const cond=S2(r[c.cond]);
-      out.push({concession:site,trimestre:S2(r[c.tri]),type:S2(r[c.type]).toUpperCase(),modele:S2(r[c.mod]).toUpperCase(),couleur:S2(r[c.coul]),interieur:S2(r[c.int]),
+      out.push({concession:/cannet/i.test(site)?'Le Cannet':/^vl/i.test(site)?'VL':site,trimestre:S2(r[c.tri]).toUpperCase(),type:S2(r[c.type]).toUpperCase(),modele:S2(r[c.mod]).toUpperCase(),couleur:S2(r[c.coul]),interieur:S2(r[c.int]),
         chassis:S2(r[c.ch]).toUpperCase(),immat:fmtImmat(S2(r[c.im])),mec:dt(r[c.mec]),conducteur:cond,vendu:/vendu/i.test(cond),ordre:out.length});}
     if(!out.length)throw new Error('aucun véhicule trouvé sous la ligne de titres');
     const nv=out.filter(x=>x.vendu).length;
-    if(!confirm(`${out.length} véhicules trouvés (${out.length-nv} en parc, ${nv} vendus).\nRemplacer le parc VD / VK actuel par ce fichier ?`))return;
+    if(!confirm(`${out.length} véhicules trouvés (${out.length-nv} en parc, ${nv} vendus).\nRemplacer tout le parc VD / VK actuel par ce fichier ?\n(les véhicules ajoutés à la main seront remplacés)`))return;
     let r=await api(VT+'?id=gt.0',{method:'DELETE'});if(!r.ok)throw new Error('suppression '+r.status);
     for(let i=0;i<out.length;i+=100){r=await api(VT,{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify(out.slice(i,i+100))});if(!r.ok)throw new Error('ajout '+r.status+' '+await r.text());}
     await vkLoad();alert('✅ Parc VD / VK mis à jour : '+out.length+' véhicules.');
