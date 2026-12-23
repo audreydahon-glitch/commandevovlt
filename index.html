@@ -149,7 +149,9 @@ body.vend .adm{display:none!important}
 .vkob-h{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#666;margin-bottom:6px}
 .vkobt{border-collapse:collapse;width:100%}.vkobt th{font-size:9px;color:#999;text-transform:uppercase;text-align:left;padding:3px 6px}
 .vkobt td{padding:4px 6px;font-size:12px;border-top:1px solid #F0F0EC}.vkobt td.neg{color:#C0392B;font-weight:700}.vkobt td.pos{color:#2D7A4F;font-weight:700}
-.vkob{width:56px;padding:3px 6px;border:1.5px solid #E5E5E0;border-radius:6px;font-family:'Inter',sans-serif;font-size:12px;text-align:center}
+.vkgrid th{text-align:center!important}.vkgrid td{text-align:center;vertical-align:top}.vkgrid td.vkrl{text-align:left;font-weight:700;font-size:11px;white-space:nowrap}
+.vkcnt{display:block;font-size:10px;margin-top:3px;color:#666}.vkcnt.neg{color:#C0392B;font-weight:700}.vkcnt.pos{color:#2D7A4F;font-weight:700}
+.vkob{width:44px;padding:3px 6px;border:1.5px solid #E5E5E0;border-radius:6px;font-family:'Inter',sans-serif;font-size:12px;text-align:center}
 .vksw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.1)}
 .vklg{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:#666;margin-bottom:8px}.vklg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-2px;border:1px solid rgba(0,0,0,.12)}
 .vkw{overflow-x:auto;border:1px solid #000}
@@ -1737,6 +1739,8 @@ try{const o=JSON.parse(localStorage.getItem('vo_vkf')||'{}');Object.assign(VK,{s
 function vkSave(){try{localStorage.setItem('vo_vkf',JSON.stringify({site:VK.site,tri:VK.tri,mod:VK.mod,open:VK.open}));}catch(e){}}
 function vkF(k,v){VK[k]=v;vkSave();vkRender();}
 function vkToggle(){VK.open=!VK.open;vkSave();vkRender();}
+const VKOBMODS=['STARRAY','E5','E2','MONJARO'];
+const VKOBDEF={'VN|STARRAY':7,'VN|E5':2,'VN|E2':7,'VN|MONJARO':2,'DEMO|STARRAY':2,'DEMO|E5':1,'DEMO|E2':2,'DEMO|MONJARO':2,'COURT|AMB':1,'COURT|FLEET':2};
 async function vkLoad(){
   try{
     const r=await api(VT+'?select=*&order=ordre');if(!r.ok)throw new Error(r.status+' '+await r.text());VK.rows=await r.json();
@@ -1748,10 +1752,10 @@ async function vkLoad(){
 const vkAge=d=>d?Math.floor((new Date(new Date().toDateString())-new Date(d+'T00:00:00'))/864e5):null;
 const vkFD=d=>d?d.split('-').reverse().join('/'):'';
 // Date de vente possible = MEC + 3 mois + 1 jour (fin de mois respectée)
-function vkVente(mec){if(!mec)return null;const [y,m,d]=mec.split('-').map(Number);
+function vkVente(mec,type){if(!mec)return null;if(/GSR2/i.test(type||''))return mec;const [y,m,d]=mec.split('-').map(Number);
   const last=new Date(y,m-1+3+1,0).getDate(),t=new Date(y,m-1+3,Math.min(d,last));t.setDate(t.getDate()+1);
   return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
-function vkVenteCell(r){const v=vkVente(r.mec);if(!v)return '';if(r.vendu)return vkFD(v);
+function vkVenteCell(r){const v=vkVente(r.mec,r.type);if(!v)return '';if(r.vendu)return vkFD(v);
   const n=-vkAge(v);return n<=0?`<b style="color:#1E7A46">${vkFD(v)} ✓</b>`:`${vkFD(v)} <small style="color:#B45309">(${n} j)</small>`;}
 const vkRank=t=>({'VK':0,'VD':1,'VD GSR2':2})[(t||'').toUpperCase()]??3;
 function vkRender(){
@@ -1766,12 +1770,20 @@ function vkRender(){
     .sort((a,b)=>VKSITES.indexOf(a.concession)-VKSITES.indexOf(b.concession)||vkRank(a.type)-vkRank(b.type)||String(a.mec||'9').localeCompare(String(b.mec||'9')));
   const seg=(k,opts)=>`<div class="stkf">${opts.map(([v,l])=>`<button class="${VK[k]===v?'on':''}" onclick="vkF('${k}','${esc(v)}')">${esc(l)}</button>`).join('')}</div>`;
   const ed=canGeely();
-  // Obligations constantes par site
+  // Obligations constantes par site (grille VN / DEMO / COURTOISIE par modèle)
+  const imm=enParc.filter(r=>(r.immat||'').trim());
+  const obv=k=>VK.obj[k]!=null?VK.obj[k]:VKOBDEF[k];
+  const inp=(s,k)=>ed?`<input class="vkob" data-s="${s}" data-t="${k}" value="${obv(k)??''}" placeholder="—" onclick="event.stopPropagation()" onchange="vkObj(this)">`:`<b>${obv(k)??'—'}</b>`;
+  const cnt=(n,o)=>{const c=o==null||o===''?'':n<o?'neg':'pos';return `<span class="vkcnt ${c}">${n} en parc${c==='neg'?` (−${o-n})`:''}</span>`;};
   const oblig=VKSITES.filter(s=>!VK.site||VK.site===s).map(s=>{
-    const rowsT=VKTYPES.map(t=>{const n=enParc.filter(r=>r.concession===s&&(r.type||'').toUpperCase()===t).length,o=VK.obj[s+'|'+t];
-      const ec=o==null||o===''?null:n-o;
-      return `<tr><td><span class="vksw" style="background:${VKCOL[s][t]}"></span>${t==='VK'?'VK Ambassadeur':t}</td><td>${ed?`<input class="vkob" data-s="${s}" data-t="${t}" value="${o??''}" placeholder="—" onclick="event.stopPropagation()" onchange="vkObj(this)">`:(o??'—')}</td><td><b>${n}</b></td><td class="${ec==null?'':ec<0?'neg':'pos'}">${ec==null?'—':(ec>0?'+':'')+ec}</td></tr>`;}).join('');
-    return `<div class="vkob-c"><div class="vkob-h">${s} · obligation constante</div><table class="vkobt"><tr><th>Type</th><th>Obligation</th><th>En parc</th><th>Écart</th></tr>${rowsT}</table></div>`;}).join('');
+    const site=imm.filter(r=>r.concession===s);
+    const vn=VKOBMODS.map(m=>`<td>${inp(s,'VN|'+m)}</td>`).join('');
+    const demo=VKOBMODS.map(m=>{const n=site.filter(r=>(r.type||'').toUpperCase()==='VD'&&(r.modele||'').toUpperCase().includes(m)).length;return `<td>${inp(s,'DEMO|'+m)}${cnt(n,obv('DEMO|'+m))}</td>`;}).join('');
+    const nk=site.filter(r=>(r.type||'').toUpperCase()==='VK').length,oa=obv('COURT|AMB'),of=obv('COURT|FLEET');
+    const court=`<td colspan="${VKOBMODS.length}">${inp(s,'COURT|AMB')} + ${inp(s,'COURT|FLEET')} <small style="color:#888">(ambassadeurs + fleet)</small>${cnt(nk,(oa||0)+(of||0))}</td>`;
+    return `<div class="vkob-c"><div class="vkob-h">${s} · obligation constante</div><table class="vkobt vkgrid"><tr><th></th>${VKOBMODS.map(m=>`<th>${m}${m==='MONJARO'?'*':''}</th>`).join('')}</tr>
+      <tr><td class="vkrl">VN</td>${vn}</tr><tr><td class="vkrl">DEMO</td>${demo}</tr><tr><td class="vkrl">COURTOISIE</td>${court}</tr></table></div>`;}).join('')
+    +`<div class="note" style="font-size:10px;color:#999;width:100%">*à partir de sa date de commercialisation. « En parc » = véhicules immatriculés et non vendus · DEMO = type VD (hors VD GSR2) · COURTOISIE = type VK · VN : obligation seule (non suivie ici).</div>`;
   const rows=L.map(r=>`<tr style="background:${vkCol(r)}" class="${r.vendu?'vkv':''}" onclick="vkEdit(${r.id})"><td>${esc(r.concession||'')}</td><td>${esc(r.trimestre||'')}</td><td>${esc(r.type||'')}</td><td>${esc(r.modele||'')}</td><td>${esc(r.couleur||'')}</td><td>${esc(r.interieur||'')}</td><td style="font-family:monospace">${esc(r.chassis||'')}</td><td style="font-family:monospace">${esc(r.immat||'')}</td><td>${vkFD(r.mec)}</td><td>${vkVenteCell(r)}</td><td>${r.vendu&&!/vendu/i.test(r.conducteur||'')?'VENDU ':''}${esc(r.conducteur||'')}</td></tr>`).join('');
   box.innerHTML=`<div class="card" style="padding:0">${head}<div class="vkin">
     <div class="vkhd">${seg('site',[['','Tous sites'],...VKSITES.map(s=>[s,s])])}${seg('tri',[['','Tous trim.'],...tris.map(t=>[t,t])])}
